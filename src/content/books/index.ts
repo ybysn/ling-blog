@@ -9,6 +9,9 @@ import { distributedSystemsBook } from './distributed-systems';
 import { llmEngineeringBook } from './llm-engineering';
 import { cloudNativeInfrastructureBook } from './cloud-native-infrastructure';
 import { webApplicationSecurityBook } from './web-application-security';
+import { programmingLanguagesAndRuntimesBook } from './programming-languages-and-runtimes';
+import { softwareEngineeringPracticeBook } from './software-engineering-practice';
+import { compilerConstructionBook } from './compiler-construction';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -21,4 +24,7 @@ export const allBooks: Book[] = [
   llmEngineeringBook,
   cloudNativeInfrastructureBook,
   webApplicationSecurityBook,
+  programmingLanguagesAndRuntimesBook,
+  softwareEngineeringPracticeBook,
+  compilerConstructionBook,
 ];
