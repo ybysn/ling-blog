@@ -25,7 +25,7 @@ export default function CategoryDetailPage({ params }: { params: { name: string 
   if (!posts.length) notFound();
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <div style={{ marginBottom: 14, fontSize: 14 }}>
           <Link href="/categories/" style={{ color: 'var(--text-secondary)' }}>

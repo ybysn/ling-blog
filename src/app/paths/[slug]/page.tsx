@@ -33,7 +33,7 @@ export default function PathDetailPage({ params }: { params: { slug: string } })
   let step = 0;
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <div className="crumb">
           <Link href="/paths/">← 全部阅读路径</Link>

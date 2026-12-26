@@ -14,7 +14,7 @@ export default function PathsPage() {
   const paths = getAllPaths();
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>阅读路径</h1>
         <p>

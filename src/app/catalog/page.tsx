@@ -30,7 +30,7 @@ export default function IndexPage() {
   }
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>总索引</h1>
         <p>

@@ -25,7 +25,7 @@ export default function TagDetailPage({ params }: { params: { tag: string } }) {
   if (!posts.length) notFound();
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <div style={{ marginBottom: 14, fontSize: 14 }}>
           <Link href="/tags/" style={{ color: 'var(--text-secondary)' }}>

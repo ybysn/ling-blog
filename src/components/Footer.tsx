@@ -6,11 +6,11 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <div>
-          <strong style={{ color: 'var(--text-secondary)' }}>{SITE.name}</strong> · {SITE.title}
-          <div style={{ marginTop: 4 }}>一座按学科组织的个人图书馆 · 用 Next.js 与 Ant Design 构建 · 内容以 Markdown 维护</div>
+        <div className="site-footer-brand">
+          <strong className="site-footer-title">{SITE.title}</strong>
+          <span className="site-footer-note">一座按学科组织的个人图书馆<br />用 Next.js 与 Ant Design 构建 · 内容以 Markdown 维护</span>
         </div>
-        <nav aria-label="页脚导航" style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+        <nav aria-label="页脚导航">
           {NAV.map((item) => (
             <Link key={item.key} href={item.href}>
               {item.label}

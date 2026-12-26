@@ -54,7 +54,7 @@ export default function SubLibraryPage({
   const letters = [...letterMap.keys()].sort((a, b) => (a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)));
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <div className="crumb">
           <Link href="/library/">分馆</Link>

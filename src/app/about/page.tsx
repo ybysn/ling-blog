@@ -14,7 +14,7 @@ export default function AboutPage() {
   const stats = getStats();
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>关于</h1>
         <p>一座按学科组织的个人图书馆。</p>

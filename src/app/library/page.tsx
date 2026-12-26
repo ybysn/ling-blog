@@ -26,7 +26,7 @@ export default function LibraryPage() {
   });
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>分馆</h1>
         <p>

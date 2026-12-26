@@ -29,7 +29,7 @@ export default function CategoriesPage() {
   const categories = getAllCategories();
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>分类</h1>
         <p>共 {categories.length} 个主题，点击进入查看该主题下的全部文章。</p>

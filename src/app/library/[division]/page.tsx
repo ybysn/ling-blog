@@ -31,7 +31,7 @@ export default function DivisionPage({ params }: { params: { division: string } 
   const posts = getDivisionPosts(getAllPosts(), division.id);
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <div className="crumb">
           <Link href="/library/">← 全部分馆</Link>

@@ -1,0 +1,191 @@
+/* Apple HIG · 馆藏浏览页
+   lists-and-tables.md › Best practices：文本条目使用可扫描的行式列表。 */
+
+.collection-page .page-head { margin-bottom: 32px; }
+.collection-page .page-head h1 { line-height: 1.18; }
+.collection-page .crumb { min-height: 28px; margin-bottom: 20px; font-size: 13px; }
+.collection-page .crumb a { display: inline-flex; align-items: center; min-height: 28px; }
+.collection-page .sublib-foot { flex-wrap: wrap; gap: 8px 12px; margin-top: 48px; }
+.collection-page .sublib-foot a { display: inline-flex; align-items: center; min-height: 36px; }
+
+/* 分馆：层级依靠缩进和分隔线表达，不为书架重复绘制厚重卡片。 */
+.division-list { gap: 24px; }
+.division-card { padding: 32px; border-radius: 20px; background: transparent; box-shadow: none; }
+.division-card-head { margin-bottom: 24px; }
+.division-card-name { font-size: 26px; font-weight: 650; letter-spacing: -.025em; }
+.division-card-desc { font-size: 15px; }
+.division-card-num { color: var(--text); font-size: 36px; font-weight: 650; }
+.division-shelves { gap: 0; }
+.shelf-row { align-items: flex-start; padding: 20px 0; border-top-style: solid; }
+.shelf-name { width: 112px; padding-top: 8px; color: var(--text-secondary); font-size: 13px; }
+.shelf-subs { gap: 10px; }
+.sub-card { min-height: 40px; padding: 8px 14px; border-color: transparent; border-radius: 10px; }
+.sub-card:hover { border-color: transparent; }
+.sub-card-count { padding-left: 8px; border-left: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.division-more { min-height: 44px; color: var(--brand); }
+.shelf-block { margin-bottom: 52px; }
+.shelf-block-name { padding-left: 0; border-left: 0; font-size: 24px; font-weight: 650; letter-spacing: -.025em; }
+
+/* 分类与路径：信息型集合，不使用营销页式的大阴影。 */
+.tax-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tax-card, .path-card { padding: 24px; border-radius: 18px; background: transparent; box-shadow: none; transition: border-color .2s ease, background-color .2s ease; }
+.tax-card:hover, .path-card:hover { transform: none; border-color: var(--border-strong); background: var(--m3-surface-low); box-shadow: none; }
+.tax-card { display: flex; min-height: 210px; flex-direction: column; }
+.tax-card-name { font-size: 19px; font-weight: 650; }
+.tax-card-count { border-radius: 8px; background: var(--m3-surface-low); }
+.tax-card-desc { font-size: 14px; line-height: 1.75; }
+.tax-card-recent { margin-top: auto; padding-top: 16px; font-size: 12px; }
+.path-block { margin-bottom: 56px; }
+.path-block-head { margin-bottom: 24px; }
+.path-block-head h2 { font-size: 26px; font-weight: 650; letter-spacing: -.025em; }
+.path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.path-card-title { font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.path-card-sub { font-size: 14px; }
+.path-card-desc { font-size: 14px; }
+.path-card-level { border-radius: 8px; }
+.path-card-total { font-size: 13px; }
+.path-stage-chip { border-radius: 7px; padding: 4px 9px; color: var(--text-secondary); }
+.path-stages { max-width: 920px; gap: 48px; }
+.path-stage { padding-top: 32px; }
+.path-stage-head { gap: 20px; margin-bottom: 20px; }
+.path-stage-index { min-width: 44px; color: var(--text-tertiary); font-size: 28px; font-weight: 500; }
+.path-stage-title { font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+.path-stage-desc { max-width: 66ch; font-size: 15px; }
+.path-stage-items { gap: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.path-item { gap: 16px; min-height: 72px; padding: 18px 20px; border-radius: 0; }
+.path-item + .path-item { border-top: 1px solid var(--border); }
+.path-item-step { width: 28px; height: 28px; border: 0; background: var(--m3-surface-low); font-weight: 500; }
+.path-item-title { display: inline-flex; min-height: 28px; align-items: center; font-size: 17px; }
+.path-item-desc { font-size: 14px; }
+.path-item-meta { font-size: 13px; }
+.path-hero-meta { margin-block: 4px 16px; }
+.path-hero-sub { font-size: 19px !important; }
+
+/* 索引与归档：条目是文本，元数据不争夺阅读注意力。 */
+.index-letters { position: sticky; z-index: 5; top: var(--header-h); gap: 8px; padding: 12px 0; background: var(--m3-surface); }
+.index-letter { min-width: 36px; height: 36px; background: transparent; font-size: 14px; font-weight: 600; }
+.index-letter:hover { background: var(--brand-soft); }
+.index-division { margin-bottom: 64px; }
+.index-division-head { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.index-division-head h2 { font-size: 26px; font-weight: 650; letter-spacing: -.025em; }
+.index-group { gap: 20px; padding: 20px 0; border-bottom-style: solid; scroll-margin-top: calc(var(--header-h) + 76px); }
+.index-group-letter { width: 44px; padding-top: 2px; color: var(--text-tertiary); font-size: 22px; font-weight: 500; }
+.index-item { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 16px; min-height: 44px; padding: 8px 0; }
+.index-item + .index-item { border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+.index-link { min-width: 0; font-size: 16px; line-height: 1.65; }
+.index-cat, .index-tags { min-width: 0; font-size: 12px; }
+.index-cat a, .index-cat .ant-tag { color: var(--text-secondary); }
+.index-date { text-align: right; font-size: 13px; }
+.archive-year { margin: 48px 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.archive-year-num { color: var(--text); font-size: 28px; font-weight: 650; letter-spacing: -.025em; }
+.archive-list { border-bottom: 1px solid var(--border); }
+.archive-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: center; min-height: 48px; padding: 10px 0; border-bottom-style: solid; }
+.archive-item:last-child { border-bottom: 0; }
+.archive-date { width: auto; font-size: 13px; }
+.archive-link { min-width: 0; font-size: 16px; line-height: 1.65; }
+.archive-cat { font-size: 13px; }
+
+/* 分类／标签详情沿用同一行列表，保留既有 PostCard 组件。 */
+.post-card-list { display: flex; flex-direction: column; gap: 0; }
+.post-card { padding: 22px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; box-shadow: none; }
+.post-card:hover { transform: none; border-color: var(--border); background: transparent; box-shadow: none; }
+.post-card-title { font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.015em; }
+.post-card-desc { font-size: 15px; line-height: 1.8; }
+.post-card-meta { font-size: 13px; }
+.post-card-tags .ant-tag { border-color: transparent; border-radius: 7px; background: var(--m3-surface-low); }
+
+/* 大量标签提供本地筛选；匹配数变化对辅助技术可见。 */
+.tag-browser { max-width: 960px; }
+.tag-browser-tools { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+.tag-filter { width: min(100%, 420px); min-height: 44px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--m3-surface-low); color: var(--text); font: inherit; font-size: 16px; }
+.tag-filter::placeholder { color: var(--text-tertiary); }
+.tag-filter:focus { border-color: var(--brand); background: var(--bg-elevated); }
+.tag-filter-count { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tag-cloud { gap: 10px; }
+.tag-cloud a { min-height: 36px; padding: 7px 12px; border-radius: 9px; background: transparent; color: var(--text); }
+.tag-cloud a:hover { border-color: var(--border-strong); background: var(--m3-surface-low); }
+.tag-cloud .count { padding-left: 6px; font-variant-numeric: tabular-nums; }
+.tag-empty { padding: 40px 0; color: var(--text-secondary); font-size: 15px; }
+
+/* 关于与页脚：说明文字优先，技术细节退后。 */
+.prose-narrow { max-width: 760px; margin: 0; font-size: 17px; line-height: 1.9; }
+.prose-narrow h2 { margin-top: 48px; font-size: 26px; font-weight: 650; letter-spacing: -.025em; }
+.about-lead { font-size: 21px; line-height: 1.8; }
+.about-card-grid { gap: 16px; }
+.about-card { padding: 22px; border-radius: 16px; background: var(--m3-surface-low); }
+.about-card h3 { font-size: 17px; }
+.about-card p { line-height: 1.75; }
+.site-footer { margin-top: 96px; padding-block: 36px 44px; background: var(--m3-surface-low); font-size: 13px; }
+.site-footer-inner { align-items: flex-start; gap: 32px; }
+.site-footer-brand { max-width: 560px; line-height: 1.75; }
+.site-footer-title { display: block; margin-bottom: 6px; color: var(--text); font-size: 15px; font-weight: 650; }
+.site-footer-note { color: var(--text-tertiary); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 32px; color: var(--text-secondary); }
+.site-footer nav a:hover { color: var(--brand); }
+.not-found-code { background: none; color: var(--text); -webkit-text-fill-color: var(--text); }
+
+@media (max-width: 900px) {
+  .tax-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer-inner { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .collection-page .page-head { margin-bottom: 28px; }
+  .collection-page .crumb { margin-bottom: 14px; }
+  .division-card { padding: 24px 20px; border-radius: 18px; }
+  .division-card-head { gap: 12px; }
+  .division-card-name { font-size: 23px; }
+  .division-card-desc { font-size: 14px; }
+  .division-card-num { font-size: 30px; }
+  .shelf-row { flex-direction: column; gap: 12px; }
+  .shelf-name { width: auto; padding-top: 0; }
+  .shelf-subs { width: 100%; gap: 8px; }
+  .sub-card { min-height: 44px; }
+  .shelf-block-name { font-size: 22px; }
+  .tax-grid, .path-grid { grid-template-columns: 1fr; }
+  .tax-card { min-height: 0; padding: 22px; }
+  .path-card { padding: 22px; }
+  .path-card-title { font-size: 20px; }
+  .path-block-head h2 { font-size: 23px; }
+  .path-stages { gap: 40px; }
+  .path-stage-head { gap: 12px; }
+  .path-stage-title { font-size: 22px; }
+  .path-stage-index { min-width: 34px; font-size: 24px; }
+  .path-item { padding: 16px 14px; gap: 12px; }
+  .path-item-title { font-size: 16px; line-height: 1.55; }
+  .path-item-desc { font-size: 13px; }
+  .index-letters { width: calc(100% + 36px); flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
+  .index-letters::-webkit-scrollbar { display: none; }
+  .index-letter { min-width: 40px; height: 40px; flex-shrink: 0; }
+  .index-division { margin-bottom: 48px; }
+  .index-group { gap: 12px; padding: 16px 0; }
+  .index-group-letter { width: 26px; font-size: 20px; }
+  .index-item { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 0; }
+  .index-link { grid-column: 1 / -1; font-size: 16px; }
+  .index-cat, .index-tags { grid-column: 1; }
+  .index-date { grid-column: 2; font-size: 12px; }
+  .index-item:has(.index-tags) .index-tags { grid-column: 1 / -1; }
+  .archive-item { grid-template-columns: 50px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; }
+  .archive-date { grid-column: 1; grid-row: 1; }
+  .archive-link { grid-column: 2; grid-row: 1; }
+  .archive-cat { grid-column: 2; grid-row: 2; font-size: 12px; }
+  .post-card { padding: 20px 0; }
+  .post-card-title { font-size: 19px; }
+  .post-card-desc { font-size: 14px; }
+  .post-card-meta { gap: 6px 10px; }
+  .tag-browser-tools { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .tag-filter { width: 100%; }
+  .tag-cloud { gap: 8px; }
+  .tag-cloud a { min-height: 44px; }
+  .prose-narrow { font-size: 16px; }
+  .about-lead { font-size: 19px; }
+  .about-card-grid { grid-template-columns: 1fr; }
+  .site-footer { margin-top: 64px; padding-inline: 20px; }
+  .site-footer-inner { gap: 24px; }
+  .site-footer nav a { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tax-card:hover, .path-card:hover, .post-card:hover { transform: none; }
+}

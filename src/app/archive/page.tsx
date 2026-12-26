@@ -13,7 +13,7 @@ export default function ArchivePage() {
   const groups = groupByYear(posts);
 
   return (
-    <div className="container">
+    <div className="container collection-page">
       <header className="page-head">
         <h1>归档</h1>
         <p>共 {posts.length} 件馆藏，按入藏年份整理。</p>
