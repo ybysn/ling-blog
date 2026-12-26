@@ -169,6 +169,10 @@ export default function Header() {
         footer={null}
         closable={false}
         width={620}
+        destroyOnClose
+        afterOpenChange={(open) => {
+          if (open) document.querySelector<HTMLInputElement>('.ant-modal .ant-input')?.focus();
+        }}
         style={{ top: 90 }}
       >
         <Input
@@ -194,6 +198,7 @@ export default function Header() {
               key={r.slug}
               href={`/posts/${r.slug}/`}
               onClick={() => { setSearchOpen(false); setQuery(''); }}
+              className="search-result-item"
               style={{
                 display: 'block',
                 padding: '12px 10px',
@@ -208,7 +213,7 @@ export default function Header() {
                 {r.description}
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <Tag color="purple" style={{ marginInlineEnd: 0 }}>{r.category}</Tag>
+                <Tag style={{ marginInlineEnd: 0 }}>{r.category}</Tag>
                 {r.tags.slice(0, 3).map((t) => (
                   <Tag key={t} style={{ marginInlineEnd: 0 }}>{t}</Tag>
                 ))}

@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { SITE } from '@/lib/site';
 import '@/styles/global.css';
 import 'katex/dist/katex.min.css';
+import '@/styles/apple.css';
 
 export const metadata: Metadata = {
   title: {

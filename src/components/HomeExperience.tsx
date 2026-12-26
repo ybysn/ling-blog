@@ -20,8 +20,8 @@ export default function HomeExperience({ book }: { book: Book }) {
     const root = stageRef.current;
     if (!root) return;
     const rect = root.getBoundingClientRect();
-    root.style.setProperty('--library-x', `${((event.clientX - rect.left) / rect.width - 0.5) * 5}deg`);
-    root.style.setProperty('--library-y', `${((event.clientY - rect.top) / rect.height - 0.5) * -4}deg`);
+    root.style.setProperty('--library-x', `${((event.clientX - rect.left) / rect.width - 0.5) * 3}deg`);
+    root.style.setProperty('--library-y', `${((event.clientY - rect.top) / rect.height - 0.5) * -2}deg`);
   }, [paused]);
 
   return (
@@ -44,16 +44,14 @@ export default function HomeExperience({ book }: { book: Book }) {
 
       <div className={`m3-library-canvas tone-${active} ${paused ? 'is-paused' : ''}`} ref={stageRef}>
         <div className="m3-canvas-toolbar">
-          <div className="m3-segmented" aria-label="选择分馆">
-            <button type="button" className={active === 'computer' ? 'selected' : ''} onClick={() => setActive('computer')}>计算机科学</button>
-            <button type="button" className={active === 'literature' ? 'selected' : ''} onClick={() => setActive('literature')}>中国文学</button>
+          <div className="m3-segmented" role="group" aria-label="选择分馆">
+            <button type="button" className={active === 'computer' ? 'selected' : ''} aria-pressed={active === 'computer'} onClick={() => setActive('computer')}>计算机科学</button>
+            <button type="button" className={active === 'literature' ? 'selected' : ''} aria-pressed={active === 'literature'} onClick={() => setActive('literature')}>中国文学</button>
           </div>
           <button className="m3-icon-button" type="button" onClick={() => setPaused(!paused)} aria-label={paused ? '开启动效' : '暂停动效'} title={paused ? '开启动效' : '暂停动效'}>
             {paused ? <PlayCircleOutlined /> : <PauseOutlined />}
           </button>
         </div>
-        <div className="m3-shape m3-shape-flower" aria-hidden="true" />
-        <div className="m3-shape m3-shape-pill" aria-hidden="true" />
         <div className="m3-shape m3-shape-arch" aria-hidden="true"><span>知</span></div>
         <div className="m3-canvas-grid" aria-hidden="true" />
 

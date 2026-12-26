@@ -68,6 +68,17 @@ export default function ChapterReader({
     return () => window.removeEventListener('scroll', updateActive);
   }, [toc]);
 
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotionPreference = () => document.documentElement.classList.toggle('reduce-motion', media.matches);
+    syncMotionPreference();
+    media.addEventListener('change', syncMotionPreference);
+    return () => {
+      media.removeEventListener('change', syncMotionPreference);
+      document.documentElement.classList.remove('reduce-motion');
+    };
+  }, []);
+
   const bookContents = (
     <nav className="chapter-book-nav" aria-label={`《${bookTitle}》目录`}>
       <Link href={`/books/${bookSlug}/`} className="chapter-book-name">{bookTitle}<span>完整目录</span></Link>
