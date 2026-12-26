@@ -6,6 +6,7 @@ import { getAllBooks, getBookBySlug } from '@/lib/book-registry';
 import { flattenChapters, getChapterCount } from '@/lib/books';
 import { getAllPosts } from '@/lib/posts';
 import { getDivisionOfCategory } from '@/lib/library';
+import BookCover from '@/components/BookCover';
 
 export function generateStaticParams() {
   return getAllBooks().map((b) => ({ book: b.slug }));
@@ -44,10 +45,7 @@ export default function BookCoverPage({ params }: { params: { book: string } }) 
       </nav>
 
       <header className="book-hero">
-        <div className="book-hero-spine">
-          <span className="book-hero-spine-title">{book.title}</span>
-          <span className="book-hero-spine-sub">凌 · 图书馆</span>
-        </div>
+        <BookCover book={book} />
         <div className="book-hero-info">
           <h1>{book.title}</h1>
           <p className="book-hero-sub">{book.subtitle}</p>

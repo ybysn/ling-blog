@@ -54,7 +54,7 @@ export const dsaBook: Book = {
       title: '第三部分 基本数据结构',
       subtitle: '从线性结构到哈希与不相交集合',
       chapters: [
-        { slug: 'stack-queue-monotonic', title: '栈、队列与单调栈' },
+        { slug: 'stack-queue-monotonic', title: '栈、队列与单调结构' },
         { slug: 'linked-list-patterns', title: '链表：指针操作与常见题型' },
         { slug: 'hash-table-collisions', title: '哈希表：冲突解决与装载因子' },
         { slug: 'binary-tree-traversal', title: '二叉树遍历：递归、迭代与 Morris' },

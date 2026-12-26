@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button, Drawer, Input, Modal, Empty, Tag, Tooltip } from 'antd';
@@ -40,7 +40,7 @@ export default function Header() {
     return clean === target || clean.startsWith(target + '/');
   };
 
-  const openSearch = async () => {
+  const openSearch = useCallback(async () => {
     setSearchOpen(true);
     if (!index) {
       try {
@@ -50,7 +50,22 @@ export default function Header() {
         setIndex([]);
       }
     }
-  };
+  }, [index]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        void openSearch();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('ling:open-search', openSearch);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('ling:open-search', openSearch);
+    };
+  }, [openSearch]);
 
   const q = query.trim().toLowerCase();
   const results = !q || !index ? [] : index
@@ -89,7 +104,7 @@ export default function Header() {
           <div className="site-header-actions">
             <Tooltip title="搜索（Ctrl / ⌘ + K）">
               <Button type="text" icon={<SearchOutlined />} onClick={openSearch} aria-label="搜索">
-                搜索
+                <span>搜索</span><kbd className="header-search-key">⌘ K</kbd>
               </Button>
             </Tooltip>
             <Tooltip title={mode === 'dark' ? '切换到亮色' : '切换到暗色'}>

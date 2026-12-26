@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getAllBooks } from '@/lib/book-registry';
 import { getChapterCount } from '@/lib/books';
 import { getAllPosts } from '@/lib/posts';
+import BookCover from '@/components/BookCover';
 
 export const metadata: Metadata = {
   title: '书目',
@@ -34,10 +35,7 @@ export default function BooksPage() {
           const minutes = Math.max(1, Math.round(words / 400));
           return (
             <Link key={b.slug} href={`/books/${b.slug}/`} className="book-card">
-              <div className="book-spine">
-                <span className="book-spine-title">{b.title}</span>
-                <span className="book-spine-sub">凌 · 图书馆</span>
-              </div>
+              <BookCover book={b} />
               <div className="book-card-body">
                 <h2 className="book-card-title">{b.title}</h2>
                 <p className="book-card-sub">{b.subtitle}</p>
