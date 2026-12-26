@@ -77,7 +77,8 @@ export default function ArticleContent({ html, toc }: Props) {
 
   return (
     <div className="post-layout">
-      <div className="article-content" ref={articleRef}>
+      <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文">
+        <a className="skip-link article-skip-link" href="#article-content">跳到正文</a>
         <div dangerouslySetInnerHTML={{ __html: html }} />
       </div>
 

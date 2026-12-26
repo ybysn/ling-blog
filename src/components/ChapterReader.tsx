@@ -133,10 +133,10 @@ export default function ChapterReader({
 
       <div className="chapter-reading-layout">
         <aside className="chapter-sidebar">{bookContents}</aside>
-        <main className="chapter-main">
+        <div className="chapter-main">
           <ArticleContent html={html} toc={[]} />
           {children}
-        </main>
+        </div>
         {toc.length > 0 && (
           <aside className="chapter-outline" aria-label="本章大纲">
             <div className="toc-title">本章大纲</div>

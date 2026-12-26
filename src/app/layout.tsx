@@ -9,6 +9,7 @@ import '@/styles/global.css';
 import 'katex/dist/katex.min.css';
 import '@/styles/apple.css';
 import '@/styles/collections.css';
+import '@/styles/accessibility.css';
 
 export const metadata: Metadata = {
   title: {
@@ -36,10 +37,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">跳到主要内容</a>
         <AntdRegistry>
           <Providers>
             <Header />
-            <main className="site-main">{children}</main>
+            <main id="main-content" className="site-main" tabIndex={-1}>{children}</main>
             <Footer />
           </Providers>
         </AntdRegistry>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button, Drawer, Input, Modal, Empty, Tag, Tooltip } from 'antd';
@@ -32,11 +32,14 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<SearchHit[] | null>(null);
+  const [activeResult, setActiveResult] = useState(-1);
+  const searchId = useId().replace(/:/g, '');
+  const listboxId = `search-results-${searchId}`;
 
   const isActive = (href: string) => {
     const clean = pathname?.replace(/\/$/, '') || '/';
     const target = href.replace(/\/$/, '') || '/';
-    if (target === '/') return clean === '';
+    if (target === '/') return clean === '' || clean === '/';
     return clean === target || clean.startsWith(target + '/');
   };
 
@@ -68,6 +71,7 @@ export default function Header() {
   }, [openSearch]);
 
   const q = query.trim().toLowerCase();
+  useEffect(() => setActiveResult(-1), [q]);
   const results = !q || !index ? [] : index
     .map((item) => {
       const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${(item.aliases ?? []).join(' ')} ${item.category} ${item.body}`.toLowerCase();
@@ -83,6 +87,27 @@ export default function Header() {
     .sort((a, b) => b.score - a.score)
     .slice(0, 8)
     .map((r) => r.item);
+
+  const handleSearchKeys = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!results.length) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = activeResult < 0
+        ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
+        : (activeResult + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+      setActiveResult(next);
+      document.getElementById(`${listboxId}-${next}`)?.scrollIntoView({ block: 'nearest' });
+    } else if (event.key === 'Enter' && activeResult >= 0) {
+      event.preventDefault();
+      document.getElementById(`${listboxId}-${activeResult}`)?.click();
+    }
+  };
+
+  const openResult = () => {
+    setSearchOpen(false);
+    setQuery('');
+    setActiveResult(-1);
+  };
 
   return (
     <>
@@ -146,6 +171,7 @@ export default function Header() {
               key={item.key}
               href={item.href}
               onClick={() => setDrawerOpen(false)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
               style={{
                 padding: '10px 12px',
                 borderRadius: 8,
@@ -164,6 +190,8 @@ export default function Header() {
       </Drawer>
 
       <Modal
+        title="搜索馆藏"
+        aria-label="搜索馆藏"
         open={searchOpen}
         onCancel={() => setSearchOpen(false)}
         footer={null}
@@ -183,27 +211,39 @@ export default function Header() {
           placeholder="搜索标题、别名、标签、正文关键词…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleSearchKeys}
+          role="combobox"
+          aria-label="搜索馆藏"
+          aria-autocomplete="list"
+          aria-expanded={q.length > 0}
+          aria-controls={listboxId}
+          aria-activedescendant={activeResult >= 0 ? `${listboxId}-${activeResult}` : undefined}
           variant="borderless"
           style={{ fontSize: 17, padding: '8px 0' }}
         />
-        <div style={{ borderTop: '1px solid var(--border)', margin: '4px -24px 0', padding: '12px 24px 4px', maxHeight: 420, overflowY: 'auto' }}>
+        <div id={listboxId} role="listbox" aria-label="搜索结果" style={{ borderTop: '1px solid var(--border)', margin: '4px -24px 0', padding: '12px 24px 4px', maxHeight: 420, overflowY: 'auto' }}>
           {!q && (
             <div style={{ color: 'var(--text-tertiary)', fontSize: 13.5, padding: '12px 0' }}>
               输入关键词开始搜索。支持匹配标题、别名、摘要、分类、标签与正文。
             </div>
           )}
-          {q && results.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="没有找到相关文章" />}
-          {results.map((r) => (
+          {q && results.length === 0 && <div role="status"><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="没有找到相关文章" /></div>}
+          {results.map((r, resultIndex) => (
             <Link
               key={r.slug}
+              id={`${listboxId}-${resultIndex}`}
+              role="option"
+              aria-selected={activeResult === resultIndex}
+              tabIndex={-1}
               href={`/posts/${r.slug}/`}
-              onClick={() => { setSearchOpen(false); setQuery(''); }}
-              className="search-result-item"
+              onClick={openResult}
+              className={`search-result-item${activeResult === resultIndex ? ' active' : ''}`}
               style={{
                 display: 'block',
                 padding: '12px 10px',
                 borderRadius: 8,
                 color: 'var(--text)',
+                background: activeResult === resultIndex ? 'var(--bg-soft)' : 'transparent',
               }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'var(--bg-soft)'; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
@@ -222,6 +262,7 @@ export default function Header() {
             </Link>
           ))}
         </div>
+        {q && results.length > 0 && <div className="search-result-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择结果 <kbd>Enter</kbd> 打开</div>}
       </Modal>
     </>
   );
