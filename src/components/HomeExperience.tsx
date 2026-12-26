@@ -1,71 +1,78 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRightOutlined, SearchOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, PauseOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import type { Book } from '@/lib/books';
 import BookCover from './BookCover';
 
 export default function HomeExperience({ book }: { book: Book }) {
-  const sceneRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [active, setActive] = useState<'computer' | 'literature'>('computer');
+  const stageRef = useRef<HTMLDivElement>(null);
 
-  function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'touch' || !window.matchMedia('(pointer: fine)').matches) return;
-    const root = sceneRef.current;
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+  }, []);
+
+  const move = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    if (paused || event.pointerType === 'touch') return;
+    const root = stageRef.current;
     if (!root) return;
     const rect = root.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    root.style.setProperty('--scene-x', `${x * 12}deg`);
-    root.style.setProperty('--scene-y', `${y * -9}deg`);
-  }
-
-  function reset() {
-    sceneRef.current?.style.setProperty('--scene-x', '0deg');
-    sceneRef.current?.style.setProperty('--scene-y', '0deg');
-  }
+    root.style.setProperty('--library-x', `${((event.clientX - rect.left) / rect.width - 0.5) * 5}deg`);
+    root.style.setProperty('--library-y', `${((event.clientY - rect.top) / rect.height - 0.5) * -4}deg`);
+  }, [paused]);
 
   return (
-    <section className="midnight-hero" onPointerMove={move} onPointerLeave={reset} ref={sceneRef}>
-      <div className="midnight-atmosphere" aria-hidden="true">
-        <div className="midnight-grid" />
-        <div className="midnight-orbit orbit-one" />
-        <div className="midnight-orbit orbit-two" />
-        <span className="midnight-coordinate coordinate-one">01 / FOUNDATIONS</span>
-        <span className="midnight-coordinate coordinate-two">30.2741° N · 120.1551° E</span>
+    <section className="m3-hero" onPointerMove={move} onPointerLeave={() => {
+      stageRef.current?.style.setProperty('--library-x', '0deg');
+      stageRef.current?.style.setProperty('--library-y', '0deg');
+    }}>
+      <div className="m3-hero-copy">
+        <div className="m3-hero-copy-inner">
+          <span className="m3-overline"><i /> 一座持续生长的个人图书馆</span>
+          <h1>让知识，<br /><span>成为空间。</span></h1>
+          <p>从计算机科学到中国文学。<br />把零散的阅读，整理成可以反复走进的世界。</p>
+          <div className="m3-hero-actions">
+            <Link href="/library/" className="m3-button m3-button-filled">开始探索 <ArrowRightOutlined /></Link>
+            <button className="m3-button m3-button-text" type="button" onClick={() => window.dispatchEvent(new Event('ling:open-search'))}><SearchOutlined /> 检索馆藏</button>
+          </div>
+        </div>
+        <div className="m3-hero-caption"><span>380 件馆藏</span><span>2 座分馆</span><span>12 条阅读路径</span></div>
       </div>
 
-      <div className="midnight-hero-inner">
-        <div className="midnight-copy">
-          <div className="midnight-eyebrow"><span /> LING LIBRARY <i>EST. 2026</i></div>
-          <h1>不止阅读。<br /><em>进入知识。</em></h1>
-          <p>一座关于计算机科学与中国文学的个人图书馆。<br />从一条索引，到一本完整的书。</p>
-          <div className="midnight-actions">
-            <Link href="/library/" className="midnight-primary">进入图书馆 <ArrowRightOutlined /></Link>
-            <button type="button" className="midnight-search" onClick={() => window.dispatchEvent(new Event('ling:open-search'))}>
-              <SearchOutlined /> 检索馆藏 <kbd>⌘ K</kbd>
-            </button>
+      <div className={`m3-library-canvas tone-${active} ${paused ? 'is-paused' : ''}`} ref={stageRef}>
+        <div className="m3-canvas-toolbar">
+          <div className="m3-segmented" aria-label="选择分馆">
+            <button type="button" className={active === 'computer' ? 'selected' : ''} onClick={() => setActive('computer')}>计算机科学</button>
+            <button type="button" className={active === 'literature' ? 'selected' : ''} onClick={() => setActive('literature')}>中国文学</button>
           </div>
-          <div className="midnight-footnote"><span>CURATED KNOWLEDGE</span><span>OPEN TO THE CURIOUS</span></div>
+          <button className="m3-icon-button" type="button" onClick={() => setPaused(!paused)} aria-label={paused ? '开启动效' : '暂停动效'} title={paused ? '开启动效' : '暂停动效'}>
+            {paused ? <PlayCircleOutlined /> : <PauseOutlined />}
+          </button>
         </div>
+        <div className="m3-shape m3-shape-flower" aria-hidden="true" />
+        <div className="m3-shape m3-shape-pill" aria-hidden="true" />
+        <div className="m3-shape m3-shape-arch" aria-hidden="true"><span>知</span></div>
+        <div className="m3-canvas-grid" aria-hidden="true" />
 
-        <div className="midnight-scene">
-          <div className="midnight-scene-glow" aria-hidden="true" />
-          <div className="midnight-book-stage">
-            <Link href={`/books/${book.slug}/`} className="midnight-book-link" aria-label="打开《数据结构与算法》">
-              <BookCover book={book} className="edition-book-hero" />
-            </Link>
+        {active === 'computer' ? (
+          <div className="m3-book-composition" key="computer">
+            <div className="m3-book-shadow" />
+            <Link href={`/books/${book.slug}/`} className="m3-canvas-book" aria-label="打开《数据结构与算法》"><BookCover book={book} /></Link>
+            <div className="m3-floating-card m3-floating-algorithm"><span>当前藏书</span><strong>6 部 · 42 章</strong><small>完整教材路径</small></div>
+            <Link href="/library/computer/" className="m3-floating-card m3-floating-topic"><span className="m3-mini-symbol">⌘</span><div><strong>计算机科学</strong><small>从基础到系统</small></div><ArrowRightOutlined /></Link>
           </div>
-          <div className="midnight-shelf" aria-hidden="true"><span>COLLECTION 001</span><i /><span>COMPUTER SCIENCE</span></div>
-          <Link href={`/books/${book.slug}/`} className="midnight-featured">
-            <span className="midnight-featured-label">本期馆藏 / 001</span>
-            <strong>{book.title}</strong>
-            <span>{book.parts.length} 部 · 完整教材路径 <ArrowRightOutlined /></span>
-          </Link>
-        </div>
+        ) : (
+          <div className="m3-literature-composition" key="literature">
+            <span className="m3-literature-seal">凌<br />藏</span>
+            <div className="m3-literature-quote">「<span>诗三百，</span><br /><span>一言以蔽之，</span><br /><span>曰思无邪。</span>」</div>
+            <Link href="/library/literature/" className="m3-floating-card m3-floating-topic"><span className="m3-mini-symbol">文</span><div><strong>中国文学</strong><small>从诗经到现当代</small></div><ArrowRightOutlined /></Link>
+          </div>
+        )}
+        <span className="m3-canvas-note">A LIBRARY FOR THE CURIOUS</span>
       </div>
-
-      <div className="midnight-bottom"><span>SCROLL TO EXPLORE</span><i /><span>向下探索</span></div>
     </section>
   );
 }

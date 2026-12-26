@@ -41,7 +41,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(() => ({ mode, toggle }), [mode, toggle]);
 
-  const brand = mode === 'dark' ? '#818cf8' : '#4f46e5';
+  const brand = mode === 'dark' ? '#d0bcff' : '#6750a4';
 
   return (
     <ThemeContext.Provider value={value}>
@@ -52,16 +52,16 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           token: {
             colorPrimary: brand,
             colorInfo: brand,
-            borderRadius: 8,
+            borderRadius: 16,
             fontFamily:
               "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif",
-            colorBgBase: mode === 'dark' ? '#0d1117' : '#ffffff',
-            colorTextBase: mode === 'dark' ? '#e6edf3' : '#1f2328',
+            colorBgBase: mode === 'dark' ? '#141218' : '#fffbfe',
+            colorTextBase: mode === 'dark' ? '#e8e0eb' : '#1d1b20',
           },
           components: {
-            Card: { borderRadiusLG: 14 },
-            Button: { controlHeight: 34 },
-            Input: { controlHeight: 36 },
+            Card: { borderRadiusLG: 28 },
+            Button: { controlHeight: 40, borderRadius: 20 },
+            Input: { controlHeight: 44, borderRadius: 14 },
           },
         }}
       >

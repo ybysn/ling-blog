@@ -6,7 +6,7 @@ import { CalendarOutlined, ClockCircleOutlined, FolderOutlined, ArrowLeftOutline
 import { getAllPosts, getAdjacentPosts, getPostBySlug } from '@/lib/posts';
 import { getDivisionOfCategory } from '@/lib/library';
 import { getBookOfPost } from '@/lib/book-registry';
-import { getAdjacentChapters } from '@/lib/books';
+import { getAdjacentBookChapters } from '@/lib/book-content';
 import ArticleContent from '@/components/ArticleContent';
 
 export function generateStaticParams() {
@@ -38,7 +38,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
   const { prev, next } = getAdjacentPosts(params.slug);
   const division = getDivisionOfCategory(post.category);
   const book = getBookOfPost(params.slug);
-  const chapterNav = book ? getAdjacentChapters(book, params.slug) : null;
+  const chapterNav = book ? getAdjacentBookChapters(book, params.slug) : null;
   const allPosts = getAllPosts();
   const explicit = post.seeAlso
     .map((s) => allPosts.find((p) => p.slug === s))
@@ -48,8 +48,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
     : allPosts.filter((p) => p.category === post.category && p.slug !== post.slug).slice(0, 4);
 
   return (
-    <article>
-      <header className="post-hero">
+    <article className="library-entry">
+      <header className="post-hero entry-hero">
         <div className="post-hero-inner">
           <div className="post-hero-crumb">
             <Link href="/">首页</Link>
@@ -70,7 +70,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
             <div className="post-book-banner">
               <span>
                 本章收录于《<Link href={`/books/${book.slug}/`}>{book.title}</Link>》
-                {' '}第 {chapterNav.self.number} 章
+                {' '}{chapterNav.self.partTitle === '附录' ? `附录 ${chapterNav.self.number}` : `第 ${chapterNav.self.number} 章`}
               </span>
               <Link href={`/books/${book.slug}/${params.slug}/`} className="post-book-link">
                 以章节模式阅读 →
@@ -109,22 +109,22 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
       <ArticleContent html={post.html} toc={post.toc} />
 
-      {seeAlso.length > 0 && (
-        <section className="see-also" aria-label="参见">
-          <h2 className="see-also-title">参见</h2>
-          <div className="see-also-grid">
-            {seeAlso.map((p) => (
-              <Link key={p.slug} href={`/posts/${p.slug}/`} className="see-also-card">
-                <span className="see-also-cat">{p.category}</span>
-                <span className="see-also-name">{p.title}</span>
-                <span className="see-also-desc">{p.description}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <div className="post-footer">
+        {seeAlso.length > 0 && (
+          <section className="see-also" aria-label="参见">
+            <h2 className="see-also-title">参见</h2>
+            <div className="see-also-grid">
+              {seeAlso.map((p) => (
+                <Link key={p.slug} href={`/posts/${p.slug}/`} className="see-also-card">
+                  <span className="see-also-cat">{p.category}</span>
+                  <span className="see-also-name">{p.title}</span>
+                  <span className="see-also-desc">{p.description}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
-      <div className="post-layout" style={{ gridTemplateColumns: 'minmax(0, var(--reading-width))', marginTop: 0 }}>
         <nav className="post-nav" aria-label={book ? '章节导航' : '上下篇'}>
           {book && chapterNav ? (
             <>

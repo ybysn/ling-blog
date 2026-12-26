@@ -10,20 +10,17 @@ import {
   UnorderedListOutlined,
 } from '@ant-design/icons';
 import { getAllBooks, getBookBySlug } from '@/lib/book-registry';
-import { getAdjacentChapters, getChapterCount } from '@/lib/books';
+import { getChapterCount } from '@/lib/books';
+import { getAdjacentBookChapters, getBookSections } from '@/lib/book-content';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
 import ChapterReader from '@/components/ChapterReader';
 
 export function generateStaticParams() {
-  const out: { book: string; chapter: string }[] = [];
-  for (const book of getAllBooks()) {
-    for (const part of book.parts) {
-      for (const chapter of part.chapters) {
-        out.push({ book: book.slug, chapter: chapter.slug });
-      }
-    }
-  }
-  return out;
+  return getAllBooks().flatMap((book) =>
+    getBookSections(book)
+      .flatMap((section) => section.entries)
+      .map((chapter) => ({ book: book.slug, chapter: chapter.slug }))
+  );
 }
 
 export const dynamicParams = false;
@@ -32,9 +29,10 @@ export async function generateMetadata({ params }: { params: { book: string; cha
   const book = getBookBySlug(params.book);
   const post = await getPostBySlug(params.chapter);
   if (!book || !post) return {};
-  const { self } = getAdjacentChapters(book, params.chapter);
+  const { self } = getAdjacentBookChapters(book, params.chapter);
+  const appendix = self?.partTitle === '附录';
   return {
-    title: `第 ${self?.number ?? ''} 章 ${post.title} · ${book.title}`,
+    title: `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} 章`} ${post.title} · ${book.title}`,
     description: post.description,
     keywords: post.tags,
   };
@@ -45,8 +43,11 @@ export default async function ChapterPage({ params }: { params: { book: string; 
   const post = await getPostBySlug(params.chapter);
   if (!book || !post) notFound();
 
-  const { prev, next, self } = getAdjacentChapters(book, params.chapter);
+  const { prev, next, self } = getAdjacentBookChapters(book, params.chapter);
   if (!self) notFound();
+  const appendix = self.partTitle === '附录';
+  const currentLabel = appendix ? `附录 ${self.number}` : `第 ${self.number} 章`;
+  const bookIndex = getAllBooks().findIndex((item) => item.slug === book.slug) + 1;
 
   const allPosts = getAllPosts();
   const explicit = post.seeAlso
@@ -61,16 +62,16 @@ export default async function ChapterPage({ params }: { params: { book: string; 
       <header className="post-hero chapter-hero">
         <div className="post-hero-inner chapter-hero-inner">
           <div className="chapter-hero-top">
-            <div className="chapter-hero-volume">VOL. 001 <span>/</span> {self.partTitle}</div>
-            <div className="chapter-hero-number">{self.number}<span> / {getChapterCount(book)}</span></div>
+            <div className="chapter-hero-volume">VOL. {String(bookIndex).padStart(3, '0')} <span>/</span> {self.partTitle}</div>
+            <div className="chapter-hero-number">{self.number}<span> / {appendix ? '附录' : getChapterCount(book)}</span></div>
           </div>
           <nav className="post-hero-crumb" aria-label="位置">
             <Link href="/">首页</Link><span>/</span>
             <Link href="/books/">书目</Link><span>/</span>
             <Link href={`/books/${book.slug}/`}>{book.title}</Link><span>/</span>
-            <span>第 {self.number} 章</span>
+            <span>{currentLabel}</span>
           </nav>
-          <div className="chapter-hero-label">第 {self.number} 章</div>
+          <div className="chapter-hero-label">{currentLabel}</div>
           <h1>{post.title}</h1>
           {post.description && <p className="post-hero-desc">{post.description}</p>}
           <div className="post-hero-meta">
@@ -93,6 +94,7 @@ export default async function ChapterPage({ params }: { params: { book: string; 
         book={book}
         currentSlug={post.slug}
         currentNumber={self.number}
+        currentLabel={currentLabel}
         html={post.html}
         toc={post.toc}
       >
@@ -113,13 +115,13 @@ export default async function ChapterPage({ params }: { params: { book: string; 
         <nav className="post-nav chapter-post-nav" aria-label="章节导航">
           {prev ? (
             <Link href={`/books/${book.slug}/${prev.slug}/`} className="post-nav-card prev">
-              <span className="post-nav-label"><ArrowLeftOutlined /> 上一章 · 第 {prev.number} 章</span>
+              <span className="post-nav-label"><ArrowLeftOutlined /> 上一节 · {prev.partTitle === '附录' ? `附录 ${prev.number}` : `第 ${prev.number} 章`}</span>
               <span className="post-nav-title">{prev.title}</span>
             </Link>
           ) : <span />}
           {next ? (
             <Link href={`/books/${book.slug}/${next.slug}/`} className="post-nav-card next">
-              <span className="post-nav-label">下一章 · 第 {next.number} 章 <ArrowRightOutlined /></span>
+              <span className="post-nav-label">下一节 · {next.partTitle === '附录' ? `附录 ${next.number}` : `第 ${next.number} 章`} <ArrowRightOutlined /></span>
               <span className="post-nav-title">{next.title}</span>
             </Link>
           ) : (

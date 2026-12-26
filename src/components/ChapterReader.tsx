@@ -6,11 +6,13 @@ import { UnorderedListOutlined } from '@ant-design/icons';
 import ArticleContent from './ArticleContent';
 import type { TocItem } from '@/lib/posts';
 import type { Book } from '@/lib/books';
+import { getBookSections } from '@/lib/book-content';
 
 interface Props {
   book: Book;
   currentSlug: string;
   currentNumber: string;
+  currentLabel: string;
   html: string;
   toc: TocItem[];
   children: React.ReactNode;
@@ -20,21 +22,17 @@ export default function ChapterReader({
   book,
   currentSlug,
   currentNumber,
+  currentLabel,
   html,
   toc,
   children,
 }: Props) {
   const [activeId, setActiveId] = useState('');
   const [progress, setProgress] = useState(0);
-  const { slug: bookSlug, title: bookTitle, parts } = book;
-  let chapterNumber = 0;
-  const chapters = parts.flatMap((part, partIndex) => part.chapters.map((chapter) => ({
-    ...chapter,
-    title: chapter.title ?? chapter.slug,
-    number: String(++chapterNumber),
-    partIndex,
-  })));
-  const currentPart = chapters.find((chapter) => chapter.slug === currentSlug)?.partIndex ?? 0;
+  const { slug: bookSlug, title: bookTitle } = book;
+  const sections = getBookSections(book);
+  const chapters = sections.flatMap((section) => section.entries);
+  const currentSection = chapters.find((chapter) => chapter.slug === currentSlug)?.partTitle;
 
   useEffect(() => {
     const updateProgress = () => {
@@ -73,11 +71,11 @@ export default function ChapterReader({
   const bookContents = (
     <nav className="chapter-book-nav" aria-label={`《${bookTitle}》目录`}>
       <Link href={`/books/${bookSlug}/`} className="chapter-book-name">{bookTitle}<span>完整目录</span></Link>
-      {parts.map((part, partIndex) => (
-        <details key={part.title} open={partIndex === currentPart} className="chapter-part">
-          <summary>{part.title}<span>{part.chapters.length}</span></summary>
+      {sections.map((section) => (
+        <details key={section.title} open={section.title === currentSection} className="chapter-part">
+          <summary>{section.title}<span>{section.entries.length}</span></summary>
           <ol>
-            {chapters.filter((chapter) => chapter.partIndex === partIndex).map((chapter) => (
+            {section.entries.map((chapter) => (
               <li key={chapter.slug}>
                 <Link href={`/books/${bookSlug}/${chapter.slug}/`} className={chapter.slug === currentSlug ? 'active' : ''} aria-current={chapter.slug === currentSlug ? 'page' : undefined}>
                   <span>{chapter.number}</span>{chapter.title}
@@ -111,7 +109,7 @@ export default function ChapterReader({
       </button>
       <div className="chapter-mobile-tools">
         <details>
-          <summary><UnorderedListOutlined /> 本书目录 <span>第 {currentNumber} 章</span></summary>
+          <summary><UnorderedListOutlined /> 本书目录 <span>{currentLabel}</span></summary>
           <div className="chapter-mobile-book">{bookContents}</div>
         </details>
         {toc.length > 0 && <details>
@@ -138,7 +136,7 @@ export default function ChapterReader({
                 </li>
               ))}
             </ul>
-            <div className="chapter-outline-meta"><span>第 {currentNumber} 章</span><span>{Math.round(progress)}%</span></div>
+            <div className="chapter-outline-meta"><span>{currentLabel}</span><span>{Math.round(progress)}%</span></div>
           </aside>
         )}
       </div>

@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getAllBooks, getBookBySlug } from '@/lib/book-registry';
-import { flattenChapters, getChapterCount } from '@/lib/books';
+import { getChapterCount } from '@/lib/books';
+import { getBookSections } from '@/lib/book-content';
 import { getAllPosts } from '@/lib/posts';
 import { getDivisionOfCategory } from '@/lib/library';
 import BookCover from '@/components/BookCover';
@@ -25,7 +26,8 @@ export default function BookCoverPage({ params }: { params: { book: string } }) 
   if (!book) notFound();
 
   const posts = getAllPosts();
-  const all = flattenChapters(book);
+  const sections = getBookSections(book);
+  const all = sections.flatMap((section) => section.entries);
   const words = all.reduce((sum, c) => {
     const p = posts.find((x) => x.slug === c.slug);
     return sum + (p?.wordCount ?? 0);
@@ -79,32 +81,30 @@ export default function BookCoverPage({ params }: { params: { book: string } }) 
       <section className="book-section">
         <h2>目录</h2>
         <div className="book-toc">
-          {book.parts.map((part, pi) => {
-            const startIdx = book.parts.slice(0, pi).reduce((s, p) => s + p.chapters.length, 0);
-            return (
-              <div key={part.title} className="book-part">
-                <div className="book-part-head">
-                  <h3>{part.title}</h3>
-                  {part.subtitle && <span className="book-part-sub">{part.subtitle}</span>}
-                </div>
-                <ol className="book-chapter-list">
-                  {part.chapters.map((ch, ci) => {
-                    const n = startIdx + ci + 1;
-                    const p = posts.find((x) => x.slug === ch.slug);
-                    return (
-                      <li key={ch.slug}>
-                        <Link href={`/books/${book.slug}/${ch.slug}/`} className="book-chapter-link">
-                          <span className="book-chapter-no">第 {n} 章</span>
-                          <span className="book-chapter-title">{ch.title ?? p?.title ?? ch.slug}</span>
-                          {p && <span className="book-chapter-time">{p.readingTime} 分钟</span>}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ol>
+          {sections.map((section) => (
+            <div key={section.title} className="book-part">
+              <div className="book-part-head">
+                <h3>{section.title}</h3>
+                {section.subtitle && <span className="book-part-sub">{section.subtitle}</span>}
               </div>
-            );
-          })}
+              <ol className="book-chapter-list">
+                {section.entries.map((chapter) => {
+                  const p = posts.find((post) => post.slug === chapter.slug);
+                  return (
+                    <li key={chapter.slug}>
+                      <Link href={`/books/${book.slug}/${chapter.slug}/`} className="book-chapter-link">
+                        <span className="book-chapter-no">
+                          {section.kind === 'appendix' ? `附录 ${chapter.number}` : `第 ${chapter.number} 章`}
+                        </span>
+                        <span className="book-chapter-title">{chapter.title ?? p?.title ?? chapter.slug}</span>
+                        {p && <span className="book-chapter-time">{p.readingTime} 分钟</span>}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
         </div>
       </section>
 

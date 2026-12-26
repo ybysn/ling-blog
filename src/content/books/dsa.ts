@@ -105,5 +105,3 @@ export const dsaBook: Book = {
     },
   ],
 };
-
-export const allBooks: Book[] = [dsaBook];

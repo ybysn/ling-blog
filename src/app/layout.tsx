@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SITE } from '@/lib/site';
 import '@/styles/global.css';
+import 'katex/dist/katex.min.css';
 
 export const metadata: Metadata = {
   title: {

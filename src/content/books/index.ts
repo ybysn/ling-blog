@@ -1,0 +1,24 @@
+import type { Book } from '@/lib/books';
+import { dsaBook } from './dsa';
+import { operatingSystemsBook } from './operating-systems';
+import { computerNetworksBook } from './computer-networks';
+import { databaseSystemsBook } from './database-systems';
+import { computerOrganizationBook } from './computer-organization';
+import { frontendEngineeringBook } from './frontend-engineering';
+import { distributedSystemsBook } from './distributed-systems';
+import { llmEngineeringBook } from './llm-engineering';
+import { cloudNativeInfrastructureBook } from './cloud-native-infrastructure';
+import { webApplicationSecurityBook } from './web-application-security';
+
+export const allBooks: Book[] = [
+  dsaBook,
+  operatingSystemsBook,
+  computerNetworksBook,
+  databaseSystemsBook,
+  computerOrganizationBook,
+  frontendEngineeringBook,
+  distributedSystemsBook,
+  llmEngineeringBook,
+  cloudNativeInfrastructureBook,
+  webApplicationSecurityBook,
+];
