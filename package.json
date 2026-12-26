@@ -1,0 +1,40 @@
+{
+  "name": "ling-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "凌 · 图书馆 — 按学科组织的个人图书馆（Next.js + Ant Design）",
+  "scripts": {
+    "dev": "node scripts/build-search-index.mjs && next dev",
+    "build": "node scripts/build-search-index.mjs && next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "^1.24.0",
+    "@ant-design/icons": "^5.5.2",
+    "@ant-design/nextjs-registry": "^1.0.2",
+    "antd": "^5.22.5",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "hast-util-to-html": "^9.0.5",
+    "highlight.js": "^11.10.0",
+    "next": "14.2",
+    "pinyin-pro": "^3.29.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-highlight": "^7.0.1",
+    "rehype-slug": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.1",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2"
+  }
+}

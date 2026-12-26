@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import React from 'react';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+import Providers from '@/components/Providers';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { SITE } from '@/lib/site';
+import '@/styles/global.css';
+
+export const metadata: Metadata = {
+  title: {
+    default: SITE.title,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  keywords: SITE.keywords,
+  authors: [{ name: SITE.author }],
+  openGraph: {
+    title: SITE.title,
+    description: SITE.description,
+    type: 'website',
+    locale: 'zh_CN',
+  },
+};
+
+/* 首帧读取主题，避免暗色模式闪烁 */
+const themeInitScript = `(function(){try{var k='ling-blog-theme';var s=localStorage.getItem(k);var m=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <AntdRegistry>
+          <Providers>
+            <Header />
+            <main className="site-main">{children}</main>
+            <Footer />
+          </Providers>
+        </AntdRegistry>
+      </body>
+    </html>
+  );
+}

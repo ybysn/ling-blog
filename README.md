@@ -1,0 +1,178 @@
+# 凌 · 图书馆
+
+一座按学科组织的个人图书馆。**Next.js 14（App Router）+ Ant Design 5 + TypeScript**，静态导出（SSG），条目以 Markdown 维护。
+
+## 快速开始
+
+```bash
+# 安装依赖
+npm install
+
+# 本地开发（http://localhost:3000）
+npm run dev
+
+# 构建静态站点（产物在 out/）
+npm run build
+
+# 预览构建产物
+npx serve out
+```
+
+> 构建前会自动执行 `scripts/build-search-index.mjs`，把 `content/posts/*.md` 编译成站内搜索索引 `public/search-index.json`。
+
+## 馆藏结构
+
+```
+分馆（division） → 书架（shelf） → 子馆（category） → 条目（post）
+```
+
+- **分馆**：计算机科学（12 个子馆）、中国文学（2 个子馆）
+- **书架**：把若干子馆按主题聚成一组（如「系统与底层」= 操作系统 + 网络与协议 + 数据库）
+- **子馆**：即原来的「分类」，`category` 字段
+- **条目**：即原来的「文章」，`content/posts/<slug>.md`
+
+三种查找方式：
+
+| 入口 | 路由 | 说明 |
+| --- | --- | --- |
+| 分馆 | `/library/` → `/library/[division]/` → `/library/[division]/[category]/` | 按学科逐层进入 |
+| 总索引 | `/catalog/` | 按标题首字拼音 A–Z 分组（`pinyin-pro`），可按分馆查看 |
+| 阅读路径 | `/paths/` → `/paths/[slug]/` | 有序的条目清单，分阶段 |
+
+> 路由用 `/catalog/` 而不是 `/index/`，因为 Next.js 的 `/index` 与路由目录约定冲突，构建时会报 `clientModules` 错误。
+
+## 目录结构
+
+```
+ling-blog/
+├── content/posts/          条目（Markdown + Front-matter）
+├── public/                 静态资源（search-index.json 由脚本生成）
+├── scripts/
+│   └── build-search-index.mjs   搜索索引生成脚本
+├── src/
+│   ├── app/                页面（App Router）
+│   │   ├── page.tsx              首页（分馆入口 + 阅读路径 + 新入藏）
+│   │   ├── posts/[slug]/         条目详情（面包屑到分馆、别名、参见）
+│   │   ├── library/              分馆总览 / [division] / [division]/[category]
+│   │   ├── catalog/              总索引（拼音 A–Z）
+│   │   ├── paths/                阅读路径列表 / [slug] 详情
+│   │   ├── archive/              归档（新入藏）
+│   │   ├── categories/           子馆（兼容旧路由）
+│   │   ├── tags/                 标签云 / [tag] 详情
+│   │   ├── about/                关于
+│   │   ├── sitemap.ts / robots.ts
+│   │   └── not-found.tsx         404
+│   ├── components/
+│   │   ├── Header.tsx            吸顶导航 + 搜索弹窗 + 主题切换
+│   │   ├── Footer.tsx
+│   │   ├── PostCard.tsx
+│   │   ├── ArticleContent.tsx    正文 + 目录高亮 + 代码复制
+│   │   └── Providers.tsx         Ant Design ConfigProvider + 亮/暗主题
+│   ├── lib/
+│   │   ├── posts.ts              Markdown 解析、条目/子馆/标签数据
+│   │   ├── library.ts            分馆、书架、子馆、拼音索引分组
+│   │   ├── paths.ts              阅读路径定义与解析
+│   │   ├── pinyin.ts             标题首字拼音首字母
+│   │   └── site.ts               站点信息与导航
+│   └── styles/global.css         全局样式（亮/暗两套 CSS 变量）
+├── next.config.mjs         output: 'export' 静态导出配置
+└── package.json
+```
+
+## 新增一件馆藏
+
+在 `content/posts/` 下新建 `your-slug.md`：
+
+```markdown
+---
+title: 条目标题
+slug: your-slug
+date: 2026-12-26
+description: 一句话摘要（用于列表与 SEO）
+category: 网络与协议
+tags: [Nginx, HTTP]
+seeAlso: [tls-handshake, http-versions]
+aliases: [反向代理]
+---
+
+## 一级小节
+
+正文内容……
+```
+
+- 文件名即 URL：`/posts/your-slug/`
+- `category` 必须是 `src/lib/library.ts` 里 `SUBLIBRARIES` 已登记的 14 个子馆之一
+- `seeAlso`：显式指定的参见条目 slug（最多 4 个）；留空则自动取同子馆的 4 篇
+- `aliases`：别名，参与站内搜索
+- `draft: true` 不会被打包、也不会进搜索索引
+- 条目内 `##` / `###` 标题会自动生成目录锚点
+
+## 新增一条阅读路径
+
+在 `src/lib/paths.ts` 的 `PATHS` 里追加一项：
+
+```ts
+{
+  slug: 'my-path',
+  title: '路径标题',
+  subtitle: '一句话副标题',
+  description: '这条路径怎么读、适合谁',
+  level: '入门',            // 入门 | 进阶 | 专题
+  division: 'computer',      // computer | literature
+  stages: [
+    { title: '阶段一', description: '这一阶段读什么', items: ['slug-a', 'slug-b'] },
+  ],
+}
+```
+
+- `items` 里填条目 slug，构建时会自动过滤不存在的 slug
+- 路径详情页按阶段编号、按顺序给每个条目编号，并显示所属子馆与预计阅读时长
+
+## 功能清单
+
+- 极简阅读型视觉：亮/暗主题（首帧无闪烁），主色靛蓝 `#4f46e5`
+- 首页：Hero + 分馆入口 + 阅读路径 + 新入藏 + 侧栏
+- 条目页：面包屑到分馆、目录滚动高亮、代码块复制按钮、参见、上下篇
+- 分馆：总览 / 分馆页（按书架分组）/ 子馆页（拼音 A–Z 分组）
+- 总索引：按拼音首字母 A–Z 分组，可按分馆查看
+- 阅读路径：12 条路径，分阶段有序排列
+- 站内搜索：`Ctrl / ⌘ + K` 打开弹窗，匹配标题/别名/摘要/子馆/标签/正文
+- SEO：每页静态 HTML、`title/description/keywords`、Open Graph、`sitemap.xml`、`robots.txt`
+- 响应式：桌面 / 平板 / 手机三档，移动端导航折叠为抽屉
+
+## 部署
+
+产物是 `out/` 目录下的纯静态文件，可部署到任意静态托管：
+
+- **Vercel**：导入仓库，Framework 选 Next.js 即可（已配置 `output: 'export'`）
+- **GitHub Pages / Cloudflare Pages / Netlify**：发布目录填 `out`
+- **自己的 VPS**：把 `out/` 丢给 Nginx 的 `root`
+
+部署前设置环境变量，让 sitemap / robots 使用真实域名：
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build
+```
+
+Nginx 参考配置：
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /var/www/ling-blog;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ $uri/index.html /index.html;
+    }
+}
+```
+
+## 技术要点
+
+- **静态导出 + SSG**：`output: 'export'`，每个页面在构建时预渲染为完整 HTML，可被搜索引擎收录
+- **Ant Design 5**：通过 `ConfigProvider` 的 Design Token 统一主题（主色、圆角、字体），`@ant-design/nextjs-registry` 处理 SSR 样式抽取，避免首屏样式闪烁
+- **Markdown 管线**：`unified` + `remark-parse` + `remark-gfm` + `remark-rehype` + `rehype-slug` + `rehype-autolink-headings` + `rehype-highlight`
+- **拼音索引**：`pinyin-pro` 取标题首字首字母，A–Z 分组
+- **内容零数据库**：新增条目只需丢一个 `.md` 文件
