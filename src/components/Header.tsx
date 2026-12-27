@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useCallback, useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button, Drawer, Input, Modal, Empty, Tag, Tooltip } from 'antd';
+import { Button, Drawer, Input, Modal, Tag, Tooltip } from 'antd';
+import type { InputRef } from 'antd';
 import {
   SearchOutlined,
   MenuOutlined,
@@ -32,9 +33,13 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<SearchHit[] | null>(null);
+  const [searchError, setSearchError] = useState(false);
+  const searchInputRef = useRef<InputRef>(null);
   const [activeResult, setActiveResult] = useState(-1);
   const searchId = useId().replace(/:/g, '');
+  const inputId = `search-input-${searchId}`;
   const listboxId = `search-results-${searchId}`;
+  const statusId = `search-status-${searchId}`;
 
   const isActive = (href: string) => {
     const clean = pathname?.replace(/\/$/, '') || '/';
@@ -45,15 +50,22 @@ export default function Header() {
 
   const openSearch = useCallback(async () => {
     setSearchOpen(true);
-    if (!index) {
+    if (!index && !searchError) {
       try {
         const res = await fetch('/search-index.json');
+        if (!res.ok) throw new Error(`Search index returned ${res.status}`);
         setIndex(await res.json());
       } catch {
-        setIndex([]);
+        setSearchError(true);
       }
     }
-  }, [index]);
+  }, [index, searchError]);
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchError(false);
+    setActiveResult(-1);
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -71,7 +83,6 @@ export default function Header() {
   }, [openSearch]);
 
   const q = query.trim().toLowerCase();
-  useEffect(() => setActiveResult(-1), [q]);
   const results = !q || !index ? [] : index
     .map((item) => {
       const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${(item.aliases ?? []).join(' ')} ${item.category} ${item.body}`.toLowerCase();
@@ -88,6 +99,10 @@ export default function Header() {
     .slice(0, 8)
     .map((r) => r.item);
 
+  useEffect(() => {
+    if (activeResult >= results.length) setActiveResult(-1);
+  }, [activeResult, results.length]);
+
   const handleSearchKeys = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (!results.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -96,7 +111,20 @@ export default function Header() {
         ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
         : (activeResult + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
       setActiveResult(next);
-      document.getElementById(`${listboxId}-${next}`)?.scrollIntoView({ block: 'nearest' });
+      window.requestAnimationFrame(() => {
+        document.getElementById(`${listboxId}-${next}`)?.scrollIntoView({ block: 'nearest' });
+      });
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : results.length - 1;
+      setActiveResult(next);
+      window.requestAnimationFrame(() => {
+        document.getElementById(`${listboxId}-${next}`)?.scrollIntoView({ block: 'nearest' });
+      });
+    } else if (event.key === 'Escape' && activeResult >= 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      setActiveResult(-1);
     } else if (event.key === 'Enter' && activeResult >= 0) {
       event.preventDefault();
       document.getElementById(`${listboxId}-${activeResult}`)?.click();
@@ -120,7 +148,7 @@ export default function Header() {
 
           <nav className="site-nav" aria-label="主导航">
             {NAV.map((item) => (
-              <Link key={item.key} href={item.href} className={isActive(item.href) ? 'active' : ''}>
+              <Link key={item.key} href={item.href} className={isActive(item.href) ? 'active' : ''} aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
               </Link>
             ))}
@@ -193,18 +221,20 @@ export default function Header() {
         title="搜索馆藏"
         aria-label="搜索馆藏"
         open={searchOpen}
-        onCancel={() => setSearchOpen(false)}
+        onCancel={closeSearch}
         footer={null}
-        closable={false}
+        closable={{ 'aria-label': '关闭搜索' }}
+        closeIcon={<CloseOutlined />}
         width={620}
         destroyOnClose
         afterOpenChange={(open) => {
-          if (open) document.querySelector<HTMLInputElement>('.ant-modal .ant-input')?.focus();
+          if (open) searchInputRef.current?.focus();
         }}
         style={{ top: 90 }}
       >
         <Input
-          autoFocus
+          ref={searchInputRef}
+          id={inputId}
           size="large"
           allowClear
           prefix={<SearchOutlined style={{ color: 'var(--text-tertiary)' }} />}
@@ -215,54 +245,48 @@ export default function Header() {
           role="combobox"
           aria-label="搜索馆藏"
           aria-autocomplete="list"
-          aria-expanded={q.length > 0}
-          aria-controls={listboxId}
+          aria-expanded={Boolean(q && index && results.length > 0)}
+          aria-controls={q && index && results.length > 0 ? listboxId : undefined}
           aria-activedescendant={activeResult >= 0 ? `${listboxId}-${activeResult}` : undefined}
+          aria-describedby={statusId}
           variant="borderless"
           style={{ fontSize: 17, padding: '8px 0' }}
         />
-        <div id={listboxId} role="listbox" aria-label="搜索结果" style={{ borderTop: '1px solid var(--border)', margin: '4px -24px 0', padding: '12px 24px 4px', maxHeight: 420, overflowY: 'auto' }}>
-          {!q && (
-            <div style={{ color: 'var(--text-tertiary)', fontSize: 13.5, padding: '12px 0' }}>
-              输入关键词开始搜索。支持匹配标题、别名、摘要、分类、标签与正文。
-            </div>
-          )}
-          {q && results.length === 0 && <div role="status"><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="没有找到相关文章" /></div>}
-          {results.map((r, resultIndex) => (
-            <Link
-              key={r.slug}
-              id={`${listboxId}-${resultIndex}`}
-              role="option"
-              aria-selected={activeResult === resultIndex}
-              tabIndex={-1}
-              href={`/posts/${r.slug}/`}
-              onClick={openResult}
-              className={`search-result-item${activeResult === resultIndex ? ' active' : ''}`}
-              style={{
-                display: 'block',
-                padding: '12px 10px',
-                borderRadius: 8,
-                color: 'var(--text)',
-                background: activeResult === resultIndex ? 'var(--bg-soft)' : 'transparent',
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'var(--bg-soft)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
-            >
-              <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 4 }}>{r.title}</div>
-              <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 6, display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                {r.description}
-              </div>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <Tag style={{ marginInlineEnd: 0 }}>{r.category}</Tag>
-                {r.tags.slice(0, 3).map((t) => (
-                  <Tag key={t} style={{ marginInlineEnd: 0 }}>{t}</Tag>
-                ))}
-                <span style={{ fontSize: 12, color: 'var(--text-tertiary)', marginLeft: 'auto' }}>{r.date}</span>
-              </div>
-            </Link>
-          ))}
+        <div id={statusId} className="search-status" role="status" aria-live="polite" aria-atomic="true">
+          {searchError && '搜索索引暂时不可用，请关闭搜索后重试。'}
+          {!searchError && !index && '正在准备馆藏索引…'}
+          {!searchError && index && !q && '输入关键词，搜索标题、别名、摘要、分类、标签与正文。'}
+          {!searchError && index && q && results.length === 0 && '没有找到相关文章，请尝试其他关键词。'}
+          {!searchError && index && q && results.length > 0 && `找到 ${results.length} 条优先结果，可用上下方向键选择。`}
         </div>
-        {q && results.length > 0 && <div className="search-result-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择结果 <kbd>Enter</kbd> 打开</div>}
+        {q && index && results.length > 0 && (
+          <div id={listboxId} role="listbox" aria-label="搜索结果" className="search-results">
+            {results.map((r, resultIndex) => (
+              <Link
+                key={r.slug}
+                id={`${listboxId}-${resultIndex}`}
+                role="option"
+                aria-selected={activeResult === resultIndex}
+                tabIndex={-1}
+                href={`/posts/${r.slug}/`}
+                onClick={openResult}
+                className={`search-result-item${activeResult === resultIndex ? ' active' : ''}`}
+                onMouseEnter={() => setActiveResult(resultIndex)}
+              >
+                <div className="search-result-title">{r.title}</div>
+                <div className="search-result-description">{r.description}</div>
+                <div className="search-result-meta">
+                  <Tag style={{ marginInlineEnd: 0 }}>{r.category}</Tag>
+                  {r.tags.slice(0, 3).map((t) => (
+                    <Tag key={t} style={{ marginInlineEnd: 0 }}>{t}</Tag>
+                  ))}
+                  <span className="search-result-date">{r.date}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+        {q && results.length > 0 && <div className="search-result-hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择结果 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</div>}
       </Modal>
     </>
   );

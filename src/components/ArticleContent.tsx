@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { message } from 'antd';
+import CodeCopyButton from './CodeCopyButton';
 import type { TocItem } from '@/lib/posts';
 
 interface Props {
@@ -9,49 +9,36 @@ interface Props {
   toc: TocItem[];
 }
 
+interface CodeBlock {
+  id: string;
+  code: string;
+}
+
+function decodeEntities(value: string) {
+  return value.replace(/<[^>]*>/g, '').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, "'").replace(/&/g, '&');
+}
+
 export default function ArticleContent({ html, toc }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
+  const blocks: CodeBlock[] = [];
+  const pattern = /<pre(?:\s[^>]*)?>[\s\S]*?<\/pre>/g;
+  let match: RegExpExecArray | null;
+  let last = 0;
+  const rendered: React.ReactNode[] = [];
 
-  /* 给每个 <pre> 注入复制按钮 */
-  useEffect(() => {
-    const root = articleRef.current;
-    if (!root) return;
-
-    const preList = Array.from(root.querySelectorAll('pre'));
-    const cleanups: (() => void)[] = [];
-
-    preList.forEach((pre) => {
-      if (pre.querySelector('.code-copy-btn')) return;
-      pre.style.position = 'relative';
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'code-copy-btn';
-      btn.textContent = '复制';
-      btn.setAttribute('aria-label', '复制代码');
-
-      const onClick = async () => {
-        const code = pre.querySelector('code')?.textContent ?? '';
-        try {
-          await navigator.clipboard.writeText(code);
-          btn.textContent = '已复制';
-          message.success('代码已复制到剪贴板');
-        } catch {
-          btn.textContent = '复制失败';
-        }
-        window.setTimeout(() => {
-          btn.textContent = '复制';
-        }, 1500);
-      };
-
-      btn.addEventListener('click', onClick);
-      pre.appendChild(btn);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
-    });
-
-    return () => cleanups.forEach((fn) => fn());
-  }, [html]);
+  while ((match = pattern.exec(html)) !== null) {
+    const code = match[0].replace(/^<pre(?:\s[^>]*)?>/, '').replace(/<\/pre>$/, '');
+    const id = String(blocks.length);
+    rendered.push(
+      <div key={`code-${id}`} className="code-block">
+        <div dangerouslySetInnerHTML={{ __html: html.slice(last, pattern.lastIndex) }} />
+        <CodeCopyButton code={decodeEntities(code)} id={id} />
+      </div>
+    );
+    blocks.push({ id, code: decodeEntities(code) });
+    last = pattern.lastIndex;
+  }
 
   /* 滚动监听，高亮当前目录项 */
   useEffect(() => {
@@ -79,7 +66,7 @@ export default function ArticleContent({ html, toc }: Props) {
     <div className="post-layout">
       <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文">
         <a className="skip-link article-skip-link" href="#article-content">跳到正文</a>
-        <div dangerouslySetInnerHTML={{ __html: html }} />
+        {rendered.length > 0 ? <>{rendered}<div dangerouslySetInnerHTML={{ __html: html.slice(last) }} /></> : <div dangerouslySetInnerHTML={{ __html: html }} />}
       </div>
 
       {toc.length > 0 && (

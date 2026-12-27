@@ -104,20 +104,19 @@ export default function ChapterReader({
       <button
         type="button"
         className="chapter-progress"
-        role="progressbar"
-        aria-label={`本章已读 ${Math.round(progress)}%，点击返回顶部`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress)}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label={`返回顶部，本章已读 ${Math.round(progress)}%`}
+        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
         title="返回顶部"
       >
         <svg viewBox="0 0 44 44" aria-hidden="true">
           <circle className="chapter-progress-track" cx="22" cy="22" r="18" pathLength="100" />
           <circle className="chapter-progress-value" cx="22" cy="22" r="18" pathLength="100" style={{ strokeDashoffset: 100 - progress }} />
         </svg>
-        <span>{Math.round(progress)}<small>%</small></span>
+        <span aria-hidden="true">{Math.round(progress)}<small>%</small></span>
       </button>
+      <output className="chapter-progress-status" aria-label="本章阅读进度">
+        {Math.round(progress)}%
+      </output>
       <div className="chapter-mobile-tools">
         <details>
           <summary><UnorderedListOutlined /> 本书目录 <span>{currentLabel}</span></summary>
