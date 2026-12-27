@@ -1,9 +1,8 @@
 // Wrangler configuration for the existing Git-connected Cloudflare Pages project.
 // The Git repository, build command and public environment variables are managed
-// in the Cloudflare Pages dashboard; this file keeps the account and project name
-// explicit for local status checks and deployment commands.
+// in the Cloudflare Pages dashboard. Pass CLOUDFLARE_ACCOUNT_ID explicitly to
+// local Wrangler commands when more than one Cloudflare account is available.
 {
   "name": "ling-blog",
-  "pages_build_output_dir": "./out",
-  "account_id": "bb36bc950d220e287edf4496391de27b"
+  "pages_build_output_dir": "./out"
 }
