@@ -14,6 +14,7 @@ import { getChapterCount } from '@/lib/books';
 import { getAdjacentBookChapters, getBookSections } from '@/lib/book-content';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
 import ChapterReader from '@/components/ChapterReader';
+import ArticleJsonLd from '@/components/ArticleJsonLd';
 import { SITE, SOCIAL_IMAGE } from '@/lib/site';
 import { taxonomySlug } from '@/lib/taxonomy';
 import 'katex/dist/katex.min.css';
@@ -82,6 +83,7 @@ export default async function ChapterPage({ params }: { params: { book: string; 
 
   return (
     <article className="chapter-article">
+      <ArticleJsonLd post={post} path={`/books/${book.slug}/${post.slug}/`} book={{ title: book.title, path: `/books/${book.slug}/` }} />
       <header className="post-hero chapter-hero">
         <div className="post-hero-inner chapter-hero-inner">
           <div className="chapter-hero-top">

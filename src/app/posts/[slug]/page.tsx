@@ -8,6 +8,7 @@ import { getDivisionOfCategory } from '@/lib/library';
 import { getBookOfPost } from '@/lib/book-registry';
 import { getAdjacentBookChapters } from '@/lib/book-content';
 import ArticleContent from '@/components/ArticleContent';
+import ArticleJsonLd from '@/components/ArticleJsonLd';
 import { SITE, SOCIAL_IMAGE } from '@/lib/site';
 import { taxonomySlug } from '@/lib/taxonomy';
 import 'katex/dist/katex.min.css';
@@ -65,6 +66,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
   return (
     <article className="library-entry">
+      <ArticleJsonLd post={post} path={`/posts/${post.slug}/`} />
       <header className="post-hero entry-hero">
         <div className="post-hero-inner">
           <div className="post-hero-crumb">

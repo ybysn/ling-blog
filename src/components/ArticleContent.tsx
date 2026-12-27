@@ -11,11 +11,11 @@ interface Props {
 
 export function decodeEntities(value: string) {
   const amp = String.fromCharCode(38);
-  const decodeCodePoint = (input: string) => {
+  const decodeCodePoint = (input: string, entity: string) => {
     const point = Number(input);
     return Number.isInteger(point) && point >= 0 && point <= 0x10ffff && !(point >= 0xd800 && point <= 0xdfff)
       ? String.fromCodePoint(point)
-      : input;
+      : entity;
   };
   return value
     .replace(/<[^>]*>/g, '')
@@ -25,8 +25,8 @@ export function decodeEntities(value: string) {
     .replaceAll(amp + '#39;', "'")
     .replaceAll(amp + '#039;', "'")
     .replaceAll(amp + 'apos;', "'")
-    .replace(new RegExp(amp + '#x([0-9a-f]+);', 'gi'), (_, hex: string) => decodeCodePoint(`0x${hex}`))
-    .replace(new RegExp(amp + '#([0-9]+);', 'g'), (_, decimal: string) => decodeCodePoint(decimal))
+    .replace(new RegExp(amp + '#x([0-9a-f]+);', 'gi'), (entity, hex: string) => decodeCodePoint(`0x${hex}`, entity))
+    .replace(new RegExp(amp + '#([0-9]+);', 'g'), (entity, decimal: string) => decodeCodePoint(decimal, entity))
     .replaceAll(amp + 'nbsp;', '\u00a0')
     .replaceAll(amp + 'amp;', amp);
 }

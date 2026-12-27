@@ -24,6 +24,8 @@ interface SearchHit {
   aliases?: string[];
   date: string;
   body: string;
+  pinyin?: string;
+  initials?: string;
 }
 
 export default function Header() {
@@ -85,13 +87,17 @@ export default function Header() {
   const q = query.trim().toLowerCase();
   const results = !q || !index ? [] : index
     .map((item) => {
-      const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${(item.aliases ?? []).join(' ')} ${item.category} ${item.body}`.toLowerCase();
+      const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${(item.aliases ?? []).join(' ')} ${item.category} ${item.body} ${item.pinyin ?? ''} ${item.initials ?? ''}`.toLowerCase().replace(/\s+/g, ' ');
+      if (!haystack.includes(q) && !haystack.replace(/\s/g, '').includes(q.replace(/\s/g, ''))) return { item, score: 0 };
       let score = 0;
       if (item.title.toLowerCase().includes(q)) score += 10;
       if (item.description.toLowerCase().includes(q)) score += 5;
       if (item.tags.some((t) => t.toLowerCase().includes(q))) score += 6;
       if (item.category.toLowerCase().includes(q)) score += 3;
       if (item.body.toLowerCase().includes(q)) score += 1;
+      const compactQuery = q.replace(/\s/g, '');
+      if (item.pinyin?.replace(/\s/g, '').includes(compactQuery)) score += 4;
+      if (item.initials?.replace(/\s/g, '').includes(compactQuery)) score += 3;
       return { item, score };
     })
     .filter((r) => r.score > 0)
@@ -175,7 +181,6 @@ export default function Header() {
               icon={<MenuOutlined />}
               onClick={() => setDrawerOpen(true)}
               aria-label="打开菜单"
-              style={{ display: 'none' }}
             />
           </div>
         </div>
