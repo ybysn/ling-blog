@@ -45,6 +45,7 @@ export const webApplicationSecurityBook: Book = {
       subtitle: '代码、数据、请求来源与操作原子性',
       chapters: [
         { slug: 'xss-and-csrf', title: 'XSS 与 CSRF：浏览器中的两类信任混淆' },
+        { slug: 'cors-explained', title: '跨域资源共享与浏览器的读取边界' },
         { slug: 'sql-injection', title: 'SQL 注入与参数化查询' },
         { slug: 'ssrf-and-request-forgery', title: '服务端请求伪造与目的地控制' },
         { slug: 'deserialization-vulnerability', title: '反序列化与对象构造边界' },

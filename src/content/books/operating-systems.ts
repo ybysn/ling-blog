@@ -3,7 +3,7 @@ import type { Book } from '@/lib/books';
 /**
  * 《操作系统导论》
  * 编排参照 OSTEP 的虚拟化、并发、持久化三大主题。
- * 只收录已经成稿的条目；Linux 专题和系统管理内容另列，不混入本卷。
+ * 只收录已经成稿的条目；远程访问等系统管理内容置于附录，不混入核心原理。
  */
 export const operatingSystemsBook: Book = {
   slug: 'operating-systems',
@@ -80,5 +80,6 @@ export const operatingSystemsBook: Book = {
   appendix: [
     { slug: 'linux-troubleshooting', title: '附录 A Linux 系统观测与排障方法' },
     { slug: 'systemd-internals', title: '附录 B systemd 的单元与依赖模型' },
+    { slug: 'ssh-keys-and-tunnels', title: '附录 C SSH 密钥认证与端口转发' },
   ],
 };

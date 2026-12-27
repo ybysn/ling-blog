@@ -27,6 +27,7 @@ export const cloudNativeInfrastructureBook: Book = {
       chapters: [
         { slug: 'twelve-factor-app', title: '十二要素应用：可部署应用的契约' },
         { slug: 'container-runtime-oci', title: '容器运行时：OCI、runc 与 containerd' },
+        { slug: 'docker-image-layers', title: '容器镜像分层与构建缓存' },
       ],
     },
     {

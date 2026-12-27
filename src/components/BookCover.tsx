@@ -20,6 +20,8 @@ const COVER_TONES: Record<string, string> = {
   'programming-languages-and-runtimes': 'cyan',
   'software-engineering-practice': 'amber',
   'compiler-construction': 'violet',
+  'chinese-classical-literature': 'amber',
+  'chinese-modern-literature': 'blue',
 };
 
 const COVER_ENGLISH: Record<string, string> = {
@@ -36,6 +38,8 @@ const COVER_ENGLISH: Record<string, string> = {
   'programming-languages-and-runtimes': 'PROGRAMMING\n& RUNTIMES',
   'software-engineering-practice': 'SOFTWARE\nENGINEERING',
   'compiler-construction': 'COMPILER\nCONSTRUCTION',
+  'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
+  'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
 
 /** 纯 CSS / SVG 书籍封面：书目与阅读页共用同一套装帧语言。 */

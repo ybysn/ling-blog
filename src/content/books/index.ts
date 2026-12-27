@@ -12,6 +12,8 @@ import { webApplicationSecurityBook } from './web-application-security';
 import { programmingLanguagesAndRuntimesBook } from './programming-languages-and-runtimes';
 import { softwareEngineeringPracticeBook } from './software-engineering-practice';
 import { compilerConstructionBook } from './compiler-construction';
+import { chineseClassicalLiteratureBook } from './chinese-classical-literature';
+import { chineseModernLiteratureBook } from './chinese-modern-literature';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -27,4 +29,6 @@ export const allBooks: Book[] = [
   programmingLanguagesAndRuntimesBook,
   softwareEngineeringPracticeBook,
   compilerConstructionBook,
+  chineseClassicalLiteratureBook,
+  chineseModernLiteratureBook,
 ];
