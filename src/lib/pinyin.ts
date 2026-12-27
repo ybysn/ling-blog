@@ -14,3 +14,12 @@ export function firstLetter(text: string): string {
     return '#';
   }
 }
+
+/** 为 Pagefind 文档元数据生成标题、分类、标签和别名的无声调拼音与首字母。 */
+export function searchPinyin(...values: string[]) {
+  const text = values.filter(Boolean).join(' ');
+  return {
+    pinyin: pinyin(text, { toneType: 'none', type: 'array' }).join('').toLowerCase(),
+    initials: pinyin(text, { toneType: 'none', pattern: 'first', type: 'array' }).join('').toLowerCase(),
+  };
+}

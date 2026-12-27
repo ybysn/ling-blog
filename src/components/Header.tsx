@@ -17,15 +17,59 @@ import { useThemeMode } from './Providers';
 
 interface SearchHit {
   slug: string;
+  pagefindScore?: number;
   title: string;
   description: string;
   category: string;
   tags: string[];
   aliases?: string[];
   date: string;
-  body: string;
+  canonicalPath: string;
   pinyin?: string;
   initials?: string;
+}
+
+interface PagefindDocument {
+  url: string;
+  excerpt?: string;
+  meta?: Record<string, string>;
+}
+
+interface PagefindResult {
+  data: () => Promise<PagefindDocument>;
+}
+
+interface PagefindModule {
+  options: (opts: { baseUrl: string }) => Promise<void>;
+  search: (query: string) => Promise<{ results: PagefindResult[] }>;
+}
+
+function splitMeta(value: string | undefined): string[] {
+  return value ? value.split('|').map((item) => item.trim()).filter(Boolean) : [];
+}
+
+function stripExcerpt(value: string | undefined): string {
+  return (value ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function metaScore(item: SearchHit, q: string): number {
+  const compactQuery = q.replace(/\s/g, '');
+  const title = item.title.toLowerCase();
+  const description = item.description.toLowerCase();
+  const category = item.category.toLowerCase();
+  const tags = item.tags.join(' ').toLowerCase();
+  const aliases = (item.aliases ?? []).join(' ').toLowerCase();
+  const haystack = `${title} ${description} ${tags} ${aliases} ${category} ${item.pinyin ?? ''} ${item.initials ?? ''}`;
+  if (!haystack.includes(q) && !haystack.replace(/\s/g, '').includes(compactQuery)) return 0;
+  let score = 0;
+  if (title.includes(q)) score += 10;
+  if (description.includes(q)) score += 5;
+  if (item.tags.some((tag) => tag.toLowerCase().includes(q))) score += 6;
+  if (item.aliases?.some((alias) => alias.toLowerCase().includes(q))) score += 6;
+  if (category.includes(q)) score += 3;
+  if (item.pinyin?.replace(/\s/g, '').includes(compactQuery)) score += 4;
+  if (item.initials?.replace(/\s/g, '').includes(compactQuery)) score += 3;
+  return score;
 }
 
 export default function Header() {
@@ -36,7 +80,11 @@ export default function Header() {
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<SearchHit[] | null>(null);
   const [searchError, setSearchError] = useState(false);
+  const [pagefindResults, setPagefindResults] = useState<SearchHit[]>([]);
+  const [searching, setSearching] = useState(false);
   const searchInputRef = useRef<InputRef>(null);
+  const pagefindRef = useRef<PagefindModule | null>(null);
+  const searchSequence = useRef(0);
   const [activeResult, setActiveResult] = useState(-1);
   const searchId = useId().replace(/:/g, '');
   const inputId = `search-input-${searchId}`;
@@ -50,23 +98,41 @@ export default function Header() {
     return clean === target || clean.startsWith(target + '/');
   };
 
+  const loadSearchIndex = useCallback(async () => {
+    setSearchError(false);
+    try {
+      const metaResponse = await fetch('/search-index.json');
+      if (!metaResponse.ok) throw new Error(`Search metadata returned ${metaResponse.status}`);
+      const meta = await metaResponse.json() as SearchHit[];
+      if (!Array.isArray(meta)) throw new Error('Invalid search metadata');
+
+      if (!pagefindRef.current) {
+        // Pagefind 的运行时 bundle 位于静态导出目录 out/pagefind，不能交给 Next 打包。
+        const dynamicImport = new Function('path', 'return import(path)') as (path: string) => Promise<PagefindModule>;
+        const pagefind = await dynamicImport('/pagefind/pagefind.js');
+        await pagefind.options({ baseUrl: '/' });
+        pagefindRef.current = pagefind;
+      }
+      setIndex(meta);
+    } catch {
+      pagefindRef.current = null;
+      setIndex(null);
+      setSearchError(true);
+    }
+  }, []);
+
   const openSearch = useCallback(async () => {
     setSearchOpen(true);
-    if (!index && !searchError) {
-      try {
-        const res = await fetch('/search-index.json');
-        if (!res.ok) throw new Error(`Search index returned ${res.status}`);
-        setIndex(await res.json());
-      } catch {
-        setSearchError(true);
-      }
-    }
-  }, [index, searchError]);
+    if (!index && !searchError) await loadSearchIndex();
+  }, [index, loadSearchIndex, searchError]);
 
   const closeSearch = () => {
     setSearchOpen(false);
     setSearchError(false);
     setActiveResult(-1);
+    setPagefindResults([]);
+    setSearching(false);
+    searchSequence.current += 1;
   };
 
   useEffect(() => {
@@ -85,25 +151,68 @@ export default function Header() {
   }, [openSearch]);
 
   const q = query.trim().toLowerCase();
-  const results = !q || !index ? [] : index
-    .map((item) => {
-      const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${(item.aliases ?? []).join(' ')} ${item.category} ${item.body} ${item.pinyin ?? ''} ${item.initials ?? ''}`.toLowerCase().replace(/\s+/g, ' ');
-      if (!haystack.includes(q) && !haystack.replace(/\s/g, '').includes(q.replace(/\s/g, ''))) return { item, score: 0 };
-      let score = 0;
-      if (item.title.toLowerCase().includes(q)) score += 10;
-      if (item.description.toLowerCase().includes(q)) score += 5;
-      if (item.tags.some((t) => t.toLowerCase().includes(q))) score += 6;
-      if (item.category.toLowerCase().includes(q)) score += 3;
-      if (item.body.toLowerCase().includes(q)) score += 1;
-      const compactQuery = q.replace(/\s/g, '');
-      if (item.pinyin?.replace(/\s/g, '').includes(compactQuery)) score += 4;
-      if (item.initials?.replace(/\s/g, '').includes(compactQuery)) score += 3;
-      return { item, score };
-    })
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 8)
-    .map((r) => r.item);
+
+  useEffect(() => {
+    if (!searchOpen || !q || !index || !pagefindRef.current) {
+      setPagefindResults([]);
+      setSearching(false);
+      return;
+    }
+    const sequence = ++searchSequence.current;
+    setPagefindResults([]);
+    setSearching(true);
+    void (async () => {
+      try {
+        const response = await pagefindRef.current!.search(query.trim());
+        const documents = await Promise.all(response.results.slice(0, 8).map((result) => result.data()));
+        if (sequence !== searchSequence.current) return;
+        setPagefindResults(documents.map((doc, position) => {
+          const meta = doc.meta ?? {};
+          const url = doc.url || '';
+          return {
+            slug: meta.slug || url.replace(/^\/|\/$/g, '').split('/').pop() || url,
+            title: meta.title || stripExcerpt(doc.excerpt) || url,
+            description: meta.description || stripExcerpt(doc.excerpt),
+            category: meta.category || '未分类',
+            tags: splitMeta(meta.tags),
+            aliases: splitMeta(meta.aliases),
+            date: meta.date || '',
+            canonicalPath: meta.canonicalPath || url,
+            pinyin: meta.pinyin,
+            initials: meta.initials,
+            pagefindScore: 8 - position,
+          };
+        }));
+      } catch {
+        if (sequence === searchSequence.current) setPagefindResults([]);
+      } finally {
+        if (sequence === searchSequence.current) setSearching(false);
+      }
+    })();
+  }, [q, query, searchOpen, index]);
+
+  const results = !q || !index ? [] : (() => {
+    const byPath = new Map<string, { item: SearchHit; score: number; order: number }>();
+    pagefindResults.forEach((item, position) => {
+      const pagefindScore = item.pagefindScore ?? 1;
+      byPath.set(item.canonicalPath, { item, score: 10 + pagefindScore, order: position });
+    });
+    index.forEach((item, position) => {
+      const score = metaScore(item, q);
+      if (!score) return;
+      const existing = byPath.get(item.canonicalPath);
+      if (existing) {
+        existing.score += score;
+        existing.item = { ...existing.item, ...item, description: existing.item.description || item.description };
+      } else {
+        byPath.set(item.canonicalPath, { item, score, order: pagefindResults.length + position });
+      }
+    });
+    return [...byPath.values()]
+      .sort((a, b) => b.score - a.score || a.order - b.order)
+      .slice(0, 8)
+      .map((entry) => entry.item);
+  })();
 
   useEffect(() => {
     if (activeResult >= results.length) setActiveResult(-1);
@@ -141,7 +250,10 @@ export default function Header() {
     setSearchOpen(false);
     setQuery('');
     setActiveResult(-1);
+    setPagefindResults([]);
   };
+
+  const ready = Boolean(index);
 
   return (
     <>
@@ -250,8 +362,8 @@ export default function Header() {
           role="combobox"
           aria-label="搜索馆藏"
           aria-autocomplete="list"
-          aria-expanded={Boolean(q && index && results.length > 0)}
-          aria-controls={q && index && results.length > 0 ? listboxId : undefined}
+          aria-expanded={Boolean(q && ready && results.length > 0)}
+          aria-controls={q && ready && results.length > 0 ? listboxId : undefined}
           aria-activedescendant={activeResult >= 0 ? `${listboxId}-${activeResult}` : undefined}
           aria-describedby={statusId}
           variant="borderless"
@@ -259,21 +371,22 @@ export default function Header() {
         />
         <div id={statusId} className="search-status" role="status" aria-live="polite" aria-atomic="true">
           {searchError && '搜索索引暂时不可用，请关闭搜索后重试。'}
-          {!searchError && !index && '正在准备馆藏索引…'}
-          {!searchError && index && !q && '输入关键词，搜索标题、别名、摘要、分类、标签与正文。'}
-          {!searchError && index && q && results.length === 0 && '没有找到相关文章，请尝试其他关键词。'}
-          {!searchError && index && q && results.length > 0 && `找到 ${results.length} 条优先结果，可用上下方向键选择。`}
+          {!searchError && !ready && '正在准备馆藏索引…'}
+          {!searchError && ready && !q && '输入关键词，搜索标题、别名、摘要、分类、标签与正文。'}
+          {!searchError && ready && q && searching && '正在检索全文…'}
+          {!searchError && ready && q && !searching && results.length === 0 && '没有找到相关文章，请尝试其他关键词。'}
+          {!searchError && ready && q && !searching && results.length > 0 && `找到 ${results.length} 条优先结果，可用上下方向键选择。`}
         </div>
-        {q && index && results.length > 0 && (
+        {q && ready && results.length > 0 && (
           <div id={listboxId} role="listbox" aria-label="搜索结果" className="search-results">
             {results.map((r, resultIndex) => (
               <Link
-                key={r.slug}
+                key={r.canonicalPath}
                 id={`${listboxId}-${resultIndex}`}
                 role="option"
                 aria-selected={activeResult === resultIndex}
                 tabIndex={-1}
-                href={`/posts/${r.slug}/`}
+                href={r.canonicalPath}
                 onClick={openResult}
                 className={`search-result-item${activeResult === resultIndex ? ' active' : ''}`}
                 onMouseEnter={() => setActiveResult(resultIndex)}

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllCategories, getAllPosts, getAllTags } from '@/lib/posts';
 import { DIVISIONS, SUBLIBRARIES } from '@/lib/library';
 import { PATHS } from '@/lib/paths';
-import { getAllBooks } from '@/lib/book-registry';
+import { getAllBooks, getCanonicalPostPath } from '@/lib/book-registry';
 import { SITE_URL } from '@/lib/site';
 import { taxonomySlug } from '@/lib/taxonomy';
 
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   const collectionModified = (filter: (post: (typeof posts)[number]) => boolean) => latestModified(...posts.filter(filter).map((post) => post.slug));
 
-  const postEntries = posts.map((p) => ({
+  const postEntries = posts.filter((p) => getCanonicalPostPath(p.slug) === `/posts/${p.slug}/`).map((p) => ({
     url: `${base}/posts/${p.slug}/`,
     lastModified: modified(p),
     changeFrequency: 'monthly' as const,

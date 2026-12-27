@@ -8,6 +8,17 @@ import type { TocItem } from '@/lib/posts';
 import type { Book } from '@/lib/books';
 import { getBookSections } from '@/lib/book-content';
 
+interface PagefindMeta {
+  title: string;
+  description: string;
+  category: string;
+  tags: string[];
+  aliases: string[];
+  date: string;
+  pinyin: string;
+  initials: string;
+}
+
 interface Props {
   book: Book;
   currentSlug: string;
@@ -15,6 +26,7 @@ interface Props {
   currentLabel: string;
   html: string;
   toc: TocItem[];
+  pagefindMeta: PagefindMeta;
   children: React.ReactNode;
 }
 
@@ -25,6 +37,7 @@ export default function ChapterReader({
   currentLabel,
   html,
   toc,
+  pagefindMeta,
   children,
 }: Props) {
   const [activeId, setActiveId] = useState('');
@@ -100,7 +113,7 @@ export default function ChapterReader({
   );
 
   return (
-    <div className="chapter-experience">
+    <div className="chapter-experience" data-reading-id={currentSlug}>
       <button
         type="button"
         className="chapter-progress"
@@ -133,7 +146,7 @@ export default function ChapterReader({
       <div className="chapter-reading-layout">
         <aside className="chapter-sidebar">{bookContents}</aside>
         <div className="chapter-main">
-          <ArticleContent html={html} toc={[]} />
+          <ArticleContent html={html} toc={[]} pagefind pagefindMeta={pagefindMeta} />
           {children}
         </div>
         {toc.length > 0 && (

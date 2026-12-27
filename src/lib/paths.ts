@@ -757,11 +757,16 @@ export interface ResolvedPath {
 
 export function resolvePath(path: ReadingPath): ResolvedPath {
   const bySlug = new Map(getAllPosts().map((p) => [p.slug, p]));
-  const stages = path.stages.map((stage) => ({
-    title: stage.title,
-    description: stage.description,
-    items: stage.items.map((s) => bySlug.get(s)).filter((p): p is PostMeta => Boolean(p)),
-  }));
+  const stages = path.stages.map((stage) => {
+    const items = stage.items.map((slug) => {
+      const post = bySlug.get(slug);
+      if (!post) {
+        throw new Error(`阅读路径「${path.title}」的阶段「${stage.title}」引用了不存在的条目：${slug}`);
+      }
+      return post;
+    });
+    return { title: stage.title, description: stage.description, items };
+  });
   return { path, stages, total: stages.reduce((n, s) => n + s.items.length, 0) };
 }
 

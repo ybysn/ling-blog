@@ -4,7 +4,7 @@ import { ArrowRightOutlined } from '@ant-design/icons';
 import { getAllPosts } from '@/lib/posts';
 import { DIVISIONS } from '@/lib/library';
 import { getAllPaths } from '@/lib/paths';
-import { getAllBooks } from '@/lib/book-registry';
+import { getAllBooks, getCanonicalPostPath } from '@/lib/book-registry';
 import { getChapterCount } from '@/lib/books';
 import BookCover from '@/components/BookCover';
 import HomeExperience from '@/components/HomeExperience';
@@ -13,11 +13,19 @@ export default function HomePage() {
   const posts = getAllPosts();
   const latest = posts.slice(0, 3);
   const paths = getAllPaths();
-  const book = getAllBooks()[0];
+  const books = getAllBooks();
+  const book = books[0];
+  const stats = {
+    volumes: book ? book.parts.length : 0,
+    chapters: book ? getChapterCount(book) : 0,
+    posts: posts.length,
+    divisions: DIVISIONS.length,
+    paths: paths.length,
+  };
 
   return (
     <div className="home-experience">
-      {book && <HomeExperience book={book} />}
+      {book && <HomeExperience book={book} stats={stats} />}
 
       <div className="container home-body">
         {book && (
@@ -81,7 +89,7 @@ export default function HomePage() {
           </div>
           <div className="m3-latest-list">
             {latest.map((post, index) => (
-              <Link href={`/posts/${post.slug}/`} key={post.slug} className="m3-latest-item">
+              <Link href={getCanonicalPostPath(post.slug)} key={post.slug} className="m3-latest-item">
                 <span className="m3-latest-number">0{index + 1}</span>
                 <div><span>{post.category}</span><h3>{post.title}</h3><p>{post.description}</p></div>
                 <span className="m3-latest-time">{post.readingTime} 分钟</span>

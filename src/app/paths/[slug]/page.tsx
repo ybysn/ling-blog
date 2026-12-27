@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ClockCircleOutlined } from '@ant-design/icons';
 import { PATHS, getPathBySlug, resolvePath } from '@/lib/paths';
 import { getDivision } from '@/lib/library';
+import { getCanonicalPostPath } from '@/lib/book-registry';
 import { pageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
@@ -73,7 +74,7 @@ export default function PathDetailPage({ params }: { params: { slug: string } })
                   <li key={p.slug} className="path-item">
                     <span className="path-item-step">{step}</span>
                     <div className="path-item-body">
-                      <Link href={`/posts/${p.slug}/`} className="path-item-title">
+                      <Link href={getCanonicalPostPath(p.slug)} className="path-item-title">
                         {p.title}
                       </Link>
                       <p className="path-item-desc">{p.description}</p>

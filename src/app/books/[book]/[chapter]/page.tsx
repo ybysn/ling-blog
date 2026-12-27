@@ -9,7 +9,8 @@ import {
   ArrowRightOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons';
-import { getAllBooks, getBookBySlug } from '@/lib/book-registry';
+import { getAllBooks, getBookBySlug, getCanonicalPostPath } from '@/lib/book-registry';
+import { searchPinyin } from '@/lib/pinyin';
 import { getChapterCount } from '@/lib/books';
 import { getAdjacentBookChapters, getBookSections } from '@/lib/book-content';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
@@ -31,12 +32,12 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: { book: string; chapter: string } }) {
   const book = getBookBySlug(params.book);
-  const post = await getPostBySlug(params.chapter);
+  const post = getPostBySlug(params.chapter);
   if (!book || !post) return {};
   const { self } = getAdjacentBookChapters(book, params.chapter);
   const appendix = self?.partTitle === '附录';
   const title = `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} 章`} ${post.title} · ${book.title}`;
-  const url = `/books/${params.book}/${params.chapter}/`;
+  const url = getCanonicalPostPath(params.chapter);
   return {
     title,
     description: post.description,
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: { params: { book: string; cha
 
 export default async function ChapterPage({ params }: { params: { book: string; chapter: string } }) {
   const book = getBookBySlug(params.book);
-  const post = await getPostBySlug(params.chapter);
+  const post = getPostBySlug(params.chapter);
   if (!book || !post) notFound();
 
   const { prev, next, self } = getAdjacentBookChapters(book, params.chapter);
@@ -83,7 +84,7 @@ export default async function ChapterPage({ params }: { params: { book: string; 
 
   return (
     <article className="chapter-article">
-      <ArticleJsonLd post={post} path={`/books/${book.slug}/${post.slug}/`} book={{ title: book.title, path: `/books/${book.slug}/` }} />
+      <ArticleJsonLd post={post} path={getCanonicalPostPath(post.slug)} book={{ title: book.title, path: `/books/${book.slug}/` }} />
       <header className="post-hero chapter-hero">
         <div className="post-hero-inner chapter-hero-inner">
           <div className="chapter-hero-top">
@@ -122,13 +123,14 @@ export default async function ChapterPage({ params }: { params: { book: string; 
         currentLabel={currentLabel}
         html={post.html}
         toc={post.toc}
+        pagefindMeta={{ title: post.title, description: post.description, category: post.category, tags: post.tags, aliases: post.aliases, date: post.date, ...searchPinyin(post.title, post.category, ...post.tags, ...post.aliases) }}
       >
         {seeAlso.length > 0 && (
           <section className="see-also" aria-label="参见">
             <h2 className="see-also-title">参见</h2>
             <div className="see-also-grid">
               {seeAlso.map((item) => (
-                <Link key={item.slug} href={`/posts/${item.slug}/`} className="see-also-card">
+                <Link key={item.slug} href={getCanonicalPostPath(item.slug)} className="see-also-card">
                   <span className="see-also-cat">{item.category}</span>
                   <span className="see-also-name">{item.title}</span>
                   <span className="see-also-desc">{item.description}</span>

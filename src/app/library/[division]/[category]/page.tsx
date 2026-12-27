@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Tag } from 'antd';
 import { getAllPosts, getPostsByCategory } from '@/lib/posts';
+import { getCanonicalPostPath } from '@/lib/book-registry';
 import { DIVISIONS, SUBLIBRARIES, getDivision } from '@/lib/library';
 import { firstLetter } from '@/lib/pinyin';
 import { pageMetadata } from '@/lib/metadata';
@@ -83,7 +84,7 @@ export default function SubLibraryPage({
           <ul className="index-list">
             {letterMap.get(l)!.map((p) => (
               <li key={p.slug} className="index-item">
-                <Link href={`/posts/${p.slug}/`} className="index-link">
+                <Link href={getCanonicalPostPath(p.slug)} className="index-link">
                   {p.title}
                 </Link>
                 {p.tags.length > 0 && (

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import { getAllPosts, groupByYear } from '@/lib/posts';
+import { getCanonicalPostPath } from '@/lib/book-registry';
 
 export const metadata: Metadata = pageMetadata({
   title: '归档',
@@ -31,7 +32,7 @@ export default function ArchivePage() {
             {group.posts.map((post) => (
               <li key={post.slug} className="archive-item">
                 <span className="archive-date">{post.date.slice(5)}</span>
-                <Link href={`/posts/${post.slug}/`} className="archive-link">
+                <Link href={getCanonicalPostPath(post.slug)} className="archive-link">
                   {post.title}
                 </Link>
                 <span className="archive-cat">{post.category}</span>

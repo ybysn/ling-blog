@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import { getAllPosts } from '@/lib/posts';
+import { getCanonicalPostPath } from '@/lib/book-registry';
 import { DIVISIONS, SUBLIBRARIES, groupByPinyin } from '@/lib/library';
 import { firstLetter } from '@/lib/pinyin';
 
@@ -63,7 +64,7 @@ export default function IndexPage() {
               <ul className="index-list">
                 {g.posts.map((p) => (
                   <li key={p.slug} className="index-item">
-                    <Link href={`/posts/${p.slug}/`} className="index-link">
+                    <Link href={getCanonicalPostPath(p.slug)} className="index-link">
                       {p.title}
                     </Link>
                     <span className="index-cat">

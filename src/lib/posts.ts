@@ -43,6 +43,9 @@ export interface Post extends PostMeta {
 }
 
 const POSTS_DIR = path.join(process.cwd(), 'content', 'posts');
+const INDEX_DIR = path.join(process.cwd(), '.content-index');
+const INDEX_META_FILE = path.join(INDEX_DIR, 'posts.json');
+const INDEX_CONTENT_FILE = path.join(INDEX_DIR, 'content.json');
 
 /* ---------------------------------- 工具 ---------------------------------- */
 
@@ -121,13 +124,48 @@ interface RawPost {
   content: string;
 }
 
-function readRawPosts(): RawPost[] {
-  if (!fs.existsSync(POSTS_DIR)) return [];
+interface ContentIndex {
+  posts: RawPost[];
+  bySlug: Map<string, RawPost>;
+  rendered: Map<string, Post>;
+}
+
+let contentIndexCache: ContentIndex | null = null;
+
+function readBuildIndex(): RawPost[] | null {
+  try {
+    if (!fs.existsSync(INDEX_META_FILE) || !fs.existsSync(INDEX_CONTENT_FILE)) return null;
+    const metas = JSON.parse(fs.readFileSync(INDEX_META_FILE, 'utf8')) as (PostMeta & {
+      pinyin?: string;
+      initials?: string;
+      canonicalPath?: string;
+    })[];
+    const contents = JSON.parse(fs.readFileSync(INDEX_CONTENT_FILE, 'utf8')) as Record<string, string>;
+    if (!Array.isArray(metas)) return null;
+    return metas
+      .map((entry) => {
+        const { pinyin: _pinyin, initials: _initials, canonicalPath: _canonicalPath, ...meta } = entry;
+        const content = contents[meta.slug];
+        if (typeof content !== 'string' || meta.draft) return null;
+        return { meta, content };
+      })
+      .filter((item): item is RawPost => Boolean(item));
+  } catch {
+    return null;
+  }
+}
+
+function buildContentIndex(): ContentIndex {
+  const indexed = readBuildIndex();
+  if (indexed) {
+    return { posts: indexed, bySlug: new Map(indexed.map((p) => [p.meta.slug, p])), rendered: new Map() };
+  }
+  if (!fs.existsSync(POSTS_DIR)) return { posts: [], bySlug: new Map(), rendered: new Map() };
   const files = fs
     .readdirSync(POSTS_DIR)
     .filter((f) => f.endsWith('.md') && !f.startsWith('_'));
 
-  return files
+  const posts = files
     .map((file) => {
       const slug = file.replace(/\.md$/, '');
       const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf8');
@@ -152,17 +190,34 @@ function readRawPosts(): RawPost[] {
     })
     .filter((p) => !p.meta.draft)
     .sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1));
+
+  return { posts, bySlug: new Map(posts.map((p) => [p.meta.slug, p])), rendered: new Map() };
+}
+
+/** 构建进程内只扫描、解析一次 Markdown；页面与构建脚本共享同一份元数据。 */
+function getContentIndex(): ContentIndex {
+  if (!contentIndexCache) contentIndexCache = buildContentIndex();
+  return contentIndexCache;
 }
 
 export function getAllPosts(): PostMeta[] {
-  return readRawPosts().map((p) => p.meta);
+  return getContentIndex().posts.map((p) => p.meta);
 }
 
-export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const found = readRawPosts().find((p) => p.meta.slug === slug);
+export function getRawPostContent(slug: string): string | null {
+  return getContentIndex().bySlug.get(slug)?.content ?? null;
+}
+
+export function getPostBySlug(slug: string): Post | null {
+  const index = getContentIndex();
+  const cached = index.rendered.get(slug);
+  if (cached) return cached;
+  const found = index.bySlug.get(slug);
   if (!found) return null;
-  const html = await renderMarkdown(found.content);
-  return { ...found.meta, html, toc: extractToc(found.content) };
+  const html = processor.processSync(found.content);
+  const rendered: Post = { ...found.meta, html: String(html), toc: extractToc(found.content) };
+  index.rendered.set(slug, rendered);
+  return rendered;
 }
 
 export function getAdjacentPosts(slug: string): { prev: PostMeta | null; next: PostMeta | null } {

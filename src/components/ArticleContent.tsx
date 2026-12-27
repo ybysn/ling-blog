@@ -4,9 +4,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import CodeCopyButton from './CodeCopyButton';
 import type { TocItem } from '@/lib/posts';
 
+interface PagefindMeta {
+  title: string;
+  description: string;
+  category: string;
+  tags: string[];
+  aliases: string[];
+  date: string;
+  pinyin: string;
+  initials: string;
+}
+
 interface Props {
   html: string;
   toc: TocItem[];
+  pagefind?: boolean;
+  pagefindMeta?: PagefindMeta;
 }
 
 export function decodeEntities(value: string) {
@@ -50,7 +63,7 @@ export function splitArticleHtml(html: string) {
   return segments;
 }
 
-export default function ArticleContent({ html, toc }: Props) {
+export default function ArticleContent({ html, toc, pagefind = false, pagefindMeta }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
   const rendered = splitArticleHtml(html).map((segment, index) => segment.type === 'prose' ? (
@@ -86,7 +99,19 @@ export default function ArticleContent({ html, toc }: Props) {
 
   return (
     <div className="post-layout">
-      <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文">
+      {pagefind && pagefindMeta && (
+        <div className="sr-only" hidden aria-hidden="true">
+          <span data-pagefind-meta="title">{pagefindMeta.title}</span>
+          <span data-pagefind-meta="description">{pagefindMeta.description}</span>
+          <span data-pagefind-meta="category">{pagefindMeta.category}</span>
+          <span data-pagefind-meta="tags">{pagefindMeta.tags.join('|')}</span>
+          <span data-pagefind-meta="aliases">{pagefindMeta.aliases.join('|')}</span>
+          <span data-pagefind-meta="date">{pagefindMeta.date}</span>
+          <span data-pagefind-meta="pinyin">{pagefindMeta.pinyin}</span>
+          <span data-pagefind-meta="initials">{pagefindMeta.initials}</span>
+        </div>
+      )}
+      <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文" data-pagefind-body={pagefind ? '' : undefined}>
         <a className="skip-link article-skip-link" href="#article-content">跳到正文</a>
         {rendered}
       </div>

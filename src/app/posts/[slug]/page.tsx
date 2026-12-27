@@ -5,7 +5,8 @@ import { Tag } from 'antd';
 import { CalendarOutlined, ClockCircleOutlined, FolderOutlined, ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
 import { getAllPosts, getAdjacentPosts, getPostBySlug } from '@/lib/posts';
 import { getDivisionOfCategory } from '@/lib/library';
-import { getBookOfPost } from '@/lib/book-registry';
+import { getBookLocation, getCanonicalPostPath } from '@/lib/book-registry';
+import { searchPinyin } from '@/lib/pinyin';
 import { getAdjacentBookChapters } from '@/lib/book-content';
 import ArticleContent from '@/components/ArticleContent';
 import ArticleJsonLd from '@/components/ArticleJsonLd';
@@ -20,14 +21,16 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+  const post = getPostBySlug(params.slug);
   if (!post) return {};
-  const url = `/posts/${params.slug}/`;
+  const url = getCanonicalPostPath(params.slug);
+  const isChapterAlias = Boolean(getBookLocation(params.slug));
   return {
     title: post.title,
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: url },
+    ...(isChapterAlias ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -49,12 +52,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function PostPage({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+  const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
   const { prev, next } = getAdjacentPosts(params.slug);
   const division = getDivisionOfCategory(post.category);
-  const book = getBookOfPost(params.slug);
+  const location = getBookLocation(params.slug);
+  const book = location?.book ?? null;
   const chapterNav = book ? getAdjacentBookChapters(book, params.slug) : null;
   const allPosts = getAllPosts();
   const explicit = post.seeAlso
@@ -65,8 +69,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
     : allPosts.filter((p) => p.category === post.category && p.slug !== post.slug).slice(0, 4);
 
   return (
-    <article className="library-entry">
-      <ArticleJsonLd post={post} path={`/posts/${post.slug}/`} />
+    <article className="library-entry" data-reading-id={post.slug}>
+      <ArticleJsonLd post={post} path={getCanonicalPostPath(post.slug)} book={book ? { title: book.title, path: `/books/${book.slug}/` } : undefined} />
       <header className="post-hero entry-hero">
         <div className="post-hero-inner">
           <div className="post-hero-crumb">
@@ -125,7 +129,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
         </div>
       </header>
 
-      <ArticleContent html={post.html} toc={post.toc} />
+      <ArticleContent html={post.html} toc={post.toc} pagefind={!book} pagefindMeta={book ? undefined : { title: post.title, description: post.description, category: post.category, tags: post.tags, aliases: post.aliases, date: post.date, ...searchPinyin(post.title, post.category, ...post.tags, ...post.aliases) }} />
 
       <div className="post-footer">
         {seeAlso.length > 0 && (
@@ -133,7 +137,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
             <h2 className="see-also-title">参见</h2>
             <div className="see-also-grid">
               {seeAlso.map((p) => (
-                <Link key={p.slug} href={`/posts/${p.slug}/`} className="see-also-card">
+                <Link key={p.slug} href={getCanonicalPostPath(p.slug)} className="see-also-card">
                   <span className="see-also-cat">{p.category}</span>
                   <span className="see-also-name">{p.title}</span>
                   <span className="see-also-desc">{p.description}</span>
@@ -167,13 +171,13 @@ export default async function PostPage({ params }: { params: { slug: string } })
           ) : (
             <>
               {prev ? (
-                <Link href={`/posts/${prev.slug}/`} className="post-nav-card prev">
+                <Link href={getCanonicalPostPath(prev.slug)} className="post-nav-card prev">
                   <span className="post-nav-label"><ArrowLeftOutlined /> 上一篇</span>
                   <span className="post-nav-title">{prev.title}</span>
                 </Link>
               ) : <span />}
               {next ? (
-                <Link href={`/posts/${next.slug}/`} className="post-nav-card next">
+                <Link href={getCanonicalPostPath(next.slug)} className="post-nav-card next">
                   <span className="post-nav-label">下一篇 <ArrowRightOutlined /></span>
                   <span className="post-nav-title">{next.title}</span>
                 </Link>

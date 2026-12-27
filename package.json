@@ -4,8 +4,8 @@
   "private": true,
   "description": "凌 · 图书馆 — 按学科组织的个人图书馆（Next.js + Ant Design）",
   "scripts": {
-    "dev": "node scripts/validate-books.mjs && node scripts/build-search-index.mjs && next dev",
-    "build": "node scripts/validate-site-url.mjs && node scripts/validate-books.mjs && node scripts/build-search-index.mjs && next build",
+    "dev": "node scripts/validate-site-url.mjs && node scripts/validate-books.mjs && node scripts/validate-paths.mjs && node scripts/build-content-index.mjs && node scripts/build-search-meta.mjs && next dev",
+    "build": "node scripts/validate-site-url.mjs && node scripts/validate-books.mjs && node scripts/validate-paths.mjs && node scripts/build-content-index.mjs && node scripts/build-search-meta.mjs && next build && node scripts/build-pagefind.mjs",
     "start": "next start",
     "lint": "next lint"
   },
@@ -38,6 +38,7 @@
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",
+    "pagefind": "^1.6.0",
     "typescript": "^5.7.2"
   }
 }

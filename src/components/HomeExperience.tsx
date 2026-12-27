@@ -6,7 +6,7 @@ import { ArrowRightOutlined, PauseOutlined, PlayCircleOutlined, SearchOutlined }
 import type { Book } from '@/lib/books';
 import BookCover from './BookCover';
 
-export default function HomeExperience({ book }: { book: Book }) {
+export default function HomeExperience({ book, stats }: { book: Book; stats: { volumes: number; chapters: number; posts: number; divisions: number; paths: number } }) {
   const [paused, setPaused] = useState(false);
   const [active, setActive] = useState<'computer' | 'literature'>('computer');
   const stageRef = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export default function HomeExperience({ book }: { book: Book }) {
             <button className="m3-button m3-button-text" type="button" onClick={() => window.dispatchEvent(new Event('ling:open-search'))}><SearchOutlined /> 检索馆藏</button>
           </div>
         </div>
-        <div className="m3-hero-caption"><span>380 件馆藏</span><span>2 座分馆</span><span>12 条阅读路径</span></div>
+        <div className="m3-hero-caption"><span>{stats.posts} 件馆藏</span><span>{stats.divisions} 座分馆</span><span>{stats.paths} 条阅读路径</span></div>
       </div>
 
       <div className={`m3-library-canvas tone-${active} ${paused ? 'is-paused' : ''}`} ref={stageRef}>
@@ -59,7 +59,7 @@ export default function HomeExperience({ book }: { book: Book }) {
           <div className="m3-book-composition" key="computer">
             <div className="m3-book-shadow" />
             <Link href={`/books/${book.slug}/`} className="m3-canvas-book" aria-label="打开《数据结构与算法》"><BookCover book={book} /></Link>
-            <div className="m3-floating-card m3-floating-algorithm"><span>当前藏书</span><strong>6 部 · 42 章</strong><small>完整教材路径</small></div>
+            <div className="m3-floating-card m3-floating-algorithm"><span>当前藏书</span><strong>{stats.volumes} 部 · {stats.chapters} 章</strong><small>完整教材路径</small></div>
             <Link href="/library/computer/" className="m3-floating-card m3-floating-topic"><span className="m3-mini-symbol">⌘</span><div><strong>计算机科学</strong><small>从基础到系统</small></div><ArrowRightOutlined /></Link>
           </div>
         ) : (

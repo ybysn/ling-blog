@@ -18,7 +18,7 @@ npm run build
 npx serve out
 ```
 
-> 构建前会自动执行 `scripts/build-search-index.mjs`，把 `content/posts/*.md` 编译成站内搜索索引 `public/search-index.json`。
+> 构建前会自动执行 `scripts/validate-paths.mjs` 校验阅读路径引用，并由 `scripts/build-content-index.mjs` 生成统一内容元数据、`scripts/build-search-meta.mjs` 写入 `public/search-index.json`；构建后再运行 `scripts/build-pagefind.mjs` 生成静态分块全文索引 `out/pagefind/`。客户端合并 Pagefind 正文命中与元数据中的标题、别名、标签和拼音/首字母匹配。
 
 ## 馆藏结构
 
@@ -48,7 +48,10 @@ ling-blog/
 ├── content/posts/          条目（Markdown + Front-matter）
 ├── public/                 静态资源（search-index.json 由脚本生成）
 ├── scripts/
-│   └── build-search-index.mjs   搜索索引生成脚本
+│   ├── build-content-index.mjs  构建期内容元数据与拼音索引
+│   ├── build-search-meta.mjs    搜索元数据输出到 public
+│   ├── build-pagefind.mjs       Pagefind 全文索引生成脚本
+│   └── validate-paths.mjs       阅读路径引用校验
 ├── src/
 │   ├── app/                页面（App Router）
 │   │   ├── page.tsx              首页（分馆入口 + 阅读路径 + 新入藏）
@@ -100,7 +103,7 @@ aliases: [反向代理]
 正文内容……
 ```
 
-- 文件名即 URL：`/posts/your-slug/`
+- 文件名即 slug；未收入书目的条目使用 `/posts/<slug>/`，收入书目的章节统一使用 `/books/<book>/<slug>/`，原 `/posts/<slug>/` 保留为 canonical 指向章节页的兼容别名。
 - `category` 必须是 `src/lib/library.ts` 里 `SUBLIBRARIES` 已登记的 14 个子馆之一
 - `seeAlso`：显式指定的参见条目 slug（最多 4 个）；留空则自动取同子馆的 4 篇
 - `aliases`：别名，参与站内搜索
