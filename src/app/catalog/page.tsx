@@ -1,14 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllPosts } from '@/lib/posts';
 import { DIVISIONS, SUBLIBRARIES, groupByPinyin } from '@/lib/library';
 import { firstLetter } from '@/lib/pinyin';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '总索引',
   description: '全部馆藏按标题首字拼音 A–Z 排列，可按分馆筛选。',
-};
+  path: '/catalog/',
+});
 
 export default function IndexPage() {
   const posts = getAllPosts();

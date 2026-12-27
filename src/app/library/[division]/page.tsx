@@ -8,6 +8,7 @@ import {
   getDivision,
   getDivisionPosts,
 } from '@/lib/library';
+import { pageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
   return DIVISIONS.map((d) => ({ division: d.id }));
@@ -18,10 +19,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: { division: string } }) {
   const division = getDivision(params.division);
   if (!division) return {};
-  return {
+  return pageMetadata({
     title: `${division.name}分馆`,
     description: division.description,
-  };
+    path: `/library/${division.id}/`,
+  });
 }
 
 export default function DivisionPage({ params }: { params: { division: string } }) {

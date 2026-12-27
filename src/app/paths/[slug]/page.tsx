@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ClockCircleOutlined } from '@ant-design/icons';
 import { PATHS, getPathBySlug, resolvePath } from '@/lib/paths';
 import { getDivision } from '@/lib/library';
+import { pageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
   return PATHS.map((p) => ({ slug: p.slug }));
@@ -14,10 +15,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const path = getPathBySlug(params.slug);
   if (!path) return {};
-  return {
+  return pageMetadata({
     title: `${path.title} · 阅读路径`,
     description: path.description,
-  };
+    path: `/paths/${path.slug}/`,
+  });
 }
 
 export default function PathDetailPage({ params }: { params: { slug: string } }) {

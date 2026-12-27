@@ -3,11 +3,13 @@ import { getAllCategories, getAllPosts, getAllTags } from '@/lib/posts';
 import { DIVISIONS, SUBLIBRARIES } from '@/lib/library';
 import { PATHS } from '@/lib/paths';
 import { getAllBooks } from '@/lib/book-registry';
+import { SITE_URL } from '@/lib/site';
+import { taxonomySlug } from '@/lib/taxonomy';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com';
+  const base = SITE_URL;
   const posts = getAllPosts();
 
   const postEntries = posts.map((p) => ({
@@ -18,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const categoryEntries = getAllCategories().map((c) => ({
-    url: `${base}/categories/${encodeURIComponent(c.name)}/`,
+    url: `${base}/categories/${taxonomySlug(c.name)}/`,
     changeFrequency: 'weekly' as const,
     priority: 0.5,
   }));
 
   const tagEntries = getAllTags().map((t) => ({
-    url: `${base}/tags/${encodeURIComponent(t.name)}/`,
+    url: `${base}/tags/${taxonomySlug(t.name)}/`,
     changeFrequency: 'weekly' as const,
     priority: 0.4,
   }));
@@ -56,6 +58,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       }))
     ),
+    ...(b.appendix ?? []).map((ch) => ({
+      url: `${base}/books/${b.slug}/${ch.slug}/`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
   ]);
 
   return [
@@ -66,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/paths/`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/archive/`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${base}/tags/`, changeFrequency: 'weekly', priority: 0.5 },
+    { url: `${base}/categories/`, changeFrequency: 'weekly', priority: 0.5 },
     { url: `${base}/about/`, changeFrequency: 'monthly', priority: 0.5 },
     ...postEntries,
     ...bookEntries,

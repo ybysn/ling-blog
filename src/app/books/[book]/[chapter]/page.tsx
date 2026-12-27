@@ -14,6 +14,9 @@ import { getChapterCount } from '@/lib/books';
 import { getAdjacentBookChapters, getBookSections } from '@/lib/book-content';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
 import ChapterReader from '@/components/ChapterReader';
+import { SITE, SOCIAL_IMAGE } from '@/lib/site';
+import { taxonomySlug } from '@/lib/taxonomy';
+import 'katex/dist/katex.min.css';
 
 export function generateStaticParams() {
   return getAllBooks().flatMap((book) =>
@@ -31,10 +34,30 @@ export async function generateMetadata({ params }: { params: { book: string; cha
   if (!book || !post) return {};
   const { self } = getAdjacentBookChapters(book, params.chapter);
   const appendix = self?.partTitle === '附录';
+  const title = `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} 章`} ${post.title} · ${book.title}`;
+  const url = `/books/${params.book}/${params.chapter}/`;
   return {
-    title: `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} 章`} ${post.title} · ${book.title}`,
+    title,
     description: post.description,
     keywords: post.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: post.description,
+      type: 'article',
+      url,
+      publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
+      authors: [SITE.author],
+      tags: post.tags,
+      images: [SOCIAL_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: post.description,
+      images: [SOCIAL_IMAGE.url],
+    },
   };
 }
 
@@ -81,7 +104,7 @@ export default async function ChapterPage({ params }: { params: { book: string; 
           {post.tags.length > 0 && (
             <div className="chapter-hero-tags">
               {post.tags.map((tag) => (
-                <Link key={tag} href={`/tags/${encodeURIComponent(tag)}/`}>
+                <Link key={tag} href={`/tags/${taxonomySlug(tag)}/`}>
                   <Tag style={{ marginInlineEnd: 0 }}>{tag}</Tag>
                 </Link>
               ))}

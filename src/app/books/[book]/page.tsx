@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllBooks, getBookBySlug } from '@/lib/book-registry';
 import { getChapterCount } from '@/lib/books';
 import { getBookSections } from '@/lib/book-content';
@@ -18,7 +19,7 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { book: string } }): Metadata {
   const b = getBookBySlug(params.book);
   if (!b) return {};
-  return { title: b.title, description: b.subtitle };
+  return pageMetadata({ title: b.title, description: b.subtitle, path: `/books/${b.slug}/` });
 }
 
 export default function BookCoverPage({ params }: { params: { book: string } }) {

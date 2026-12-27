@@ -7,13 +7,13 @@
   --bg-elevated: #ffffff;
   --text: #1d1d1f;
   --text-secondary: #4f4f55;
-  --text-tertiary: #6e6e73;
+  --text-tertiary: #59595f;
   --border: #e3e3e8;
   --border-strong: #c7c7cc;
   --brand: #0062ce;
   --brand-soft: #e7f1fc;
   --brand-contrast: #ffffff;
-  --m3-primary: #0071ec;
+  --m3-primary: #0071ec; /* 实心按钮底色；文字链接使用 --brand 的较深蓝色。 */
   --m3-on-primary: #ffffff;
   --m3-primary-container: #e7f1fc;
   --m3-on-primary-container: #004a99;

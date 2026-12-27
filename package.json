@@ -5,7 +5,7 @@
   "description": "凌 · 图书馆 — 按学科组织的个人图书馆（Next.js + Ant Design）",
   "scripts": {
     "dev": "node scripts/validate-books.mjs && node scripts/build-search-index.mjs && next dev",
-    "build": "node scripts/validate-books.mjs && node scripts/build-search-index.mjs && next build",
+    "build": "node scripts/validate-site-url.mjs && node scripts/validate-books.mjs && node scripts/build-search-index.mjs && next build",
     "start": "next start",
     "lint": "next lint"
   },

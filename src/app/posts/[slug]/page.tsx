@@ -8,6 +8,9 @@ import { getDivisionOfCategory } from '@/lib/library';
 import { getBookOfPost } from '@/lib/book-registry';
 import { getAdjacentBookChapters } from '@/lib/book-content';
 import ArticleContent from '@/components/ArticleContent';
+import { SITE, SOCIAL_IMAGE } from '@/lib/site';
+import { taxonomySlug } from '@/lib/taxonomy';
+import 'katex/dist/katex.min.css';
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -18,15 +21,28 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const post = await getPostBySlug(params.slug);
   if (!post) return {};
+  const url = `/posts/${params.slug}/`;
   return {
     title: post.title,
     description: post.description,
     keywords: post.tags,
+    alternates: { canonical: url },
     openGraph: {
       title: post.title,
       description: post.description,
       type: 'article',
+      url,
       publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
+      authors: [SITE.author],
+      tags: post.tags,
+      images: [SOCIAL_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.description,
+      images: [SOCIAL_IMAGE.url],
     },
   };
 }
@@ -88,7 +104,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
           {post.tags.length > 0 && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
               {post.tags.map((tag) => (
-                <Link key={tag} href={`/tags/${encodeURIComponent(tag)}/`}>
+                <Link key={tag} href={`/tags/${taxonomySlug(tag)}/`}>
                   <Tag style={{ marginInlineEnd: 0 }}>{tag}</Tag>
                 </Link>
               ))}

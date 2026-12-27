@@ -5,6 +5,7 @@ import { Tag } from 'antd';
 import { getAllPosts, getPostsByCategory } from '@/lib/posts';
 import { DIVISIONS, SUBLIBRARIES, getDivision } from '@/lib/library';
 import { firstLetter } from '@/lib/pinyin';
+import { pageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
   const posts = getAllPosts();
@@ -26,10 +27,11 @@ export async function generateMetadata({
 }) {
   const category = decodeURIComponent(params.category);
   const posts = getPostsByCategory(category);
-  return {
+  return pageMetadata({
     title: `${category} · ${getDivision(params.division)?.name ?? ''}分馆`,
     description: `${category} 子馆共 ${posts.length} 件馆藏。${SUBLIBRARIES[category]?.description ?? ''}`,
-  };
+    path: `/library/${params.division}/${encodeURIComponent(category)}/`,
+  });
 }
 
 export default function SubLibraryPage({

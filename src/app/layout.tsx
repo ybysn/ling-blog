@@ -4,14 +4,14 @@ import { AntdRegistry } from '@ant-design/nextjs-registry';
 import Providers from '@/components/Providers';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { SITE } from '@/lib/site';
+import { SITE, SITE_URL, SOCIAL_IMAGE } from '@/lib/site';
 import '@/styles/global.css';
-import 'katex/dist/katex.min.css';
 import '@/styles/apple.css';
 import '@/styles/collections.css';
 import '@/styles/accessibility.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE.title,
     template: `%s · ${SITE.name}`,
@@ -19,11 +19,21 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: SITE.keywords,
   authors: [{ name: SITE.author }],
+  alternates: { canonical: '/' },
   openGraph: {
     title: SITE.title,
     description: SITE.description,
     type: 'website',
     locale: 'zh_CN',
+    url: '/',
+    siteName: SITE.title,
+    images: [SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE.title,
+    description: SITE.description,
+    images: [SOCIAL_IMAGE.url],
   },
 };
 

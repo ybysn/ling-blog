@@ -1,12 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllPosts, groupByYear } from '@/lib/posts';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '归档',
   description: '按年份浏览全部文章',
-};
+  path: '/archive/',
+});
 
 export default function ArchivePage() {
   const posts = getAllPosts();

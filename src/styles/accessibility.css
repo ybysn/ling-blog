@@ -48,7 +48,8 @@
 .search-result-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .search-result-date { margin-left: auto; color: var(--text-tertiary); font-size: 12px; }
 .search-result-hint { line-height: 1.9; }
-.chapter-progress-status {
+.chapter-progress-status,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -70,7 +71,7 @@
 .code-block { position: relative; }
 .code-block > .code-copy-btn { top: 10px; }
 .article-content .code-block > .code-copy-btn:focus, .article-content .code-block:hover > .code-copy-btn { opacity: 1; }
-.article-content .code-block > pre:first-child { margin-top: 0; }
+.article-content .code-block > div > pre:first-child { margin-top: 0; }
 
 /* 200% 文本缩放后允许导航自然换行，避免固定高度裁切。 */
 @media (max-width: 768px) {

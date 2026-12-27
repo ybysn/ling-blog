@@ -1,12 +1,14 @@
 import React from 'react';
 import TagBrowser from '@/components/TagBrowser';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllTags } from '@/lib/posts';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '标签',
   description: '按标签浏览全部文章',
-};
+  path: '/tags/',
+});
 
 export default function TagsPage() {
   const tags = getAllTags();

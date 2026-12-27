@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { taxonomySlug } from '@/lib/taxonomy';
 
 interface TagItem {
   name: string;
@@ -34,7 +35,7 @@ export default function TagBrowser({ tags }: { tags: TagItem[] }) {
       {filtered.length > 0 ? (
         <div className="tag-cloud">
           {filtered.map((tag) => (
-            <Link key={tag.name} href={`/tags/${encodeURIComponent(tag.name)}/`}>
+            <Link key={tag.name} href={`/tags/${taxonomySlug(tag.name)}/`}>
               {tag.name}<span className="count">{tag.count}</span>
             </Link>
           ))}

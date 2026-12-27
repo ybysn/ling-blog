@@ -9,36 +9,58 @@ interface Props {
   toc: TocItem[];
 }
 
-interface CodeBlock {
-  id: string;
-  code: string;
+export function decodeEntities(value: string) {
+  const amp = String.fromCharCode(38);
+  const decodeCodePoint = (input: string) => {
+    const point = Number(input);
+    return Number.isInteger(point) && point >= 0 && point <= 0x10ffff && !(point >= 0xd800 && point <= 0xdfff)
+      ? String.fromCodePoint(point)
+      : input;
+  };
+  return value
+    .replace(/<[^>]*>/g, '')
+    .replaceAll(amp + 'lt;', '<')
+    .replaceAll(amp + 'gt;', '>')
+    .replaceAll(amp + 'quot;', '"')
+    .replaceAll(amp + '#39;', "'")
+    .replaceAll(amp + '#039;', "'")
+    .replaceAll(amp + 'apos;', "'")
+    .replace(new RegExp(amp + '#x([0-9a-f]+);', 'gi'), (_, hex: string) => decodeCodePoint(`0x${hex}`))
+    .replace(new RegExp(amp + '#([0-9]+);', 'g'), (_, decimal: string) => decodeCodePoint(decimal))
+    .replaceAll(amp + 'nbsp;', '\u00a0')
+    .replaceAll(amp + 'amp;', amp);
 }
 
-function decodeEntities(value: string) {
-  return value.replace(/<[^>]*>/g, '').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, "'").replace(/&/g, '&');
+export function splitArticleHtml(html: string) {
+  const pattern = /<pre(?:\s[^>]*)?>[\s\S]*?<\/pre>/g;
+  const segments: ({ type: 'prose'; html: string } | { type: 'code'; id: string; html: string; code: string })[] = [];
+  let match: RegExpExecArray | null;
+  let last = 0;
+  let index = 0;
+  while ((match = pattern.exec(html)) !== null) {
+    const before = html.slice(last, match.index);
+    if (before) segments.push({ type: 'prose', html: before });
+    const code = match[0].replace(/^<pre(?:\s[^>]*)?>/, '').replace(/<\/pre>$/, '');
+    segments.push({ type: 'code', id: String(index), html: match[0], code: decodeEntities(code) });
+    index += 1;
+    last = pattern.lastIndex;
+  }
+  const after = html.slice(last);
+  if (after || !segments.length) segments.push({ type: 'prose', html: after });
+  return segments;
 }
 
 export default function ArticleContent({ html, toc }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
-  const blocks: CodeBlock[] = [];
-  const pattern = /<pre(?:\s[^>]*)?>[\s\S]*?<\/pre>/g;
-  let match: RegExpExecArray | null;
-  let last = 0;
-  const rendered: React.ReactNode[] = [];
-
-  while ((match = pattern.exec(html)) !== null) {
-    const code = match[0].replace(/^<pre(?:\s[^>]*)?>/, '').replace(/<\/pre>$/, '');
-    const id = String(blocks.length);
-    rendered.push(
-      <div key={`code-${id}`} className="code-block">
-        <div dangerouslySetInnerHTML={{ __html: html.slice(last, pattern.lastIndex) }} />
-        <CodeCopyButton code={decodeEntities(code)} id={id} />
-      </div>
-    );
-    blocks.push({ id, code: decodeEntities(code) });
-    last = pattern.lastIndex;
-  }
+  const rendered = splitArticleHtml(html).map((segment, index) => segment.type === 'prose' ? (
+    <div key={`prose-${index}`} dangerouslySetInnerHTML={{ __html: segment.html }} />
+  ) : (
+    <div key={`code-${segment.id}`} className="code-block">
+      <div dangerouslySetInnerHTML={{ __html: segment.html }} />
+      <CodeCopyButton code={segment.code} />
+    </div>
+  ));
 
   /* 滚动监听，高亮当前目录项 */
   useEffect(() => {
@@ -66,7 +88,7 @@ export default function ArticleContent({ html, toc }: Props) {
     <div className="post-layout">
       <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文">
         <a className="skip-link article-skip-link" href="#article-content">跳到正文</a>
-        {rendered.length > 0 ? <>{rendered}<div dangerouslySetInnerHTML={{ __html: html.slice(last) }} /></> : <div dangerouslySetInnerHTML={{ __html: html }} />}
+        {rendered}
       </div>
 
       {toc.length > 0 && (

@@ -7,6 +7,24 @@ export const SITE = {
   keywords: ['图书馆', '计算机科学', '中国文学', '读书笔记', '知识库', '算法', '操作系统', '网络'],
 };
 
+/** 不依赖部署环境变量也能生成正确的公开 URL；环境变量只用于有意的域名切换。 */
+export function getSiteUrl() {
+  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://ling-blog-2zh.pages.dev';
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.hostname === 'example.com' || url.username || url.password || url.search || url.hash) {
+    throw new Error('NEXT_PUBLIC_SITE_URL 必须是有效的公开 HTTPS 域名，不能包含凭据、查询参数或片段。');
+  }
+  return url.origin;
+}
+
+export const SITE_URL = getSiteUrl();
+export const SOCIAL_IMAGE = {
+  url: '/social-card.png',
+  width: 1200,
+  height: 630,
+  alt: '凌 · 图书馆——两个世界，一座图书馆',
+};
+
 export interface NavItem {
   key: string;
   label: string;

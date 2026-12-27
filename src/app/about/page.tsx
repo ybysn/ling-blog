@@ -1,14 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getStats } from '@/lib/posts';
 import { DIVISIONS } from '@/lib/library';
 import { PATHS } from '@/lib/paths';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '关于',
   description: '关于「凌 · 图书馆」：一座按学科组织的个人图书馆',
-};
+  path: '/about/',
+});
 
 export default function AboutPage() {
   const stats = getStats();

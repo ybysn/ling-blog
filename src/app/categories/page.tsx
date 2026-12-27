@@ -1,11 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
+import { taxonomySlug } from '@/lib/taxonomy';
 import { getAllCategories } from '@/lib/posts';
 
 export const metadata: Metadata = {
-  title: '分类',
-  description: '按主题分类浏览全部文章',
+  ...pageMetadata({
+    title: '分类',
+    description: '按主题分类浏览全部文章',
+    path: '/categories/',
+  }),
+  robots: { index: false, follow: true },
 };
 
 const DESCRIPTIONS: Record<string, string> = {
@@ -37,7 +43,7 @@ export default function CategoriesPage() {
 
       <div className="tax-grid">
         {categories.map((c) => (
-          <Link key={c.name} href={`/categories/${encodeURIComponent(c.name)}/`} className="tax-card">
+          <Link key={c.name} href={`/categories/${taxonomySlug(c.name)}/`} className="tax-card">
             <div className="tax-card-name">
               <span>{c.name}</span>
               <span className="tax-card-count">{c.count} 件</span>

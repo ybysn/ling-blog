@@ -1,14 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import { getAllPaths } from '@/lib/paths';
 import { DIVISIONS } from '@/lib/library';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '阅读路径',
   description: '按主题编排的阅读路线：从入门到进阶，把馆藏串成一条可以照着走的路径。',
-};
+  path: '/paths/',
+});
 
 export default function PathsPage() {
   const paths = getAllPaths();

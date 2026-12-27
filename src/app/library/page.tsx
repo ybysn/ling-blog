@@ -1,14 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import { getAllPosts, getStats } from '@/lib/posts';
 import { DIVISIONS, SUBLIBRARIES, getDivisionPosts } from '@/lib/library';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '分馆',
   description: '按学科浏览全部馆藏：计算机科学与中国文学两个分馆。',
-};
+  path: '/library/',
+});
 
 export default function LibraryPage() {
   const posts = getAllPosts();

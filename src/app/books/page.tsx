@@ -1,15 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllBooks } from '@/lib/book-registry';
 import { getChapterCount } from '@/lib/books';
 import { getAllPosts } from '@/lib/posts';
 import BookCover from '@/components/BookCover';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '书目',
   description: '按学科组织的完整书籍：每本有前言、分部章节与参考文献。',
-};
+  path: '/books/',
+});
 
 export default function BooksPage() {
   const books = getAllBooks();

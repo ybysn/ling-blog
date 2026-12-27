@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllCategories, getPostsByCategory } from '@/lib/posts';
 import PostCard from '@/components/PostCard';
+import { pageMetadata } from '@/lib/metadata';
+import { taxonomySlug } from '@/lib/taxonomy';
 
 export function generateStaticParams() {
   return getAllCategories().map((c) => ({ name: c.name }));
@@ -13,10 +15,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: { name: string } }) {
   const name = decodeURIComponent(params.name);
   const posts = getPostsByCategory(name);
-  return {
+  return pageMetadata({
     title: `分类：${name}`,
     description: `${name} 子馆下的 ${posts.length} 件馆藏`,
-  };
+    path: `/categories/${taxonomySlug(name)}/`,
+  });
 }
 
 export default function CategoryDetailPage({ params }: { params: { name: string } }) {
