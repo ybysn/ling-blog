@@ -15,6 +15,25 @@
 /search-index.json
   Cache-Control: public, max-age=0, must-revalidate
 
+# 品牌图标保留稳定地址；更新后浏览器在一天内刷新，不必长期持有旧版本。
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/icon.svg
+  Cache-Control: public, max-age=86400
+
+/icon-32.png
+  Cache-Control: public, max-age=86400
+
+/icon-192.png
+  Cache-Control: public, max-age=86400
+
+/icon-512.png
+  Cache-Control: public, max-age=86400
+
+/apple-icon.png
+  Cache-Control: public, max-age=86400
+
 # Pagefind 的入口与版本文件会随索引更新；内容分块带哈希，可长期缓存。
 /pagefind/*
   Cache-Control: public, max-age=0, must-revalidate
