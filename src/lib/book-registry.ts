@@ -1,6 +1,6 @@
 import type { Book } from '@/lib/books';
 import { allBooks } from '@/content/books';
-import { getBookChapter } from './book-content';
+import { getBookChapter, getBookSections } from './book-content';
 
 export function getAllBooks(): Book[] {
   return allBooks;
@@ -23,13 +23,15 @@ export interface BookLocation {
   chapter: NonNullable<ReturnType<typeof getBookChapter>>;
 }
 
-/** 文章在书目中的唯一位置，供 canonical、搜索结果与阅读入口统一使用。 */
+/** 构建一次全局章节索引，避免每张卡片、每个规范链接都扫描全部书目。 */
+const locationBySlug = new Map<string, BookLocation>(
+  allBooks.flatMap((book) => getBookSections(book)
+    .flatMap((section) => section.entries)
+    .map((chapter) => [chapter.slug, { book, chapter }] as const)),
+);
+
 export function getBookLocation(slug: string): BookLocation | null {
-  for (const book of allBooks) {
-    const chapter = getBookChapter(book, slug);
-    if (chapter) return { book, chapter };
-  }
-  return null;
+  return locationBySlug.get(slug) ?? null;
 }
 
 /** 每篇文章只有一个规范阅读地址：书内章节优先，非书内文章仍使用 /posts/。 */

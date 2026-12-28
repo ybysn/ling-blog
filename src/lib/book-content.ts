@@ -8,13 +8,26 @@ export interface BookSection {
   entries: ReturnType<typeof flattenChapters>;
 }
 
-/** 正文章连续编号，附录单独以 A、B……编号。 */
+const sectionsCache = new WeakMap<Book, BookSection[]>();
+
+/** 正文章连续编号，附录单独以 A、B……编号；书目定义在构建期保持不变。 */
 export function getBookSections(book: Book): BookSection[] {
-  const sections: BookSection[] = book.parts.map((part) => ({
+  const cached = sectionsCache.get(book);
+  if (cached) return cached;
+
+  // 每章只展开一次；不要为每个分部重新遍历整本书。
+  const chapters = flattenChapters(book);
+  const chaptersByPart = new Map<number, typeof chapters>();
+  for (const chapter of chapters) {
+    const entries = chaptersByPart.get(chapter.partIndex) ?? [];
+    entries.push(chapter);
+    chaptersByPart.set(chapter.partIndex, entries);
+  }
+  const sections: BookSection[] = book.parts.map((part, partIndex) => ({
     kind: 'part',
     title: part.title,
     subtitle: part.subtitle,
-    entries: flattenChapters(book).filter((chapter) => chapter.part.title === part.title),
+    entries: chaptersByPart.get(partIndex) ?? [],
   }));
 
   if (book.appendix?.length) {
@@ -34,6 +47,7 @@ export function getBookSections(book: Book): BookSection[] {
       })),
     });
   }
+  sectionsCache.set(book, sections);
   return sections;
 }
 

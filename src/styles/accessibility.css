@@ -31,6 +31,12 @@
   font-size: 13.5px;
   line-height: 1.5;
 }
+.search-retry {
+  min-height: 44px;
+  margin-top: -8px;
+  padding-inline: 0;
+  font-size: 13.5px;
+}
 .search-result-item.active { background: var(--bg-soft) !important; }
 .search-result-item.active .search-result-title::before { content: '✓'; display: inline-block; margin-inline-end: 8px; color: var(--brand); font-weight: 700; }
 .search-results {

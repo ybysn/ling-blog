@@ -18,7 +18,7 @@ npm run build
 npx serve out
 ```
 
-> 构建前会自动执行 `scripts/validate-paths.mjs` 校验阅读路径引用，并由 `scripts/build-content-index.mjs` 生成统一内容元数据、`scripts/build-search-meta.mjs` 写入 `public/search-index.json`；构建后再运行 `scripts/build-pagefind.mjs` 生成静态分块全文索引 `out/pagefind/`。客户端合并 Pagefind 正文命中与元数据中的标题、别名、标签和拼音/首字母匹配。
+> 构建前会自动执行 `scripts/validate-paths.mjs` 校验阅读路径引用，并由 `scripts/build-content-index.mjs` 生成统一内容元数据、`scripts/build-search-meta.mjs` 写入 `public/search-index.json`；构建后再运行 `scripts/build-pagefind.mjs` 生成静态分块全文索引 `out/pagefind/`。客户端合并 Pagefind 正文命中与元数据中的标题、别名、标签和拼音/首字母匹配。全文检索不可用时仍可检索元数据，并可单独重试；带哈希的 Pagefind 分块使用长期缓存，入口和版本文件保持重新验证。
 
 ## 馆藏结构
 
@@ -128,7 +128,7 @@ aliases: [反向代理]
 }
 ```
 
-- `items` 里填条目 slug，构建时会自动过滤不存在的 slug
+- `items` 里填条目 slug；构建时校验全部引用，发现缺失、空阶段或重复路径会立即失败
 - 路径详情页按阶段编号、按顺序给每个条目编号，并显示所属子馆与预计阅读时长
 
 ## 功能清单

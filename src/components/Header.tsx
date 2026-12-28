@@ -82,9 +82,13 @@ export default function Header() {
   const [searchError, setSearchError] = useState(false);
   const [pagefindResults, setPagefindResults] = useState<SearchHit[]>([]);
   const [searching, setSearching] = useState(false);
+  const [fullTextReady, setFullTextReady] = useState(false);
+  const [fullTextError, setFullTextError] = useState(false);
   const searchInputRef = useRef<InputRef>(null);
   const pagefindRef = useRef<PagefindModule | null>(null);
+  const pagefindRequestRef = useRef<Promise<PagefindModule> | null>(null);
   const searchSequence = useRef(0);
+  const fullTextSequence = useRef(0);
   const [activeResult, setActiveResult] = useState(-1);
   const searchId = useId().replace(/:/g, '');
   const inputId = `search-input-${searchId}`;
@@ -98,41 +102,74 @@ export default function Header() {
     return clean === target || clean.startsWith(target + '/');
   };
 
+  const loadFullText = useCallback(async () => {
+    if (pagefindRef.current) {
+      setFullTextReady(true);
+      return pagefindRef.current;
+    }
+    if (!pagefindRequestRef.current) {
+      pagefindRef.current = null;
+      setFullTextReady(false);
+      const sequence = ++fullTextSequence.current;
+      pagefindRequestRef.current = (async () => {
+        // Pagefind 的运行时 bundle 位于静态导出目录 out/pagefind，不能交给 Next 打包。
+        const dynamicImport = new Function('path', 'return import(path)') as (path: string) => Promise<PagefindModule>;
+        const pagefind = await dynamicImport('/pagefind/pagefind.js');
+        await pagefind.options({ baseUrl: '/' });
+        // Wasm 初始化与首次检索都在这里完成，避免只加载了脚本就误报全文检索就绪。
+        await pagefind.search('');
+        return pagefind;
+      })().then((pagefind) => {
+        if (sequence !== fullTextSequence.current) throw new Error('Search dialog closed');
+        pagefindRef.current = pagefind;
+        setFullTextReady(true);
+        setFullTextError(false);
+        return pagefind;
+      }).catch((error) => {
+        if (sequence === fullTextSequence.current) {
+          pagefindRequestRef.current = null;
+          setFullTextError(true);
+        }
+        throw error;
+      });
+    }
+    return pagefindRequestRef.current;
+  }, []);
+
   const loadSearchIndex = useCallback(async () => {
     setSearchError(false);
+    setFullTextError(false);
+    fullTextSequence.current += 1;
+    pagefindRequestRef.current = null;
+    void loadFullText().catch(() => undefined);
     try {
       const metaResponse = await fetch('/search-index.json');
       if (!metaResponse.ok) throw new Error(`Search metadata returned ${metaResponse.status}`);
       const meta = await metaResponse.json() as SearchHit[];
       if (!Array.isArray(meta)) throw new Error('Invalid search metadata');
-
-      if (!pagefindRef.current) {
-        // Pagefind 的运行时 bundle 位于静态导出目录 out/pagefind，不能交给 Next 打包。
-        const dynamicImport = new Function('path', 'return import(path)') as (path: string) => Promise<PagefindModule>;
-        const pagefind = await dynamicImport('/pagefind/pagefind.js');
-        await pagefind.options({ baseUrl: '/' });
-        pagefindRef.current = pagefind;
-      }
       setIndex(meta);
     } catch {
-      pagefindRef.current = null;
       setIndex(null);
       setSearchError(true);
     }
-  }, []);
+  }, [loadFullText]);
 
   const openSearch = useCallback(async () => {
     setSearchOpen(true);
     if (!index && !searchError) await loadSearchIndex();
-  }, [index, loadSearchIndex, searchError]);
+    else if (!fullTextReady) void loadFullText().catch(() => undefined);
+  }, [index, loadSearchIndex, searchError, fullTextReady, loadFullText]);
 
   const closeSearch = () => {
     setSearchOpen(false);
     setSearchError(false);
+    setFullTextError(false);
     setActiveResult(-1);
     setPagefindResults([]);
     setSearching(false);
     searchSequence.current += 1;
+    fullTextSequence.current += 1;
+    pagefindRequestRef.current = null;
   };
 
   useEffect(() => {
@@ -153,7 +190,7 @@ export default function Header() {
   const q = query.trim().toLowerCase();
 
   useEffect(() => {
-    if (!searchOpen || !q || !index || !pagefindRef.current) {
+    if (!searchOpen || !q || !index || !fullTextReady || !pagefindRef.current) {
       setPagefindResults([]);
       setSearching(false);
       return;
@@ -161,35 +198,44 @@ export default function Header() {
     const sequence = ++searchSequence.current;
     setPagefindResults([]);
     setSearching(true);
-    void (async () => {
-      try {
-        const response = await pagefindRef.current!.search(query.trim());
-        const documents = await Promise.all(response.results.slice(0, 8).map((result) => result.data()));
-        if (sequence !== searchSequence.current) return;
-        setPagefindResults(documents.map((doc, position) => {
-          const meta = doc.meta ?? {};
-          const url = doc.url || '';
-          return {
-            slug: meta.slug || url.replace(/^\/|\/$/g, '').split('/').pop() || url,
-            title: meta.title || stripExcerpt(doc.excerpt) || url,
-            description: meta.description || stripExcerpt(doc.excerpt),
-            category: meta.category || '未分类',
-            tags: splitMeta(meta.tags),
-            aliases: splitMeta(meta.aliases),
-            date: meta.date || '',
-            canonicalPath: meta.canonicalPath || url,
-            pinyin: meta.pinyin,
-            initials: meta.initials,
-            pagefindScore: 8 - position,
-          };
-        }));
-      } catch {
-        if (sequence === searchSequence.current) setPagefindResults([]);
-      } finally {
-        if (sequence === searchSequence.current) setSearching(false);
-      }
-    })();
-  }, [q, query, searchOpen, index]);
+    // 元数据命中会立即显示；连续输入结束后再请求全文，避免加载无用分块。
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const pagefind = pagefindRef.current;
+          if (!pagefind) return;
+          const response = await pagefind.search(query.trim());
+          const documents = await Promise.all(response.results.slice(0, 8).map((result) => result.data()));
+          if (sequence !== searchSequence.current) return;
+          setPagefindResults(documents.map((doc, position) => {
+            const meta = doc.meta ?? {};
+            const url = doc.url || '';
+            return {
+              slug: meta.slug || url.replace(/^\/|\/$/g, '').split('/').pop() || url,
+              title: meta.title || stripExcerpt(doc.excerpt) || url,
+              description: meta.description || stripExcerpt(doc.excerpt),
+              category: meta.category || '未分类',
+              tags: splitMeta(meta.tags),
+              aliases: splitMeta(meta.aliases),
+              date: meta.date || '',
+              canonicalPath: meta.canonicalPath || url,
+              pinyin: meta.pinyin,
+              initials: meta.initials,
+              pagefindScore: 8 - position,
+            };
+          }));
+        } catch {
+          if (sequence === searchSequence.current) {
+            setPagefindResults([]);
+            setFullTextError(true);
+          }
+        } finally {
+          if (sequence === searchSequence.current) setSearching(false);
+        }
+      })();
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [q, query, searchOpen, index, fullTextReady]);
 
   const results = !q || !index ? [] : (() => {
     const byPath = new Map<string, { item: SearchHit; score: number; order: number }>();
@@ -251,6 +297,14 @@ export default function Header() {
     setQuery('');
     setActiveResult(-1);
     setPagefindResults([]);
+  };
+
+  const retryFullText = () => {
+    pagefindRef.current = null;
+    pagefindRequestRef.current = null;
+    setFullTextReady(false);
+    setFullTextError(false);
+    void loadFullText().catch(() => undefined);
   };
 
   const ready = Boolean(index);
@@ -372,11 +426,16 @@ export default function Header() {
         <div id={statusId} className="search-status" role="status" aria-live="polite" aria-atomic="true">
           {searchError && '搜索索引暂时不可用，请关闭搜索后重试。'}
           {!searchError && !ready && '正在准备馆藏索引…'}
-          {!searchError && ready && !q && '输入关键词，搜索标题、别名、摘要、分类、标签与正文。'}
-          {!searchError && ready && q && searching && '正在检索全文…'}
-          {!searchError && ready && q && !searching && results.length === 0 && '没有找到相关文章，请尝试其他关键词。'}
-          {!searchError && ready && q && !searching && results.length > 0 && `找到 ${results.length} 条优先结果，可用上下方向键选择。`}
+          {!searchError && ready && fullTextError && '全文检索暂不可用，仍可搜索标题、别名、标签与拼音。'}
+          {!searchError && ready && !fullTextError && !q && '输入关键词，搜索标题、别名、摘要、分类、标签与正文。'}
+          {!searchError && ready && !fullTextError && q && !fullTextReady && '正在准备全文检索，标题、别名、标签与拼音结果已可使用。'}
+          {!searchError && ready && !fullTextError && q && fullTextReady && searching && '正在检索全文…'}
+          {!searchError && ready && !fullTextError && q && fullTextReady && !searching && results.length === 0 && '没有找到相关文章，请尝试其他关键词。'}
+          {!searchError && ready && !fullTextError && q && fullTextReady && !searching && results.length > 0 && `找到 ${results.length} 条优先结果，可用上下方向键选择。`}
         </div>
+        {ready && fullTextError && (
+          <Button type="link" className="search-retry" onClick={retryFullText}>重试全文检索</Button>
+        )}
         {q && ready && results.length > 0 && (
           <div id={listboxId} role="listbox" aria-label="搜索结果" className="search-results">
             {results.map((r, resultIndex) => (

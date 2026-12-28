@@ -15,6 +15,31 @@
 /search-index.json
   Cache-Control: public, max-age=0, must-revalidate
 
+# Pagefind 的入口与版本文件会随索引更新；内容分块带哈希，可长期缓存。
+/pagefind/pagefind.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pagefind/pagefind-worker.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pagefind/wasm.unknown.pagefind
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pagefind/pagefind-entry.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pagefind/*.pf_meta
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/filter/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
 
