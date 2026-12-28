@@ -212,9 +212,9 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .cover-artwork-lines .cover-accent-fill { fill: var(--cover-accent); stroke: var(--cover-accent); }
 .cover-artwork-lines .cover-seal { fill: var(--cover-accent); stroke: var(--cover-accent); }
 .cover-artwork-lines .cover-seal + path { stroke: var(--cover); stroke-width: 1.1; }
-.cover-chinese-classical-literature .edition-cover-diagram, .cover-chinese-modern-literature .edition-cover-diagram, .cover-shijing .edition-cover-diagram, .cover-chuci .edition-cover-diagram, .cover-gushi19 .edition-cover-diagram { opacity: .76; }
-.cover-chinese-classical-literature .edition-cover-title strong, .cover-chinese-modern-literature .edition-cover-title strong, .cover-shijing .edition-cover-title strong, .cover-chuci .edition-cover-title strong, .cover-gushi19 .edition-cover-title strong { font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif; font-weight: 600; letter-spacing: .09em; }
-.cover-chinese-classical-literature .edition-cover-bottom, .cover-chinese-modern-literature .edition-cover-bottom, .cover-shijing .edition-cover-bottom, .cover-chuci .edition-cover-bottom, .cover-gushi19 .edition-cover-bottom { border-color: color-mix(in srgb, var(--cover-line) 32%, transparent); }
+.cover-chinese-classical-literature .edition-cover-diagram, .cover-chinese-modern-literature .edition-cover-diagram, .cover-shijing .edition-cover-diagram, .cover-chuci .edition-cover-diagram, .cover-gushi19 .edition-cover-diagram, .cover-caozhi .edition-cover-diagram { opacity: .76; }
+.cover-chinese-classical-literature .edition-cover-title strong, .cover-chinese-modern-literature .edition-cover-title strong, .cover-shijing .edition-cover-title strong, .cover-chuci .edition-cover-title strong, .cover-gushi19 .edition-cover-title strong, .cover-caozhi .edition-cover-title strong { font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif; font-weight: 600; letter-spacing: .09em; }
+.cover-chinese-classical-literature .edition-cover-bottom, .cover-chinese-modern-literature .edition-cover-bottom, .cover-shijing .edition-cover-bottom, .cover-chuci .edition-cover-bottom, .cover-gushi19 .edition-cover-bottom, .cover-caozhi .edition-cover-bottom { border-color: color-mix(in srgb, var(--cover-line) 32%, transparent); }
 .edition-cover-title strong { font-size: 9.2cqw; line-height: 1.35; white-space: normal; text-wrap: balance; }
 .edition-cover-title > span:last-child { font-size: 2.8cqw; }
 

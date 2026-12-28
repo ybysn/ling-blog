@@ -17,6 +17,7 @@ import { chineseModernLiteratureBook } from './chinese-modern-literature';
 import { shijingBook } from './shijing';
 import { chuciBook } from './chuci';
 import { gushi19Book } from './gushi19';
+import { caozhiBook } from './caozhi';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -35,6 +36,7 @@ export const allBooks: Book[] = [
   shijingBook,
   chuciBook,
   gushi19Book,
+  caozhiBook,
   chineseClassicalLiteratureBook,
   chineseModernLiteratureBook,
 ];

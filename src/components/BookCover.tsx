@@ -24,6 +24,7 @@ const COVER_TONES: Record<string, string> = {
   shijing: 'classical',
   chuci: 'classical',
   gushi19: 'classical',
+  caozhi: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -45,6 +46,7 @@ const COVER_ENGLISH: Record<string, string> = {
   shijing: 'THE BOOK\nOF SONGS',
   chuci: 'SONGS\nOF CHU',
   gushi19: 'NINETEEN\nOLD POEMS',
+  caozhi: 'THE WORKS\nOF CAO ZHI',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
