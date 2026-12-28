@@ -5,11 +5,13 @@ date: 2026-12-04
 description: 从《序志》的结构自述出发，考察《文心雕龙》的文原论、文体论、创作论与批评论，分析神思、风骨、通变和知音之间的关系。
 category: 中国古典文学
 tags: [文心雕龙, 刘勰, 文学理论, 六朝文学]
-seeAlso: [pianwen-and-six-four, shipin-canglang-huahua, renjian-cihua, yongming-style-tonal]
+seeAlso: [wenxin-001, wenxin-026, wenxin-040, wenxin-050, pianwen-and-six-four, shipin-canglang-huahua, renjian-cihua, yongming-style-tonal]
 aliases: [文心雕龙, 刘勰, 风骨, 神思]
 ---
 
 《文心雕龙》常被概括为一部体大思精的文论著作，但“体系”并不意味着五十篇各自独立又恰好组成整齐的目录。它真正的问题在于：文章为什么值得写作，文体为何各有要求，作者怎样把感受组织成文，读者又凭什么作出判断。本章以《序志》的结构自述为线索，先辨明篇次与理论层次，再分析原道、宗经、文体、神思、风骨、通变与知音之间的联系，最后讨论这套理论在六朝文风中的意义及其限度。
+
+> 这是文学史导读，不是《文心雕龙》原文。完整的十卷五十篇请读[《文心雕龙》原典](/books/wenxin/)；《原道》全文见[卷一《原道》](/books/wenxin/wenxin-001/)，《神思》见[卷六《神思》](/books/wenxin/wenxin-026/)，《隐秀》见[卷八《隐秀》](/books/wenxin/wenxin-040/)。
 
 ## 74.1 成书背景与著作意识
 

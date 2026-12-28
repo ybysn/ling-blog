@@ -5,11 +5,13 @@ date: 2026-11-25
 description: 从《狂人日记》到《阿Q正传》，《呐喊》如何以看客结构、双文本叙事与未完成的启蒙，为现代汉语小说确立起点。
 category: 中国现当代文学
 tags: [鲁迅, 现代文学, 小说]
-seeAlso: [lu-xun-yecao, hu-shi-literary-revolution, zhou-zuoren-santi, lao-she-luotuo-xiangzi]
+seeAlso: [nahan-00, nahan-01, nahan-09, panghuang-01, lu-xun-yecao, hu-shi-literary-revolution, zhou-zuoren-santi, lao-she-luotuo-xiangzi]
 aliases: [鲁迅, 呐喊, 狂人日记]
 ---
 
 1918 年 5 月，一个在教育部做官、晚上抄古碑的人，用笔名发表了第一篇白话小说，现代汉语小说的起点就从这个迟到的开端算起。但它并不乐观：叫醒铁屋里的人之后往哪里走，作者自己也没有答案。《呐喊》十四篇里的两种鲁迅、看客的结构、那场未完成的启蒙，都得从这个不情愿的开头读起。
+
+> 这是文学史导读，不是《呐喊》原文。通行本自序与十四篇小说请读[《呐喊》原典](/books/nahan/)；《狂人日记》全文见[《狂人日记》](/books/nahan/nahan-01/)，《阿Q正传》见[《阿Q正传》](/books/nahan/nahan-09/)，《社戏》见[《社戏》](/books/nahan/nahan-14/)。
 
 ## 一个迟到的开端
 

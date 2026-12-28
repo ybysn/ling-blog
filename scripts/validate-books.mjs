@@ -52,6 +52,8 @@ for (const book of books) {
   }
 }
 if (new Set(books.map((book) => book.slug)).size !== books.length) errors.push('存在重复书籍 slug');
+const unownedPosts = [...postSlugs].filter((slug) => !owners.has(slug));
+if (unownedPosts.length) errors.push(`存在 ${unownedPosts.length} 个未归属书目的正文：${unownedPosts.slice(0, 8).join(', ')}${unownedPosts.length > 8 ? '…' : ''}`);
 if (errors.length) {
   console.error('[books] 校验失败：\n' + errors.map((error) => `  - ${error}`).join('\n'));
   process.exit(1);

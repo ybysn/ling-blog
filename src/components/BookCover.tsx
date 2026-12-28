@@ -25,6 +25,9 @@ const COVER_TONES: Record<string, string> = {
   chuci: 'classical',
   gushi19: 'classical',
   caozhi: 'classical',
+  wenxin: 'classical',
+  nahan: 'modern',
+  panghuang: 'modern',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -47,6 +50,9 @@ const COVER_ENGLISH: Record<string, string> = {
   chuci: 'SONGS\nOF CHU',
   gushi19: 'NINETEEN\nOLD POEMS',
   caozhi: 'THE WORKS\nOF CAO ZHI',
+  wenxin: 'THE LITERARY MIND\nOF LIU XIE',
+  nahan: 'CALL\nTO ARMS',
+  panghuang: 'WANDERING',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
