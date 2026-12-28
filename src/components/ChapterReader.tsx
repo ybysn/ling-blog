@@ -46,6 +46,7 @@ export default function ChapterReader({
   const sections = getBookSections(book);
   const chapters = sections.flatMap((section) => section.entries);
   const currentSection = chapters.find((chapter) => chapter.slug === currentSlug)?.partTitle;
+  const sourceBook = book.kind === 'source';
 
   useEffect(() => {
     const updateProgress = () => {
@@ -93,11 +94,16 @@ export default function ChapterReader({
   }, []);
 
   const bookContents = (
-    <nav className="chapter-book-nav" aria-label={`《${bookTitle}》目录`}>
+    <nav className={`chapter-book-nav${sourceBook ? ' source-book-nav' : ''}`} aria-label={`《${bookTitle}》目录`}>
       <Link href={`/books/${bookSlug}/`} className="chapter-book-name">{bookTitle}<span>完整目录</span></Link>
-      {sections.map((section) => (
-        <details key={section.title} open={section.title === currentSection} className="chapter-part">
-          <summary>{section.title}<span>{section.entries.length}</span></summary>
+      {sourceBook ? (
+        <div className="source-book-jumps" aria-label="按原典部分浏览">
+          {sections.map((section, index) => <a key={section.title} href={`#source-part-${index}`}>{section.title}<span>{section.entries.length}</span></a>)}
+        </div>
+      ) : null}
+      {sections.map((section, index) => (
+        <details key={section.title} id={`source-part-${index}`} open={sourceBook || section.title === currentSection} className={`chapter-part${sourceBook ? ' source-book-part' : ''}`}>
+          <summary>{section.title}<span>{section.entries.length}{sourceBook ? '篇' : ''}</span></summary>
           <ol>
             {section.entries.map((chapter) => (
               <li key={chapter.slug}>
@@ -146,7 +152,7 @@ export default function ChapterReader({
       <div className="chapter-reading-layout">
         <aside className="chapter-sidebar">{bookContents}</aside>
         <div className="chapter-main">
-          <ArticleContent html={html} toc={[]} pagefind pagefindMeta={pagefindMeta} />
+          <ArticleContent html={html} toc={[]} pagefind pagefindMeta={pagefindMeta} sourceText={sourceBook} />
           {children}
         </div>
         {toc.length > 0 && (

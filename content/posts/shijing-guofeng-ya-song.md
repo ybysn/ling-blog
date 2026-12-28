@@ -5,9 +5,11 @@ date: 2026-12-26
 description: 从风雅颂的分类讲到赋比兴的手法，梳理《诗经》的文本层次、语言特征与抒情传统，并说明它如何成为后世诗歌的源头。
 category: 中国古典文学
 tags: [诗经, 先秦文学, 诗歌]
-seeAlso: [chuci-quyuan-lisao, han-yuefu-moshang-sang, tang-poetry-form-rhythm, wenxin-diaolong]
+seeAlso: [shijing-001, shijing-160, shijing-161, chuci-quyuan-lisao]
 aliases: [诗经, 国风, 雅, 颂]
 ---
+
+> **这是文学史导读，不是《诗经》原文。** 本馆已另立[《诗经》原典](/books/shijing/)，依原书次序完整收录 305 篇作品，每篇独立阅读，并附异文与固定底本修订。可直接从[《国风·周南·关雎》](/books/shijing/shijing-001/)开始；下文解释风雅颂、赋比兴及其文学史影响，不替代作品正文。
 
 孔子删诗的传说流传极广，但更可能的图景是文本长期累积、最后由乐师编订成集，他做的更接近正乐。更关键的是，今人读到的这部总集原本是配乐演唱的歌词集，风雅颂本就是音乐上的分类。弄清这一点，才谈得上理解赋比兴的技术层次、复沓与双声叠韵的语言特征，也才知道该怎么开始读它。
 

@@ -110,6 +110,15 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <path d="m153 154 12 12 24-27" />
       </>;
       break;
+    case 'shijing':
+      art = <>
+        <path d="M36 21v157m17-163v163m17-163v163m17-163v163m17-163v163M31 39h79M31 153h79" />
+        <path d="M126 139c32-17 52-46 77-81 16 23 28 39 44 48M126 139h120M129 155h117" />
+        <path d="M170 56c14-16 32-20 55-15-15 5-24 14-30 27m-2-13c10-18 28-25 50-22" />
+        <path className="cover-accent-stroke" d="M130 175c24-18 44-17 62 0 18-17 35-17 54 0" />
+        <rect className="cover-seal" x="207" y="104" width="30" height="30" rx="2" /><path d="M214 112h16v14h-16zm8 0v14m-8-7h16" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />

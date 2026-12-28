@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import { getAllBooks } from '@/lib/book-registry';
-import { getChapterCount } from '@/lib/books';
+import { getChapterCount, bookUnit } from '@/lib/books';
 import { getAllPosts } from '@/lib/posts';
 import BookCover from '@/components/BookCover';
 
@@ -22,8 +22,8 @@ export default function BooksPage() {
       <header className="page-head">
         <h1>书目</h1>
         <p>
-          这里的单位是「书」，不是文章。每本书有自己的前言、分部、章节顺序与参考文献，
-          可以像一本真正的教材那样从头读到尾。
+          这里的单位是「书」，不是文章。原典按作品的篇、卷、回完整编排，
+          文学史与教材按章节组织导读；二者相互链接，但不相互替代。
         </p>
       </header>
 
@@ -42,7 +42,7 @@ export default function BooksPage() {
                 <h2 className="book-card-title">{b.title}</h2>
                 <p className="book-card-sub">{b.subtitle}</p>
                 <div className="book-card-meta">
-                  {b.parts.length} 部 · {getChapterCount(b)} 章 · 约 {minutes} 分钟
+                  {b.parts.length} 部 · {getChapterCount(b)} {bookUnit(b)} · 约 {minutes} 分钟
                 </div>
               </div>
             </Link>

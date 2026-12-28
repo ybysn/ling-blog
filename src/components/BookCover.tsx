@@ -21,6 +21,7 @@ const COVER_TONES: Record<string, string> = {
   'programming-languages-and-runtimes': 'language',
   'software-engineering-practice': 'practice',
   'compiler-construction': 'compiler',
+  shijing: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -39,6 +40,7 @@ const COVER_ENGLISH: Record<string, string> = {
   'programming-languages-and-runtimes': 'PROGRAMMING\n& RUNTIMES',
   'software-engineering-practice': 'SOFTWARE\nENGINEERING',
   'compiler-construction': 'COMPILER\nCONSTRUCTION',
+  shijing: 'THE BOOK\nOF SONGS',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
@@ -69,7 +71,7 @@ export default function BookCover({ book, className = '' }: Props) {
           <span>{english.split('\n').map((line) => <React.Fragment key={line}>{line}<br /></React.Fragment>)}</span>
         </div>
         <div className="edition-cover-bottom">
-          <span>{book.parts.length} 部 / 完整知识路径</span>
+          <span>{book.parts.length} 部 / {book.kind === 'source' ? '完整原典' : '完整知识路径'}</span>
           <span>弋凌 编</span>
         </div>
       </div>

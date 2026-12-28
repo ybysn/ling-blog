@@ -20,6 +20,7 @@ interface Props {
   toc: TocItem[];
   pagefind?: boolean;
   pagefindMeta?: PagefindMeta;
+  sourceText?: boolean;
 }
 
 export function decodeEntities(value: string) {
@@ -63,7 +64,7 @@ export function splitArticleHtml(html: string) {
   return segments;
 }
 
-export default function ArticleContent({ html, toc, pagefind = false, pagefindMeta }: Props) {
+export default function ArticleContent({ html, toc, pagefind = false, pagefindMeta, sourceText = false }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
   const rendered = splitArticleHtml(html).map((segment, index) => segment.type === 'prose' ? (
@@ -111,7 +112,7 @@ export default function ArticleContent({ html, toc, pagefind = false, pagefindMe
           <span data-pagefind-meta="initials">{pagefindMeta.initials}</span>
         </div>
       )}
-      <div className="article-content" id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文" data-pagefind-body={pagefind ? '' : undefined}>
+      <div className={`article-content${sourceText ? ' source-text' : ''}`} id="article-content" ref={articleRef} tabIndex={-1} aria-label="正文" data-pagefind-body={pagefind ? '' : undefined}>
         <a className="skip-link article-skip-link" href="#article-content">跳到正文</a>
         {rendered}
       </div>

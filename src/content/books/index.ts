@@ -14,6 +14,7 @@ import { softwareEngineeringPracticeBook } from './software-engineering-practice
 import { compilerConstructionBook } from './compiler-construction';
 import { chineseClassicalLiteratureBook } from './chinese-classical-literature';
 import { chineseModernLiteratureBook } from './chinese-modern-literature';
+import { shijingBook } from './shijing';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -29,6 +30,7 @@ export const allBooks: Book[] = [
   programmingLanguagesAndRuntimesBook,
   softwareEngineeringPracticeBook,
   compilerConstructionBook,
+  shijingBook,
   chineseClassicalLiteratureBook,
   chineseModernLiteratureBook,
 ];

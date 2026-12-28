@@ -11,7 +11,7 @@ import {
 } from '@ant-design/icons';
 import { getAllBooks, getBookBySlug, getCanonicalPostPath } from '@/lib/book-registry';
 import { searchPinyin } from '@/lib/pinyin';
-import { getChapterCount } from '@/lib/books';
+import { getChapterCount, bookUnit } from '@/lib/books';
 import { getAdjacentBookChapters, getBookSections } from '@/lib/book-content';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
 import ChapterReader from '@/components/ChapterReader';
@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: { params: { book: string; cha
   if (!book || !post) return {};
   const { self } = getAdjacentBookChapters(book, params.chapter);
   const appendix = self?.partTitle === '附录';
-  const title = `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} 章`} ${post.title} · ${book.title}`;
+  const unit = bookUnit(book);
+  const title = `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} ${unit}`} ${post.title} · ${book.title}`;
   const url = getCanonicalPostPath(params.chapter);
   return {
     title,
@@ -71,7 +72,8 @@ export default async function ChapterPage({ params }: { params: { book: string; 
   const { prev, next, self } = getAdjacentBookChapters(book, params.chapter);
   if (!self) notFound();
   const appendix = self.partTitle === '附录';
-  const currentLabel = appendix ? `附录 ${self.number}` : `第 ${self.number} 章`;
+  const unit = bookUnit(book);
+  const currentLabel = appendix ? `附录 ${self.number}` : `第 ${self.number} ${unit}`;
   const bookIndex = getAllBooks().findIndex((item) => item.slug === book.slug) + 1;
 
   const allPosts = getAllPosts();
@@ -89,7 +91,7 @@ export default async function ChapterPage({ params }: { params: { book: string; 
         <div className="post-hero-inner chapter-hero-inner">
           <div className="chapter-hero-top">
             <div className="chapter-hero-volume">VOL. {String(bookIndex).padStart(3, '0')} <span>/</span> {self.partTitle}</div>
-            <div className="chapter-hero-number">{self.number}<span> / {appendix ? '附录' : getChapterCount(book)}</span></div>
+            <div className="chapter-hero-number">{self.number}<span> / {appendix ? '附录' : `${getChapterCount(book)} ${unit}`}</span></div>
           </div>
           <nav className="post-hero-crumb" aria-label="位置">
             <Link href="/">首页</Link><span>/</span>
@@ -142,13 +144,13 @@ export default async function ChapterPage({ params }: { params: { book: string; 
         <nav className="post-nav chapter-post-nav" aria-label="章节导航">
           {prev ? (
             <Link href={`/books/${book.slug}/${prev.slug}/`} className="post-nav-card prev">
-              <span className="post-nav-label"><ArrowLeftOutlined /> 上一节 · {prev.partTitle === '附录' ? `附录 ${prev.number}` : `第 ${prev.number} 章`}</span>
+              <span className="post-nav-label"><ArrowLeftOutlined /> 上一{unit} · {prev.partTitle === '附录' ? `附录 ${prev.number}` : `第 ${prev.number} ${unit}`}</span>
               <span className="post-nav-title">{prev.title}</span>
             </Link>
           ) : <span />}
           {next ? (
             <Link href={`/books/${book.slug}/${next.slug}/`} className="post-nav-card next">
-              <span className="post-nav-label">下一节 · {next.partTitle === '附录' ? `附录 ${next.number}` : `第 ${next.number} 章`} <ArrowRightOutlined /></span>
+              <span className="post-nav-label">下一{unit} · {next.partTitle === '附录' ? `附录 ${next.number}` : `第 ${next.number} ${unit}`} <ArrowRightOutlined /></span>
               <span className="post-nav-title">{next.title}</span>
             </Link>
           ) : (

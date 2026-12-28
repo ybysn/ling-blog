@@ -16,6 +16,8 @@ export interface Part {
 export interface Book {
   slug: string;
   title: string;
+  /** 原典按作品篇次阅读，与文学史、教材导读相区分。 */
+  kind?: 'source';
   subtitle: string;
   /** 所属子馆 category，用于分馆/书架 */
   category: string;
@@ -66,6 +68,10 @@ export function flattenChapters(book: Book): ResolvedChapter[] {
 
 export function getChapterCount(book: Book): number {
   return book.parts.reduce((s, p) => s + p.chapters.length, 0);
+}
+
+export function bookUnit(book: Book): '章' | '篇' {
+  return book.kind === 'source' ? '篇' : '章';
 }
 
 /** 全书的章节 slug -> 定位信息 */

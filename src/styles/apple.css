@@ -212,9 +212,9 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .cover-artwork-lines .cover-accent-fill { fill: var(--cover-accent); stroke: var(--cover-accent); }
 .cover-artwork-lines .cover-seal { fill: var(--cover-accent); stroke: var(--cover-accent); }
 .cover-artwork-lines .cover-seal + path { stroke: var(--cover); stroke-width: 1.1; }
-.cover-chinese-classical-literature .edition-cover-diagram, .cover-chinese-modern-literature .edition-cover-diagram { opacity: .76; }
-.cover-chinese-classical-literature .edition-cover-title strong, .cover-chinese-modern-literature .edition-cover-title strong { font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif; font-weight: 600; letter-spacing: .09em; }
-.cover-chinese-classical-literature .edition-cover-bottom, .cover-chinese-modern-literature .edition-cover-bottom { border-color: color-mix(in srgb, var(--cover-line) 32%, transparent); }
+.cover-chinese-classical-literature .edition-cover-diagram, .cover-chinese-modern-literature .edition-cover-diagram, .cover-shijing .edition-cover-diagram { opacity: .76; }
+.cover-chinese-classical-literature .edition-cover-title strong, .cover-chinese-modern-literature .edition-cover-title strong, .cover-shijing .edition-cover-title strong { font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif; font-weight: 600; letter-spacing: .09em; }
+.cover-chinese-classical-literature .edition-cover-bottom, .cover-chinese-modern-literature .edition-cover-bottom, .cover-shijing .edition-cover-bottom { border-color: color-mix(in srgb, var(--cover-line) 32%, transparent); }
 .edition-cover-title strong { font-size: 9.2cqw; line-height: 1.35; white-space: normal; text-wrap: balance; }
 .edition-cover-title > span:last-child { font-size: 2.8cqw; }
 
@@ -239,6 +239,25 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .post-nav-card:hover { border-color: var(--border-strong); }
 .chapter-progress { color: var(--text); background: color-mix(in srgb, var(--bg-elevated) 92%, transparent); }
 .chapter-mobile-tools > details { border-radius: 12px; }
+
+/* 原典阅读：作品正文居前，诗序、导读、异文与版本说明另列。 */
+.source-book-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 14px 0 18px; }
+.source-book-jumps a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--border); border-radius: 9px; color: var(--text-secondary); font-size: 12px; }
+.source-book-jumps a:hover { border-color: var(--brand); color: var(--brand); }
+.source-book-jumps span { font-size: 10px; color: var(--text-tertiary); }
+.source-book-nav > .source-book-part:not([open]) > ol { display: none; }
+.chapter-sidebar .source-book-nav { position: relative; }
+.chapter-sidebar:has(.source-book-nav) { display: flex; flex-direction: column; overflow: hidden; }
+.chapter-sidebar .source-book-nav { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.article-content.source-text { font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif; }
+.source-text > div > h2 { margin: 42px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 17px; font-weight: 500; letter-spacing: .12em; color: var(--text-secondary); }
+.source-text > div > h2 + p { margin-block: 0; }
+.source-text > div > h2 ~ p { font-size: 20px; line-height: 1.9; letter-spacing: .045em; }
+.source-text > div > h2#异文校记, .source-text > div > h2#底本与版本 { margin-top: 60px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; font-size: 22px; letter-spacing: -.015em; color: var(--text); }
+.source-text > div > h2#异文校记 ~ *, .source-text > div > h2#底本与版本 ~ * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+.source-text > div > h2#异文校记 ~ p, .source-text > div > h2#底本与版本 ~ p { font-size: 15px; line-height: 1.85; letter-spacing: normal; }
+.source-text > div > h2#底本与版本 ~ ul { font-size: 14px; line-height: 1.9; color: var(--text-secondary); }
+.source-text table { font-size: 14px; }
 
 /* 弹窗是临时功能层；正文不使用玻璃拟态。 */
 .ant-modal .ant-modal-content { border: 1px solid var(--border); border-radius: 20px !important; background: var(--bg-elevated) !important; box-shadow: 0 24px 80px rgb(0 0 0 / 18%) !important; }
