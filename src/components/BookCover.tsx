@@ -22,6 +22,8 @@ const COVER_TONES: Record<string, string> = {
   'software-engineering-practice': 'practice',
   'compiler-construction': 'compiler',
   shijing: 'classical',
+  chuci: 'classical',
+  gushi19: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -41,6 +43,8 @@ const COVER_ENGLISH: Record<string, string> = {
   'software-engineering-practice': 'SOFTWARE\nENGINEERING',
   'compiler-construction': 'COMPILER\nCONSTRUCTION',
   shijing: 'THE BOOK\nOF SONGS',
+  chuci: 'SONGS\nOF CHU',
+  gushi19: 'NINETEEN\nOLD POEMS',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };

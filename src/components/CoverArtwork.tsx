@@ -119,6 +119,33 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="207" y="104" width="30" height="30" rx="2" /><path d="M214 112h16v14h-16zm8 0v14m-8-7h16" />
       </>;
       break;
+    case 'chuci':
+      art = <>
+        {/* 香草：兰叶与茎 */}
+        <path d="M63 178V92m0 34c-18-6-28-20-30-40 18 4 28 16 30 34m0 22c18-8 28-24 30-46-18 6-28 20-30 38m0-44c-12-10-16-26-12-44 14 8 18 24 14 40" />
+        <path className="cover-accent-stroke" d="M63 178c0-18-4-30-14-40m14 40c2-20 10-34 24-44" />
+        {/* 江水 */}
+        <path d="M104 160c22-16 42-16 62 0 20-16 40-16 60 0M104 178c22-16 42-16 62 0 20-16 40-16 60 0" />
+        {/* 凤鸟：昂首展翅 */}
+        <path d="M150 92c10-26 30-40 56-42-8 10-10 20-8 30 14-4 28-2 42 6-18 2-30 10-38 22-8 12-22 16-38 12m-12-28c-8 6-12 16-12 30" />
+        <circle className="cover-accent-fill" cx="196" cy="66" r="4" />
+        <rect className="cover-seal" x="112" y="42" width="28" height="28" rx="2" /><path d="M119 50h14v14h-14zm7 0v14m-7-7h14" />
+      </>;
+      break;
+    case 'gushi19':
+      art = <>
+        {/* 星辰与银河 */}
+        <circle className="cover-accent-fill" cx="72" cy="46" r="4" /><circle className="cover-accent-fill" cx="120" cy="30" r="3" /><circle className="cover-accent-fill" cx="170" cy="44" r="4" /><circle className="cover-accent-fill" cx="214" cy="30" r="3" />
+        <path d="M40 66c40-14 80-14 120 0s60 14 80 6" className="cover-accent-stroke" />
+        {/* 织机：经线与梭 */}
+        <path d="M52 96v88m18-88v88m18-88v88m18-88v88M46 96h66M46 184h66" />
+        <path d="M46 128h66m-66 16h66" />
+        <path className="cover-accent-stroke" d="M120 136h44m-22-8 22 8-22 8" />
+        {/* 远行：道路与车马 */}
+        <path d="M172 184c10-30 26-46 48-52m-48 52c14-22 32-34 54-36" />
+        <circle cx="186" cy="162" r="9" /><circle cx="214" cy="162" r="9" /><path d="M186 162h28m-32-12 6-10h20l8 10" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />

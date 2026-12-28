@@ -5,11 +5,13 @@ date: 2026-12-25
 description: 从楚地巫风与句式革命说起，讲清《离骚》的抒情结构与香草美人的象征系统，辨析屈原其人的可信史实与文学想象。
 category: 中国古典文学
 tags: [楚辞, 屈原, 先秦文学]
-seeAlso: [shijing-guofeng-ya-song, hanfu-sima-xiangru, pianwen-and-six-four, wenxin-diaolong]
+seeAlso: [chuci-001, chuci-002, shijing-guofeng-ya-song, hanfu-sima-xiangru, pianwen-and-six-four, wenxin-diaolong]
 aliases: [楚辞, 离骚, 屈原]
 ---
 
 《诗经》之后三百年，长江中游的楚地长出了另一条源流：句子更长，想象更奇诡，情绪更浓烈，而且第一次在作品里站出一个明确的「作者」。围绕《离骚》，有几件事常被混在一起——屈原其人可信到什么程度、哪些篇目真出他手、「香草美人」究竟是一套怎样的象征系统。这一篇从楚地巫风与句式革命讲起，辨析可信的史实与层累的传说，也回应「屈原只是爱国诗人」这个流行简化。读完能明白，楚辞为何被后世当作突破节制的资源。
+
+> 这是文学史导读，不是《楚辞》原文。完整的十七卷 65 篇作品请读[《楚辞》原典](/books/chuci/)；《离骚》全文见[《楚辞·离骚》](/books/chuci/chuci-001/)，《九歌》诸篇见[《楚辞·东皇太一》](/books/chuci/chuci-002/)。
 
 ## 南方的声音
 

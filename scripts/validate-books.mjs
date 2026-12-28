@@ -19,7 +19,7 @@ for (const file of files) {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
   }).outputText
     .replace("from '@/lib/books'", 'from "./books.mjs"')
-    .replace(/(from '\.\/[a-z-]+)'/g, "$1.mjs'");
+    .replace(/(from '\.\/[a-z0-9-]+)'/g, "$1.mjs'");
   fs.writeFileSync(path.join(output, name.replace(/\.ts$/, '.mjs')), compiled);
 }
 fs.writeFileSync(path.join(output, 'books.mjs'), `
