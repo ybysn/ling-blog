@@ -106,11 +106,14 @@ export default async function ChapterPage({ params }: { params: { book: string; 
     ? explicit
     : allPosts.filter((item) => item.category === post.category && item.slug !== post.slug).slice(0, 4);
 
+  // source 模式下过滤掉与作者重复的标签
+  const displayTags = sourceBook ? post.tags.filter((t) => t !== poemAuthor) : post.tags;
+
   return (
-    <article className="chapter-article">
+    <article className={`chapter-article${sourceBook ? ' is-source-chapter' : ''}`}>
       <ArticleJsonLd post={post} path={getCanonicalPostPath(post.slug)} book={{ title: book.title, path: `/books/${book.slug}/` }} />
-      <header className="post-hero chapter-hero">
-        <div className="post-hero-inner chapter-hero-inner">
+      <header className={`post-hero chapter-hero${sourceBook ? ' source-chapter-hero' : ''}`}>
+        <div className={`post-hero-inner chapter-hero-inner${sourceBook ? ' source-chapter-hero-inner' : ''}`}>
           <div className="chapter-hero-top">
             <div className="chapter-hero-volume">VOL. {String(bookIndex).padStart(3, '0')} <span>/</span> {self.partTitle}</div>
             <div className="chapter-hero-number">{self.number}<span> / {appendix ? '附录' : `${getChapterCount(book)} ${unit}`}</span></div>
@@ -121,17 +124,18 @@ export default async function ChapterPage({ params }: { params: { book: string; 
             <Link href={`/books/${book.slug}/`}>{book.title}</Link><span>/</span>
             <span>{currentLabel}</span>
           </nav>
-          <div className="chapter-hero-label">{currentLabel}</div>
+          {!sourceBook && <div className="chapter-hero-label">{currentLabel}</div>}
           <h1>{sourceBook ? poemTitle : post.title}</h1>
           {sourceBook && poemAuthor && <p className="chapter-hero-author">{poemAuthor}</p>}
           {!sourceBook && post.description && <p className="post-hero-desc">{post.description}</p>}
           <div className="post-hero-meta">
-            <span><CalendarOutlined /> {post.date}</span>
+            {!sourceBook && <span><CalendarOutlined /> {post.date}</span>}
             {!sourceBook && <span><ClockCircleOutlined /> 约 {post.readingTime} 分钟 · {post.wordCount} 字</span>}
+            {sourceBook && <span className="source-hero-date">{post.date}</span>}
           </div>
-          {post.tags.length > 0 && (
+          {displayTags.length > 0 && (
             <div className="chapter-hero-tags">
-              {post.tags.map((tag) => (
+              {displayTags.map((tag) => (
                 <Link key={tag} href={`/tags/${taxonomySlug(tag)}/`}>
                   <Tag style={{ marginInlineEnd: 0 }}>{tag}</Tag>
                 </Link>

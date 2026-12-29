@@ -48,6 +48,11 @@ export default function ChapterReader({
   const currentSection = chapters.find((chapter) => chapter.slug === currentSlug)?.partTitle;
   const sourceBook = book.kind === 'source';
 
+  // source 模式下，过滤掉版本说明类标题后，如果没有实际章节标题则不显示大纲
+  const VERSION_HEADINGS = ['底本与版本', '底本异文与来源附记'];
+  const filteredToc = sourceBook ? toc.filter((item) => !VERSION_HEADINGS.includes(item.text)) : toc;
+  const hasOutline = filteredToc.length > 0;
+
   useEffect(() => {
     const updateProgress = () => {
       const root = document.documentElement;
@@ -141,25 +146,25 @@ export default function ChapterReader({
           <summary><UnorderedListOutlined /> 本书目录 <span>{currentLabel}</span></summary>
           <div className="chapter-mobile-book">{bookContents}</div>
         </details>
-        {toc.length > 0 && <details>
-          <summary>本章大纲 <span>{toc.length} 节</span></summary>
+        {hasOutline && <details>
+          <summary>本章大纲 <span>{filteredToc.length} 节</span></summary>
           <div className="chapter-mobile-outline">
-            {toc.map((item) => <a key={item.id} href={`#${item.id}`} className={`depth-${item.depth}`}>{item.text}</a>)}
+            {filteredToc.map((item) => <a key={item.id} href={`#${item.id}`} className={`depth-${item.depth}`}>{item.text}</a>)}
           </div>
         </details>}
       </div>
 
-      <div className="chapter-reading-layout">
+      <div className={`chapter-reading-layout${sourceBook ? ' is-source-layout' : ''}`}>
         <aside className="chapter-sidebar">{bookContents}</aside>
         <div className="chapter-main">
           <ArticleContent html={html} toc={[]} pagefind pagefindMeta={pagefindMeta} sourceText={sourceBook} />
           {children}
         </div>
-        {toc.length > 0 && (
+        {hasOutline && (
           <aside className="chapter-outline" aria-label="本章大纲">
             <div className="toc-title">本章大纲</div>
             <ul className="toc-list">
-              {toc.map((item) => (
+              {filteredToc.map((item) => (
                 <li key={item.id} className={`depth-${item.depth}`}>
                   <a href={`#${item.id}`} className={activeId === item.id ? 'active' : ''} onClick={() => setActiveId(item.id)}>{item.text}</a>
                 </li>
