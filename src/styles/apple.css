@@ -252,8 +252,9 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 
 /* ---- 原典诗题区 ---- */
 .source-chapter-hero {
+  padding: 28px 0 24px;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0;
 }
 .source-chapter-hero-inner {
   text-align: center;
@@ -262,7 +263,7 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 .source-chapter-hero-inner .chapter-hero-volume {
   font-size: 10px;
@@ -281,7 +282,7 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 }
 .source-chapter-hero-inner .post-hero-crumb {
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   font-size: 12px;
 }
 .source-chapter-hero-inner h1 {
@@ -307,7 +308,6 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .source-hero-date {
   font-size: 12px;
   color: var(--text-tertiary);
-  opacity: .7;
 }
 .source-chapter-hero-inner .chapter-hero-tags {
   justify-content: center;
@@ -319,37 +319,41 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   font-family: 'Songti SC', 'Noto Serif CJK SC', 'STSong', SimSun, serif;
 }
 
-/* 诗句直接子元素：不依赖 h2 前置 */
-.article-content.source-text > div > p {
-  font-size: clamp(22px, 2.8vw, 28px);
-  line-height: 2.15;
-  letter-spacing: 0.08em;
-  margin-block: 0 0.65em;
-  color: var(--text);
+/* 诗句直接子元素：重置 global.css:1877 首段蓝条与缩进 */
+.article-content.source-text > div > p,
+.article-content.source-text > div > p:first-child {
   font-family: 'Songti SC', 'Noto Serif CJK SC', 'STSong', SimSun, serif;
+  font-size: clamp(22px, 2.8vw, 28px);
+  line-height: 2.2;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--text);
+  margin-block: 0 0.7em;
+  padding-left: 0;
+  border-left: none;
 }
 
-/* 首段来源说明 blockquote：弱化为题注 */
+/* 首段来源说明 blockquote：弱化为极轻小字题注，居中 */
 .article-content.source-text blockquote {
-  border-left: none;
+  border: none;
   background: transparent;
-  border-radius: 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 0;
+  margin: 0 auto 28px;
+  max-width: 520px;
+  text-align: center;
   font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.75;
   color: var(--text-tertiary);
-  margin-bottom: 28px;
 }
 .article-content.source-text blockquote p {
-  font-size: 13px;
-  line-height: 1.8;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.75;
   letter-spacing: normal;
   color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  margin-block: 0;
+  text-align: center;
+  margin: 0;
 }
 .article-content.source-text blockquote a {
   color: var(--brand);
@@ -389,8 +393,11 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .article-content.source-text .version-details summary:hover {
   color: var(--text);
 }
+.article-content.source-text .version-details > *:not(summary) {
+  padding-inline: 0;
+}
 .article-content.source-text .version-details ul {
-  padding: 12px 16px;
+  padding: 12px 16px 14px 32px;
   margin: 0;
 }
 .article-content.source-text .version-details li {
@@ -417,11 +424,14 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 .source-text > div > h2#底本与版本 ~ ul { font-size: 14px; line-height: 1.9; color: var(--text-secondary); }
 .source-text table { font-size: 14px; }
 
-/* ---- 原典布局：两栏居中 ---- */
+/* ---- 原典布局：三栏等宽对称，诗题与诗句严格同轴居中 ---- */
 .chapter-reading-layout.is-source-layout:not(:has(.chapter-outline)) {
-  grid-template-columns: 248px minmax(0, 740px);
-  gap: 56px;
+  grid-template-columns: 232px minmax(0, 680px) 232px;
+  gap: 48px;
   justify-content: center;
+}
+.chapter-reading-layout.is-source-layout:not(:has(.chapter-outline)) > .chapter-main {
+  grid-column: 2;
 }
 
 /* 原典诗句区上下留白 */
@@ -437,6 +447,13 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
 
 @media (min-width: 1600px) {
   .m3-hero { min-height: 720px; }
+}
+
+@media (max-width: 1200px) {
+  .chapter-reading-layout.is-source-layout:not(:has(.chapter-outline)) {
+    grid-template-columns: 210px minmax(0, 680px);
+    gap: 36px;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -460,19 +477,21 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   .book-hero { grid-template-columns: 220px 1fr; padding: 32px; gap: 32px; }
   /* 原典移动端布局 */
   .chapter-reading-layout.is-source-layout:not(:has(.chapter-outline)) {
-    grid-template-columns: 1fr;
-    gap: 0;
+    display: block;
+    max-width: 720px;
+    padding-inline: 24px;
   }
   .source-chapter-hero-inner h1 {
     font-size: clamp(28px, 7vw, 36px);
   }
-  .article-content.source-text > div > p {
+  .article-content.source-text > div > p,
+  .article-content.source-text > div > p:first-child {
     font-size: clamp(20px, 5.5vw, 24px);
     line-height: 2.0;
   }
   .is-source-chapter .article-content.source-text > div {
     padding-block: 20px 24px;
-    padding-inline: 20px;
+    padding-inline: 0;
   }
 }
 
@@ -520,23 +539,29 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   .chapter-mobile-tools summary { min-height: 44px; }
   .chapter-mobile-book .chapter-part a { min-height: 40px; }
   /* 原典小屏适配 */
+  .source-chapter-hero { padding: 20px 0 16px; }
   .source-chapter-hero-inner h1 {
-    font-size: clamp(26px, 7vw, 32px);
+    font-size: clamp(28px, 7vw, 34px);
     letter-spacing: 0.08em;
   }
   .source-chapter-hero-inner .chapter-hero-author {
     font-size: 15px;
   }
-  .article-content.source-text > div > p {
-    font-size: clamp(19px, 5vw, 22px);
-    letter-spacing: 0.06em;
-  }
-  .is-source-chapter .article-content.source-text > div {
-    padding-inline: 20px;
-  }
   .source-chapter-hero-inner .post-hero-crumb {
     font-size: 11px;
     flex-wrap: wrap;
+  }
+  .is-source-chapter .article-content.source-text > div {
+    padding-block: 16px 24px;
+    padding-inline: 0;
+  }
+  .article-content.source-text > div > p,
+  .article-content.source-text > div > p:first-child {
+    font-size: clamp(20px, 5.2vw, 23px);
+    line-height: 2.05;
+    letter-spacing: 0.06em;
+    padding-left: 0;
+    border-left: none;
   }
   .m3-latest-item p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
   .m3-latest-item { align-items: flex-start; }

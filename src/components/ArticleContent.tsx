@@ -92,10 +92,25 @@ function wrapVersionSections(html: string): string {
   });
 }
 
+/** 将 source 文章开头的 blockquote 来源说明移到诗句之后（版本说明之前） */
+function moveSourceNoteAfterPoem(html: string): string {
+  // 匹配开头的 <blockquote>...</blockquote>
+  const bqMatch = html.match(/^(<blockquote>[\s\S]*?<\/blockquote>)\s*/);
+  if (!bqMatch) return html;
+  const bq = bqMatch[1];
+  const rest = html.slice(bqMatch[0].length);
+  // 在版本说明 details 之前插入 blockquote；如果没有版本说明则追加到末尾
+  const detailsIdx = rest.indexOf('<details class="version-details">');
+  if (detailsIdx !== -1) {
+    return rest.slice(0, detailsIdx) + bq + '\n' + rest.slice(detailsIdx);
+  }
+  return rest + '\n' + bq;
+}
+
 export default function ArticleContent({ html, toc, pagefind = false, pagefindMeta, sourceText = false }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
-  const processedHtml = sourceText ? wrapVersionSections(html) : html;
+  const processedHtml = sourceText ? moveSourceNoteAfterPoem(wrapVersionSections(html)) : html;
   const rendered = splitArticleHtml(processedHtml).map((segment, index) => segment.type === 'prose' ? (
     <div key={`prose-${index}`} dangerouslySetInnerHTML={{ __html: segment.html }} />
   ) : (
