@@ -4,7 +4,7 @@ import type { Book } from '@/lib/books';
 export const chineseClassicalLiteratureBook: Book = {
   slug: 'chinese-classical-literature',
   title: '中国古代文学史',
-  subtitle: '从《诗经》到清代小说：文体、作品与文学制度的六千年长卷',
+  subtitle: '从《诗经》到清代小说：文体、作品与文学制度的三千年长卷',
   category: '中国古典文学',
   audience:
     '适合希望系统进入中国文学史的读者。各章按历史与文体关系编排，既可顺读，也可围绕一位作家或一部作品进入；阅读时应把原文、后世注释与现代研究区分开来。本书侧重作品的形式与语境，不以朝代年表代替文学分析。',

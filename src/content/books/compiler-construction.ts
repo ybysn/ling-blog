@@ -4,6 +4,7 @@ import type { Book } from '@/lib/books';
 export const compilerConstructionBook: Book = {
   slug: 'compiler-construction',
   title: '编译原理',
+  status: 'wip',
   subtitle: '从源程序到中间表示：编译流程、语言分析与 SSA 优化',
   category: '计算机基础',
   audience:

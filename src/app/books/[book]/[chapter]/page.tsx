@@ -20,6 +20,17 @@ import { SITE, SOCIAL_IMAGE } from '@/lib/site';
 import { taxonomySlug } from '@/lib/taxonomy';
 import 'katex/dist/katex.min.css';
 
+/** 从《书名·篇名》格式中解析出篇名（去掉书名号和书名前缀） */
+function extractPoemTitle(fullTitle: string): string {
+  // 匹配 《书名·篇名》 或 《书名·篇名 (消歧义)》
+  const m = fullTitle.match(/《[^·]+·(.+?)》/);
+  if (m) {
+    // 去掉消歧义后缀如 " (杜甫)"
+    return m[1].replace(/\s*\([^)]*\)\s*$/, '');
+  }
+  return fullTitle;
+}
+
 export function generateStaticParams() {
   return getAllBooks().flatMap((book) =>
     getBookSections(book)
@@ -37,7 +48,15 @@ export async function generateMetadata({ params }: { params: { book: string; cha
   const { self } = getAdjacentBookChapters(book, params.chapter);
   const appendix = self?.partTitle === '附录';
   const unit = bookUnit(book);
-  const title = `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} ${unit}`} ${post.title} · ${book.title}`;
+  const sourceBook = book.kind === 'source';
+  const poemTitle = sourceBook ? extractPoemTitle(post.title) : post.title;
+  const author = sourceBook && post.tags.length > 0 ? post.tags[0] : '';
+  const seoTitle = sourceBook && author
+    ? `${poemTitle} · ${author} · ${book.title}`
+    : `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} ${unit}`} ${post.title} · ${book.title}`;
+  const title = sourceBook
+    ? seoTitle
+    : `${appendix ? `附录 ${self?.number ?? ''}` : `第 ${self?.number ?? ''} ${unit}`} ${post.title} · ${book.title}`;
   const url = getCanonicalPostPath(params.chapter);
   return {
     title,
@@ -73,8 +92,11 @@ export default async function ChapterPage({ params }: { params: { book: string; 
   if (!self) notFound();
   const appendix = self.partTitle === '附录';
   const unit = bookUnit(book);
+  const sourceBook = book.kind === 'source';
   const currentLabel = appendix ? `附录 ${self.number}` : `第 ${self.number} ${unit}`;
   const bookIndex = getAllBooks().findIndex((item) => item.slug === book.slug) + 1;
+  const poemTitle = sourceBook ? extractPoemTitle(post.title) : post.title;
+  const poemAuthor = sourceBook && post.tags.length > 0 ? post.tags[0] : '';
 
   const allPosts = getAllPosts();
   const explicit = post.seeAlso
@@ -100,11 +122,12 @@ export default async function ChapterPage({ params }: { params: { book: string; 
             <span>{currentLabel}</span>
           </nav>
           <div className="chapter-hero-label">{currentLabel}</div>
-          <h1>{post.title}</h1>
-          {post.description && <p className="post-hero-desc">{post.description}</p>}
+          <h1>{sourceBook ? poemTitle : post.title}</h1>
+          {sourceBook && poemAuthor && <p className="chapter-hero-author">{poemAuthor}</p>}
+          {!sourceBook && post.description && <p className="post-hero-desc">{post.description}</p>}
           <div className="post-hero-meta">
             <span><CalendarOutlined /> {post.date}</span>
-            <span><ClockCircleOutlined /> 约 {post.readingTime} 分钟 · {post.wordCount} 字</span>
+            {!sourceBook && <span><ClockCircleOutlined /> 约 {post.readingTime} 分钟 · {post.wordCount} 字</span>}
           </div>
           {post.tags.length > 0 && (
             <div className="chapter-hero-tags">

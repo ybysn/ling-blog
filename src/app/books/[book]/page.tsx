@@ -52,7 +52,10 @@ export default function BookCoverPage({ params }: { params: { book: string } }) 
       <header className="book-hero">
         <BookCover book={book} />
         <div className="book-hero-info">
-          <h1>{book.title}</h1>
+          <h1>
+            {book.title}
+            {book.status === 'wip' && <span className="book-wip-badge">建设中</span>}
+          </h1>
           <p className="book-hero-sub">{book.subtitle}</p>
           <div className="book-hero-meta">
             {book.parts.length} 部 · {getChapterCount(book)} {unit} · 约 {words.toLocaleString()} 字 · 通读约{' '}

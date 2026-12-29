@@ -102,7 +102,7 @@ export default function ChapterReader({
         </div>
       ) : null}
       {sections.map((section, index) => (
-        <details key={section.title} id={`source-part-${index}`} open={sourceBook || section.title === currentSection} className={`chapter-part${sourceBook ? ' source-book-part' : ''}`}>
+        <details key={section.title} id={`source-part-${index}`} open={section.title === currentSection} className={`chapter-part${sourceBook ? ' source-book-part' : ''}`}>
           <summary>{section.title}<span>{section.entries.length}{sourceBook ? '篇' : ''}</span></summary>
           <ol>
             {section.entries.map((chapter) => (

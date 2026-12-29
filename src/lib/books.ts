@@ -18,6 +18,8 @@ export interface Book {
   title: string;
   /** 原典按作品篇次阅读，与文学史、教材导读相区分。 */
   kind?: 'source';
+  /** 建设状态：不完整的书目标注"建设中" */
+  status?: 'wip';
   subtitle: string;
   /** 所属子馆 category，用于分馆/书架 */
   category: string;

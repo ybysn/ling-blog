@@ -2977,3 +2977,100 @@ html[data-theme='dark'] .home-division-literature { color: #f1dccb; }
   max-width: none;
   padding-inline: 2px;
 }
+
+/* ---- 原典作者行 ---- */
+.chapter-hero-author {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: -8px;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+/* ---- 版本说明折叠区域 ---- */
+.version-details {
+  margin-top: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.version-details summary {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-soft);
+  user-select: none;
+  list-style: none;
+}
+.version-details summary::-webkit-details-marker { display: none; }
+.version-details summary::before {
+  content: '▸';
+  margin-right: 6px;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+.version-details[open] summary::before {
+  transform: rotate(90deg);
+}
+.version-details summary:hover {
+  color: var(--text);
+  background: var(--bg-hover, var(--bg-soft));
+}
+.version-details > *:not(summary) {
+  padding-inline: 16px;
+}
+.version-details ul {
+  padding: 12px 16px;
+  margin: 0;
+}
+.version-details li {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.version-details li a {
+  color: var(--brand);
+  text-decoration: none;
+}
+.version-details li a:hover {
+  text-decoration: underline;
+}
+
+/* ---- 书目分组 ---- */
+.book-group {
+  margin-bottom: 40px;
+}
+.book-group-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.book-group-count {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  background: var(--bg-soft);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ---- 建设中标签 ---- */
+.book-wip-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--brand);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+  line-height: 1.4;
+}

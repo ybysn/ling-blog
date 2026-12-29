@@ -64,10 +64,39 @@ export function splitArticleHtml(html: string) {
   return segments;
 }
 
+/** 全书级别备注的关键词，这些条目已从各篇版本说明中移到书籍首页 */
+const BOOK_LEVEL_NOTES = [
+  '本固定四卷本有220个二级题项',
+  '固定卷三《绝句》转引消歧义页',
+];
+
+/** 将 source 类文章的"底本与版本"等章节包装为可展开的 details 区域，并过滤全书级别备注 */
+function wrapVersionSections(html: string): string {
+  // 匹配包含 id="底本与版本" 或 id="底本异文与来源附记" 的 <h2> 及其后续内容直到下一个 <h2> 或文末
+  const sectionPattern = /(<h2[^>]*id="(?:底本与版本|底本异文与来源附记)"[^>]*>[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2|$)/g;
+  return html.replace(sectionPattern, (_match, heading: string, body: string) => {
+    // 过滤掉全书级别的备注条目
+    let filtered = body;
+    for (const note of BOOK_LEVEL_NOTES) {
+      // 匹配包含该关键词的整个 <li>...</li>
+      const escaped = note.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const liPattern = new RegExp(`<li>[^<]*${escaped}[\\s\\S]*?</li>\\s*`, 'g');
+      filtered = filtered.replace(liPattern, '');
+    }
+    // 检查是否还有实质内容
+    const hasContent = filtered.replace(/<[^>]*>/g, '').trim().length > 0;
+    if (!hasContent) return '';
+    // 提取纯文本标题
+    const titleText = heading.replace(/<[^>]*>/g, '').replace(/#$/, '').trim();
+    return `<details class="version-details"><summary>${titleText}</summary>${filtered}</details>`;
+  });
+}
+
 export default function ArticleContent({ html, toc, pagefind = false, pagefindMeta, sourceText = false }: Props) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
-  const rendered = splitArticleHtml(html).map((segment, index) => segment.type === 'prose' ? (
+  const processedHtml = sourceText ? wrapVersionSections(html) : html;
+  const rendered = splitArticleHtml(processedHtml).map((segment, index) => segment.type === 'prose' ? (
     <div key={`prose-${index}`} dangerouslySetInnerHTML={{ __html: segment.html }} />
   ) : (
     <div key={`code-${segment.id}`} className="code-block">
