@@ -5,10 +5,10 @@ date: 2026-12-01
 description: 从殷璠《河岳英灵集》到《唐诗三百首》，看选本如何筛选、排序并最终塑造出「唐诗」这个经典。
 category: 中国古典文学
 tags: [唐诗, 选本, 文学批评]
-seeAlso: [tangshi-000, tangshi-037, tangshi-038, tangshi-246]
+seeAlso: [tangshi-000, tangshi-037, tangshi-038, tangshi-246, qjs-001, qjs-099, qjs-203]
 ---
 
-> 这是唐诗选本的文学史导读，不是《唐诗三百首》原文。完整原典已独立成书：[《唐诗三百首》](/books/tangshi300/)，可直接读[蘅塘退士原序](/books/tangshi300/tangshi-000/)、[《长恨歌》](/books/tangshi300/tangshi-037/)与[《琵琶行并序》](/books/tangshi300/tangshi-038/)。
+> 这是唐诗选本的文学史导读，不是《唐诗三百首》或《千家诗》原文。完整原典已独立成书：[《唐诗三百首》](/books/tangshi300/)，可直接读[蘅塘退士原序](/books/tangshi300/tangshi-000/)、[《长恨歌》](/books/tangshi300/tangshi-037/)与[《琵琶行并序》](/books/tangshi300/tangshi-038/)。王相通行四卷本[《千家诗》](/books/qianjiashi/)亦已收录，可顺读[《春晓》](/books/qianjiashi/qjs-001/)与[《秋兴·其一》](/books/qianjiashi/qjs-203/)。
 
 一首诗能否成为名篇，很大程度上取决于它被多少部选本反复收录。所谓“唐诗”这个经典，正是历代选家一次次筛选、排序的结果。这篇从殷璠的当代选本讲到清人的普及重选，看取舍标准如何抬高了李白、改写了杜甫的位置，也谈读选本时该先看什么。
 

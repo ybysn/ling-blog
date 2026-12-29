@@ -302,6 +302,16 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="44" y="143" width="28" height="28" rx="2" /><path d="M51 150h14v14H51zm7 0v14m-7-7h14" />
       </>;
       break;
+    case 'qianjiashi':
+      art = <>
+        {/* 启蒙课本、四时景物与四卷诗格 */}
+        <path d="M35 28h113v151H35zM52 48h78m-78 18h78m-78 18h55m-55 18h78m-78 18h43m-43 18h78m-78 18h64" />
+        <path className="cover-accent-stroke" d="M170 167c24-22 48-22 72 0m-72 17h72M204 145V70" />
+        <path d="M204 91c-22-2-34-14-37-35 21 2 34 13 37 35Zm0 23c22-2 34-14 37-35-21 2-34 13-37 35Z" />
+        <circle className="cover-accent-stroke" cx="204" cy="48" r="19" />
+        <rect className="cover-seal" x="174" y="137" width="27" height="27" rx="2" /><path d="M181 144h13v13h-13zm6 0v13m-6-7h13" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />

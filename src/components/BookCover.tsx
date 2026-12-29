@@ -39,6 +39,7 @@ const COVER_TONES: Record<string, string> = {
   soushenji: 'classical',
   tangshi300: 'classical',
   songci300: 'classical',
+  qianjiashi: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -75,6 +76,7 @@ const COVER_ENGLISH: Record<string, string> = {
   soushenji: 'IN SEARCH\nOF THE SUPERNATURAL',
   tangshi300: 'THREE HUNDRED\nTANG POEMS',
   songci300: 'THREE HUNDRED\nSONG LYRICS',
+  qianjiashi: 'POEMS\nFOR LEARNERS',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
