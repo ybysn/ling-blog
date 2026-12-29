@@ -115,7 +115,7 @@ aliases: [反向代理]
 
 原典与文学史导读分层收录。`src/content/books/` 中的书目可用 `kind: 'source'` 标记为原典，阅读页以「篇」计；一般教材仍以「章」计。原典按作品原有次序独立成篇，保留正文、异文、底本与导读的边界。
 
-当前已分层收录二十二部原典书目，原《中国古代文学史》《中国现当代文学》中的对应章节保留为导读并链接原典；其他原典仍在分批建设。这里的“部”按独立书目计，不表示中国文学原典已经全部收齐。
+当前已分层收录二十三部原典书目，原《中国古代文学史》《中国现当代文学》中的对应章节保留为导读并链接原典；其他原典仍在分批建设。这里的“部”按独立书目计，不表示中国文学原典已经全部收齐。
 
 - **《诗经》**：风、雅、颂现存 **305 篇作品全文**。书目在 `src/content/books/shijing.ts`，逐篇正文在 `content/posts/shijing-001.md` 至 `shijing-305.md`。六篇笙诗有目无辞，单独记录在来源数据中，不伪造正文、不计入 305 篇。
 - **《楚辞》**：按原书 **十七卷、65 篇**组织，书目在 `src/content/books/chuci.ts`，正文在 `content/posts/chuci-001.md` 至 `chuci-065.md`。《九歌》《九章》《七谏》《九怀》《九叹》《九思》拆为独立篇目；维基文库《七谏》页面的篇题与正文存在错位，本馆依《楚辞章句》和《东方大中集》重排七篇并保留校记。《离骚》按底本保留“曰黄昏以为期兮，羌中道而改路”两句存疑文字，另作说明。
@@ -141,11 +141,12 @@ aliases: [反向代理]
 - **《宋词三百首》**：依1924年朱孝臧辑本固定页实收 **283 首词作**，书目在 `src/content/books/songci300.ts`，正文在 `content/posts/songci-001.md` 至 `songci-283.md`。保留词牌、作者、题下小序、原行与分阕，不据书名补写为恰好三百首。
 - **《千家诗》**：依王相通行四卷本固定卷页保存 **220 个题项、223 首诗作**，书目在 `src/content/books/qianjiashi.ts`，正文在 `content/posts/qjs-001.md` 至 `qjs-223.md`。《秋兴》四首分开阅读；卷三《绝句》消歧义转引和《有约》重定向缺文依固定目标页恢复并留记录。不是刘克庄《分门纂类唐宋时贤千家诗选》，不以“千家”虚称千首。
 
+- **《朝野新声太平乐府》**：依四部丛刊景元刊本保存序、目录、姓氏、九卷与后序，共 **13 个卷页阅读单元、349 个固定扫描页**，书目在 `src/content/books/taiping-yuefu.ts`，正文在 `content/posts/taiping-01.md` 至 `taiping-13.md`。原目录只列曲牌／带过曲，不生成虚假逐曲作品数；346页为未校对转录，3页无正文，图像字与缺字模板保留记录，不能当作校勘定本。
 - **《商市街》**：依固定目录收录萧红正文 **41 篇**，书目在 `src/content/books/shangshijie.ts`，正文在 `content/posts/shangshi-01.md` 至 `shangshi-41.md`。郎华（萧军）《读后记》仍受著作权保护，不混入本正文版，也不把本书称作1936年初版全部文字。
 - **《郁达夫小说三篇》**：收《沉沦》《南迁》《银灰色的死》三篇独立原文，书目在 `src/content/books/yudafu-fiction.ts`，正文在 `content/posts/yudafu-01.md` 至 `yudafu-03.md`。三篇不冒充1921年《沉沦》初版全帙；《南迁》底本从“三”跳到“五”的结构如实保留，现代附译不混入正文。
 - **《云游》**：依1932年7月新月书店初版扫描目录与连续转录，收徐志摩原创 **11 首、597 行、95 节**，书目在 `src/content/books/yunyou.ts`，正文在 `content/posts/yunyou-01.md` 至 `yunyou-11.md`。目录两篇历史译作和陆小曼序不计入原创正文；逐页固定修订与质量标记单独保存，不宣称逐字扫描校勘。
 
-- `content/sources/shijing.json`、`chuci.json`、`gushi19.json`、`caozhi.json`、`wenxin.json`、`nahan.json`、`panghuang.json`、`taoyuanming.json`、`zhaohuaxishi.json`、`yecao.json`、`lunyu.json`、`mengzi.json`、`zhuangzi.json`、`shanhaijing.json`、`shishuo.json`、`soushenji.json`、`tangshi300.json`、`songci300.json`、`qianjiashi.json`、`shangshijie.json`、`yudafu-fiction.json`、`xuzhimo.json` 分别保存逐篇结构、传统汉字底本、异文、古注、来源修订地址和版本记录，是二十二部原典书目数字文本的维护依据。
+- `content/sources/shijing.json`、`chuci.json`、`gushi19.json`、`caozhi.json`、`wenxin.json`、`nahan.json`、`panghuang.json`、`taoyuanming.json`、`zhaohuaxishi.json`、`yecao.json`、`lunyu.json`、`mengzi.json`、`zhuangzi.json`、`shanhaijing.json`、`shishuo.json`、`soushenji.json`、`tangshi300.json`、`songci300.json`、`qianjiashi.json`、`taiping.json`、`shangshijie.json`、`yudafu-fiction.json`、`xuzhimo.json` 分别保存逐篇结构、传统汉字底本、异文、古注、来源修订地址和版本记录，是二十三部原典书目数字文本的维护依据。
 - 古代与现当代公版正文以中文维基文库逐篇固定修订为底本；展示层为简体。简繁转换与跨来源差异比对不等于人工纸本校勘，不宣称逐字人工校勘。
 - 古代作品及鲁迅、萧红、郁达夫、徐志摩本人作品原文在中国大陆截至2026年属于公有领域。数字文本录入与整理依中文维基文库使用条款，以 **CC BY-SA 4.0** 署名、相同方式共享；各篇保留固定修订链接。第三方的序言、译作、现代注释不因作品作者进入公版而自动进入公版，本馆分别排除或只保留来源元数据。
 - 《呐喊》通行本为自序加十四篇小说；《彷徨》为十一篇小说。鲁迅数字底本的校对程度不一，《鸭的喜剧》采用初刊文本、《彷徨》未统一绑定扫描本，均如实标明，不以全文可读冒充逐字校勘。

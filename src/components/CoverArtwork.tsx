@@ -312,6 +312,17 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="174" y="137" width="27" height="27" rx="2" /><path d="M181 144h13v13h-13zm6 0v13m-6-7h13" />
       </>;
       break;
+    case 'taiping-yuefu':
+      art = <>
+        {/* 九卷册页、曲牌节拍与元代乐声 */}
+        <path d="M34 29h110v150H34zM51 48h77m-77 20h77m-77 20h53m-53 20h77m-77 20h64m-64 20h77m-77 20h51" />
+        <path className="cover-accent-stroke" d="M169 171V57c0-17 14-29 30-29h38v127c0 17-14 29-30 29-21 0-38-5-38-13Z" />
+        <path d="M184 62v87m0-68c14-14 27-14 38-3m-38 24c14-14 27-14 38-3m-38 24c14-14 27-14 38-3" />
+        <circle className="cover-accent-fill" cx="184" cy="154" r="10" />
+        <path d="M159 40h24m-24 12h24M159 179h24" />
+        <rect className="cover-seal" x="203" y="28" width="28" height="28" rx="2" /><path d="M210 35h14v14h-14zm7 0v14m-7-7h14" />
+      </>;
+      break;
     case 'shangshijie':
       art = <>
         {/* 商市街：窗、楼梯与城市雪夜 */}
