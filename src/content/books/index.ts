@@ -27,6 +27,9 @@ import { yecaoBook } from './yecao';
 import { lunyuBook } from './lunyu';
 import { mengziBook } from './mengzi';
 import { zhuangziBook } from './zhuangzi';
+import { shanhaijingBook } from './shanhaijing';
+import { shishuoBook } from './shishuo';
+import { soushenjiBook } from './soushenji';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -55,6 +58,9 @@ export const allBooks: Book[] = [
   lunyuBook,
   mengziBook,
   zhuangziBook,
+  shanhaijingBook,
+  shishuoBook,
+  soushenjiBook,
   chineseClassicalLiteratureBook,
   chineseModernLiteratureBook,
 ];

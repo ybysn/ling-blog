@@ -115,7 +115,7 @@ aliases: [反向代理]
 
 原典与文学史导读分层收录。`src/content/books/` 中的书目可用 `kind: 'source'` 标记为原典，阅读页以「篇」计；一般教材仍以「章」计。原典按作品原有次序独立成篇，保留正文、异文、底本与导读的边界。
 
-当前已分层收录十三部原典，原《中国古代文学史》《中国现当代文学》中的对应章节保留为导读并链接原典；其他原典仍在分批建设。
+当前已分层收录十六部原典，原《中国古代文学史》《中国现当代文学》中的对应章节保留为导读并链接原典；其他原典仍在分批建设。
 
 - **《诗经》**：风、雅、颂现存 **305 篇作品全文**。书目在 `src/content/books/shijing.ts`，逐篇正文在 `content/posts/shijing-001.md` 至 `shijing-305.md`。六篇笙诗有目无辞，单独记录在来源数据中，不伪造正文、不计入 305 篇。
 - **《楚辞》**：按原书 **十七卷、65 篇**组织，书目在 `src/content/books/chuci.ts`，正文在 `content/posts/chuci-001.md` 至 `chuci-065.md`。《九歌》《九章》《七谏》《九怀》《九叹》《九思》拆为独立篇目；维基文库《七谏》页面的篇题与正文存在错位，本馆依《楚辞章句》和《东方大中集》重排七篇并保留校记。《离骚》按底本保留“曰黄昏以为期兮，羌中道而改路”两句存疑文字，另作说明。
@@ -133,7 +133,11 @@ aliases: [反向代理]
 - **《孟子》**：依七篇十四卷收录全文，书目在 `src/content/books/mengzi.ts`，正文在 `content/posts/mengzi-01.md` 至 `mengzi-14.md`，保留对话的自然段、篇卷与固定修订。
 - **《庄子》**：依通行郭象本篇次收录内篇七、外篇十五、杂篇十一，共 **33 篇全文**，书目在 `src/content/books/zhuangzi.ts`，正文在 `content/posts/zhuangzi-01.md` 至 `zhuangzi-33.md`。异文另列，不把外杂篇一概称作庄周亲著。
 
-- `content/sources/shijing.json`、`chuci.json`、`gushi19.json`、`caozhi.json`、`wenxin.json`、`nahan.json`、`panghuang.json`、`taoyuanming.json`、`zhaohuaxishi.json`、`yecao.json`、`lunyu.json`、`mengzi.json`、`zhuangzi.json` 分别保存逐篇结构、传统汉字底本、异文、来源修订地址和版本记录，是十三部原典数字文本的维护依据。
+- **《山海经》**：保存郭璞序与 **十八经**，书目在 `src/content/books/shanhaijing.ts`，正文在 `content/posts/shanhai-00.md` 至 `shanhai-18.md`。经文内部次经标题保留，391 条夹注另列；底本图版与现代校案不混作经文。
+- **《世说新语》**：保存刘应登、袁褧二序及 **六卷三十六门**，共 **1130 则正文**，书目在 `src/content/books/shishuo.ts`，正文在 `content/posts/shishuo-00.md` 至 `shishuo-36.md`。1602 条刘孝标注按则分离，不冒充刘义庆正文。
+- **《搜神记》**：保存干宝序及 **今本二十卷**，书目在 `src/content/books/soushenji.ts`，正文在 `content/posts/soushen-00.md` 至 `soushen-20.md`。来源目录明确原书三十卷、今存二十卷，本馆不将今本称作原三十卷足本。
+
+- `content/sources/shijing.json`、`chuci.json`、`gushi19.json`、`caozhi.json`、`wenxin.json`、`nahan.json`、`panghuang.json`、`taoyuanming.json`、`zhaohuaxishi.json`、`yecao.json`、`lunyu.json`、`mengzi.json`、`zhuangzi.json`、`shanhaijing.json`、`shishuo.json`、`soushenji.json` 分别保存逐篇结构、传统汉字底本、异文、古注、来源修订地址和版本记录，是十六部原典数字文本的维护依据。
 - 古代与现当代公版正文以中文维基文库逐篇固定修订为底本；展示层为简体。简繁转换与跨来源差异比对不等于人工纸本校勘，不宣称逐字人工校勘。
 - 古代作品和鲁迅作品原文属于公有领域。数字文本录入与整理依中文维基文库使用条款，以 **CC BY-SA 4.0** 署名、相同方式共享；各篇保留固定修订链接。
 - 《呐喊》通行本为自序加十四篇小说；《彷徨》为十一篇小说。鲁迅数字底本的校对程度不一，《鸭的喜剧》采用初刊文本、《彷徨》未统一绑定扫描本，均如实标明，不以全文可读冒充逐字校勘。

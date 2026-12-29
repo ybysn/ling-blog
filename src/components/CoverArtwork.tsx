@@ -251,6 +251,36 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="213" y="25" width="28" height="28" rx="2" /><path d="M220 32h14v14h-14zm7 0v14m-7-7h14" />
       </>;
       break;
+    case 'shanhaijing':
+      art = <>
+        {/* 山系、海潮与异兽角：取十八经的空间秩序，不描摹古图 */}
+        <path d="m24 154 49-78 35 46 43-91 47 93 30-46 42 76M24 169h246M31 184h232" />
+        <path className="cover-accent-stroke" d="M26 141c24-15 46-15 68 0 22 15 44 15 66 0 22-15 44-15 66 0 18 12 32 13 46 5" />
+        <path d="M161 77c-9-21-5-41 11-59m-11 59c16-18 33-23 55-16m-55 16c13 8 25 9 37 3m-37-3-18-15" />
+        <circle className="cover-accent-fill" cx="192" cy="70" r="4" />
+        <rect className="cover-seal" x="42" y="28" width="29" height="29" rx="2" /><path d="M49 35h15v15H49zm7 0v15m-7-8h15" />
+      </>;
+      break;
+    case 'shishuo':
+      art = <>
+        {/* 门类册页与清谈扇：短则分行，人物关系以对话留白呈现 */}
+        <path d="M37 29h116v150H37zM54 51h82m-82 20h82m-82 20h57m-57 20h82m-82 20h67" />
+        <path className="cover-accent-stroke" d="M179 166c-17-41-7-86 30-118 32 35 42 76 25 118-18 11-37 11-55 0Zm30-118 25 118m-25-118-55 118m55-118v128" />
+        <path d="M175 177h63" />
+        <circle className="cover-accent-fill" cx="209" cy="48" r="5" />
+      </>;
+      break;
+    case 'soushenji':
+      art = <>
+        {/* 志怪卷册、狐火与夜路：由人间路径伸向幽微处 */}
+        <path d="M38 174V55c0-17 13-30 30-30s30 13 30 30v119M38 55h60M38 174h60" />
+        <path d="M54 73h28m-28 20h28m-28 20h28m-28 20h28" />
+        <path className="cover-accent-stroke" d="M146 181c-8-39 13-56 36-75 20-17 25-37 18-66 36 27 45 60 23 87-9 11-12 27-4 48-26 13-51 15-73 6Z" />
+        <path d="M169 155c-5-20 4-33 21-45 11 19 11 33-1 47-7 5-14 4-20-2Z" />
+        <circle className="cover-accent-fill" cx="221" cy="68" r="4" />
+        <path d="M117 187h127" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />

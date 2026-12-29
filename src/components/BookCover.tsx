@@ -34,6 +34,9 @@ const COVER_TONES: Record<string, string> = {
   lunyu: 'classical',
   mengzi: 'classical',
   zhuangzi: 'classical',
+  shanhaijing: 'classical',
+  shishuo: 'classical',
+  soushenji: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -65,6 +68,9 @@ const COVER_ENGLISH: Record<string, string> = {
   lunyu: 'THE\nANALECTS',
   mengzi: 'THE WORKS\nOF MENCIUS',
   zhuangzi: 'THE\nZHUANGZI',
+  shanhaijing: 'CLASSIC OF MOUNTAINS\nAND SEAS',
+  shishuo: 'A NEW ACCOUNT OF\nTALES OF THE WORLD',
+  soushenji: 'IN SEARCH\nOF THE SUPERNATURAL',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
