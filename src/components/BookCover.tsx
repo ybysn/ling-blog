@@ -28,6 +28,9 @@ const COVER_TONES: Record<string, string> = {
   wenxin: 'classical',
   nahan: 'modern',
   panghuang: 'modern',
+  taoyuanming: 'classical',
+  zhaohuaxishi: 'modern',
+  yecao: 'modern',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -53,6 +56,9 @@ const COVER_ENGLISH: Record<string, string> = {
   wenxin: 'THE LITERARY MIND\nOF LIU XIE',
   nahan: 'CALL\nTO ARMS',
   panghuang: 'WANDERING',
+  taoyuanming: 'THE WORKS\nOF TAO YUANMING',
+  zhaohuaxishi: 'DAWN BLOSSOMS\nPLUCKED AT DUSK',
+  yecao: 'WILD\nGRASS',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };

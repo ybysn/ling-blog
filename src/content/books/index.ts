@@ -21,6 +21,9 @@ import { caozhiBook } from './caozhi';
 import { wenxinBook } from './wenxin';
 import { nahanBook } from './nahan';
 import { panghuangBook } from './panghuang';
+import { taoyuanmingBook } from './taoyuanming';
+import { zhaohuaxishiBook } from './zhaohuaxishi';
+import { yecaoBook } from './yecao';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -43,6 +46,9 @@ export const allBooks: Book[] = [
   wenxinBook,
   nahanBook,
   panghuangBook,
+  taoyuanmingBook,
+  zhaohuaxishiBook,
+  yecaoBook,
   chineseClassicalLiteratureBook,
   chineseModernLiteratureBook,
 ];

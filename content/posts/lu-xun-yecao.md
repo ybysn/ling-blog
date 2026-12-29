@@ -5,13 +5,13 @@ date: 2026-11-08
 description: 《野草》的二十余篇散文诗与鲁迅后半生的杂文互为表里，一个写不可言说的内心，一个写必须立刻回应的现实。
 category: 中国现当代文学
 tags: [鲁迅, 野草, 现代散文诗]
-seeAlso: [nahan-00, nahan-01, panghuang-01, panghuang-05, lu-xun-nahan]
-aliases: [鲁迅, 彷徨, 祝福, 伤逝]
+seeAlso: [yecao-00, yecao-01, yecao-11, yecao-23]
+aliases: [鲁迅, 彷徨, 祝福, 伤逝, 野草]
 ---
 
 同一段日子里，鲁迅一边写指名道姓、节奏飞快的杂文，一边写连说话人都不确定的散文诗。向外打的和向内收的是同一个人，这个问题比「哪一副笔墨更真实」更值得追问。把《野草》的二十余篇与后半生的杂文放在一起读，沉默、影、过客这些意象，以及冷与热如何配比，才会显出层次。
 
-> 这是文学史导读，不是《彷徨》原文。完整的十一篇小说请读[《彷徨》原典](/books/panghuang/)；《祝福》全文见[《祝福》](/books/panghuang/panghuang-01/)，《伤逝》见[《伤逝》](/books/panghuang/panghuang-05/)。
+> 这篇兼讲《野草》与杂文，是文学史导读，不是《野草》或《彷徨》原文。[《野草》原典](/books/yecao/)依 1927 年集子收题辞与二十三篇，可读[《题辞》](/books/yecao/yecao-00/)、[《秋夜》](/books/yecao/yecao-01/)和[《过客》](/books/yecao/yecao-11/)。[《彷徨》原典](/books/panghuang/)收十一篇小说，其中[《祝福》](/books/panghuang/panghuang-01/)与[《伤逝》](/books/panghuang/panghuang-05/)均可阅读全文。
 
 ## 两副笔墨，一个作者
 

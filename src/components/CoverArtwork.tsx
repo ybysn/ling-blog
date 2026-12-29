@@ -190,6 +190,37 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <path d="m42 30 5 8m22-15-2 10m122-3 5-8m32 22 8-5M40 104l8 4m174-3 8 4" />
       </>;
       break;
+    case 'taoyuanming':
+      art = <>
+        {/* 东篱、菊花与南山：田园诗的空间关系，而非人物肖像 */}
+        <path d="M28 167c31-29 56-37 89-16 34 21 59 19 88-9 25-24 44-29 63-18M28 181h239" />
+        <path d="M38 142V67m26 75V91m26 51V63m26 79V92m26 50V65m26 77V89m26 53V66m26 76V92M31 88h169M31 116h169" />
+        <path className="cover-accent-stroke" d="M213 135V62m-25 25c17-3 25-11 25-25 0 14 8 22 25 25-17 3-25 11-25 25 0-14-8-22-25-25Zm-12 47c12-2 21-9 25-21 4 12 13 19 25 21-12 2-21 9-25 21-4-12-13-19-25-21Z" />
+        <circle className="cover-accent-fill" cx="213" cy="62" r="5" />
+        <rect className="cover-seal" x="43" y="27" width="28" height="28" rx="2" /><path d="M50 35h14v13H50zm7 0v13m-7-7h14" />
+      </>;
+      break;
+    case 'zhaohuaxishi':
+      art = <>
+        {/* 朝花与夕照：花枝、窗格和百草园的叶片 */}
+        <circle className="cover-accent-stroke" cx="205" cy="57" r="27" />
+        <path d="M29 174h224M54 174V93m32 81v-61m31 61V79m34 95v-78m35 78v-56m32 56V91" />
+        <path d="M41 112c17-2 28-11 32-28 5 17 16 26 33 28-17 2-28 11-33 28-4-17-15-26-32-28Zm78-15c15-2 25-10 29-25 4 15 14 23 29 25-15 2-25 10-29 25-4-15-14-23-29-25Z" />
+        <path className="cover-accent-stroke" d="M174 137c13-22 29-29 48-19-7 21-23 28-48 19Zm0 0c-15-18-31-21-47-9 10 19 26 22 47 9Z" />
+        <path d="M29 38h96v31H29zM42 49h70M42 58h46" />
+        <rect className="cover-seal" x="205" y="151" width="28" height="28" rx="2" /><path d="M212 158h14v14h-14zm7 0v14m-7-7h14" />
+      </>;
+      break;
+    case 'yecao':
+      art = <>
+        {/* 野草、影子与微火：从暗夜地表生长出的细线 */}
+        <path d="M25 178h231M42 178c3-40 0-70-9-94m9 94c8-31 20-55 36-73m18 73c-4-46-1-81 10-106m-10 106c8-36 20-62 37-78m20 78c-2-52 4-93 19-122m-19 122c11-45 28-77 50-95m15 95c-4-34-1-63 10-87m-10 87c9-27 21-46 37-57" />
+        <path className="cover-accent-stroke" d="M157 137c-22-19-20-38-5-57 1 16 8 24 20 29 14-17 18-35 12-55 30 30 28 57-6 83-8 6-14 6-21 0Z" />
+        <path d="M64 48c14 15 20 33 18 55M99 39c11 18 15 38 12 59M212 77c11 13 16 29 15 47" />
+        <circle className="cover-accent-fill" cx="169" cy="115" r="5" />
+        <rect className="cover-seal" x="39" y="26" width="29" height="29" rx="2" /><path d="M46 34h15v14H46zm7 0v14m-7-7h15" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />
