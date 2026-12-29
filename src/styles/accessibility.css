@@ -4,8 +4,10 @@
 .skip-link {
   position: fixed;
   z-index: 2000;
-  top: 12px;
+  top: -100px;
   left: 16px;
+  opacity: 0;
+  pointer-events: none;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -17,9 +19,14 @@
   box-shadow: 0 8px 28px rgb(0 0 0 / 14%);
   font-size: 15px;
   font-weight: 600;
-  transform: translateY(calc(-100% - 24px));
+  transition: top 0.15s, opacity 0.15s;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  opacity: 1;
+  pointer-events: auto;
+}
 #main-content:focus, .article-content:focus { outline: none; }
 .article-skip-link { position: absolute; top: 0; left: 0; }
 .article-skip-link:focus { position: fixed; top: calc(var(--header-h) + 12px); }

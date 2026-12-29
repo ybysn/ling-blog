@@ -128,12 +128,13 @@ export default async function ChapterPage({ params }: { params: { book: string; 
           <h1>{sourceBook ? poemTitle : post.title}</h1>
           {sourceBook && poemAuthor && <p className="chapter-hero-author">{poemAuthor}</p>}
           {!sourceBook && post.description && <p className="post-hero-desc">{post.description}</p>}
-          <div className="post-hero-meta">
-            {!sourceBook && <span><CalendarOutlined /> {post.date}</span>}
-            {!sourceBook && <span><ClockCircleOutlined /> 约 {post.readingTime} 分钟 · {post.wordCount} 字</span>}
-            {sourceBook && <span className="source-hero-date">{post.date}</span>}
-          </div>
-          {displayTags.length > 0 && (
+          {!sourceBook && (
+            <div className="post-hero-meta">
+              <span><CalendarOutlined /> {post.date}</span>
+              <span><ClockCircleOutlined /> 约 {post.readingTime} 分钟 · {post.wordCount} 字</span>
+            </div>
+          )}
+          {!sourceBook && displayTags.length > 0 && (
             <div className="chapter-hero-tags">
               {displayTags.map((tag) => (
                 <Link key={tag} href={`/tags/${taxonomySlug(tag)}/`}>
@@ -187,6 +188,22 @@ export default async function ChapterPage({ params }: { params: { book: string; 
             </Link>
           )}
         </nav>
+        {sourceBook && (
+          <div className="source-chapter-meta">
+            <span>{post.date}</span>
+            {displayTags.length > 0 && (
+              <>
+                <span className="meta-sep">·</span>
+                {displayTags.map((tag, i) => (
+                  <React.Fragment key={tag}>
+                    {i > 0 && <span className="meta-sep">·</span>}
+                    <Link href={`/tags/${taxonomySlug(tag)}/`}>{tag}</Link>
+                  </React.Fragment>
+                ))}
+              </>
+            )}
+          </div>
+        )}
         <div className="chapter-back-toc">
           <Link href={`/books/${book.slug}/`}><UnorderedListOutlined /> 返回《{book.title}》完整目录</Link>
         </div>

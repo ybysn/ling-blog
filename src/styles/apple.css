@@ -264,6 +264,9 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   justify-content: space-between;
   align-items: center;
   margin-bottom: 18px;
+  max-width: 1144px;
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 .source-chapter-hero-inner .chapter-hero-volume {
   font-size: 10px;
@@ -300,7 +303,15 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   letter-spacing: 0.14em;
   color: var(--text-secondary);
   margin-top: 0;
-  margin-bottom: 16px;
+  margin-bottom: 0;
+}
+.source-chapter-hero-inner .chapter-hero-author::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--border-strong);
+  margin: 18px auto 0;
 }
 .source-chapter-hero-inner .post-hero-meta {
   justify-content: center;
@@ -328,7 +339,7 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   letter-spacing: 0.1em;
   text-align: center;
   color: var(--text);
-  margin-block: 0 0.7em;
+  margin-block: 0 0.35em;
   padding-left: 0;
   border-left: none;
 }
@@ -429,14 +440,64 @@ html[data-theme='dark'] .home-division-literature { color: var(--text); }
   grid-template-columns: 232px minmax(0, 680px) 232px;
   gap: 48px;
   justify-content: center;
+  margin-bottom: 24px;
 }
 .chapter-reading-layout.is-source-layout:not(:has(.chapter-outline)) > .chapter-main {
   grid-column: 2;
 }
 
+/* 原典左侧目录高度克制 */
+.is-source-layout .chapter-sidebar {
+  max-height: min(64vh, 520px);
+  position: sticky;
+  top: 88px;
+  overflow-y: auto;
+}
+
 /* 原典诗句区上下留白 */
 .is-source-chapter .article-content.source-text > div {
   padding-block: 28px 36px;
+}
+
+/* 原典页脚区间距均匀克制 */
+.is-source-chapter .chapter-main .see-also {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: 0;
+}
+.is-source-chapter .chapter-main .see-also-grid {
+  grid-template-columns: 1fr;
+  max-width: none;
+  margin-inline: 0;
+}
+.is-source-chapter .chapter-post-nav {
+  margin-top: 28px;
+}
+.is-source-chapter .chapter-back-toc {
+  padding-top: 20px;
+}
+.is-source-chapter .article-content.source-text .version-details {
+  margin-top: 28px;
+}
+
+/* 原典元数据小字（日期+标签移到正文下方） */
+.source-chapter-meta {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 16px;
+  line-height: 1.8;
+}
+.source-chapter-meta a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+}
+.source-chapter-meta a:hover {
+  color: var(--brand);
+}
+.source-chapter-meta .meta-sep {
+  margin-inline: 8px;
+  color: var(--border-strong);
 }
 
 /* 弹窗是临时功能层；正文不使用玻璃拟态。 */
