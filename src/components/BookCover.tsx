@@ -31,6 +31,9 @@ const COVER_TONES: Record<string, string> = {
   taoyuanming: 'classical',
   zhaohuaxishi: 'modern',
   yecao: 'modern',
+  lunyu: 'classical',
+  mengzi: 'classical',
+  zhuangzi: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -59,6 +62,9 @@ const COVER_ENGLISH: Record<string, string> = {
   taoyuanming: 'THE WORKS\nOF TAO YUANMING',
   zhaohuaxishi: 'DAWN BLOSSOMS\nPLUCKED AT DUSK',
   yecao: 'WILD\nGRASS',
+  lunyu: 'THE\nANALECTS',
+  mengzi: 'THE WORKS\nOF MENCIUS',
+  zhuangzi: 'THE\nZHUANGZI',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };

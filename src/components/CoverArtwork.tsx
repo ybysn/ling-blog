@@ -221,6 +221,36 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="39" y="26" width="29" height="29" rx="2" /><path d="M46 34h15v14H46zm7 0v14m-7-7h15" />
       </>;
       break;
+    case 'lunyu':
+      art = <>
+        {/* 竹简、问答与礼序：语录体的册页结构 */}
+        <path d="M36 24v162m23-162v162m23-162v162m23-162v162M29 44h83M29 166h83" />
+        <path d="M139 54h102v92H139zM157 73h66m-66 18h66m-66 18h42" />
+        <path className="cover-accent-stroke" d="M139 158c25-19 49-19 72 0m-72 17c25-19 49-19 72 0" />
+        <circle className="cover-accent-fill" cx="224" cy="127" r="5" />
+        <rect className="cover-seal" x="205" y="27" width="29" height="29" rx="2" /><path d="M212 34h15v15h-15zm7 0v15m-7-8h15" />
+      </>;
+      break;
+    case 'mengzi':
+      art = <>
+        {/* 阶梯式对话与浩然之气：层进的论辩而非静止格言 */}
+        <path d="M34 168h44v-35h43v-35h43V63h43V28h44M34 185h217" />
+        <path className="cover-accent-stroke" d="M54 51c30 7 48 28 55 60m-5-72c33 16 54 43 62 82m-3-81c34 20 56 50 66 89" />
+        <circle cx="54" cy="51" r="7" /><circle cx="104" cy="39" r="7" /><circle cx="163" cy="40" r="7" />
+        <path d="M40 74h35m19-7h36m23 1h37" />
+        <rect className="cover-seal" x="41" y="115" width="29" height="29" rx="2" /><path d="M48 122h15v15H48zm7 0v15m-7-8h15" />
+      </>;
+      break;
+    case 'zhuangzi':
+      art = <>
+        {/* 鲲鹏、蝴蝶与无何有之乡：以变形和留白作图 */}
+        <path d="M25 158c29-26 58-27 88-4 29 23 58 22 86-4 23-21 43-23 60-12M25 177c29-26 58-27 88-4 29 23 58 22 86-4 23-21 43-23 60-12" />
+        <path className="cover-accent-stroke" d="M32 114c32-10 55-31 70-62 20 28 43 38 72 31 29-7 55-1 77 20-32-6-55 2-72 24-22-13-43-13-65 0-19-16-46-21-82-13Z" />
+        <path d="M119 51c-18-25-43-25-49-3-5 19 12 35 49 42Zm0 0c18-25 43-25 49-3 5 19-12 35-49 42Zm0 0v61m-8-45-14-12m30 12 14-12" />
+        <circle className="cover-accent-fill" cx="119" cy="52" r="4" />
+        <rect className="cover-seal" x="213" y="25" width="28" height="28" rx="2" /><path d="M220 32h14v14h-14zm7 0v14m-7-7h14" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />
