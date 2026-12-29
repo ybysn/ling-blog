@@ -40,6 +40,9 @@ const COVER_TONES: Record<string, string> = {
   tangshi300: 'classical',
   songci300: 'classical',
   qianjiashi: 'classical',
+  shangshijie: 'modern',
+  'yudafu-fiction': 'modern',
+  yunyou: 'modern',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -77,6 +80,9 @@ const COVER_ENGLISH: Record<string, string> = {
   tangshi300: 'THREE HUNDRED\nTANG POEMS',
   songci300: 'THREE HUNDRED\nSONG LYRICS',
   qianjiashi: 'POEMS\nFOR LEARNERS',
+  shangshijie: 'SHANGSHI\nSTREET',
+  'yudafu-fiction': 'THREE STORIES\nBY YU DAFU',
+  yunyou: 'WANDERING\nCLOUD',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };

@@ -1,0 +1,3388 @@
+{
+  "schema_version": 1,
+  "title_traditional": "雲遊",
+  "title": "云游",
+  "author_traditional": "徐志摩",
+  "author": "徐志摩",
+  "collection_type": "fixed_original_poetry_subset_of_complete_historical_toc",
+  "scope": "完整枚举1932年《雲遊》目录13个诗作单元；11篇徐志摩原创构成 works，2篇历史译作显式排除。陆小曼《序》是第三方文字，亦不导入。不是把全书13项都称为原创，也不是名诗选集。",
+  "source": "中文维基文库固定修订；1932年新月书店《雲遊》扫描 Page 转录。未使用 xuges。",
+  "retrieved_at_utc": "2026-12-29T12:39:20.651707+00:00",
+  "license": "徐志摩本人原创及其1932年历史译文在中国大陆截至2026年已属公有领域；本 JSON 仅收原创正文。维基文库数字转录与整理依其页面所示 CC BY-SA 4.0；现代校注不复制。",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh",
+  "third_party_rights": "陆小曼《序》不属徐志摩原创且另有作者权利史，未导入；莎士比亞与 Owen Meredith 译作仅保留目录、身份及固定来源元数据，未混入原创阅读正文。",
+  "catalogue_source": "雲遊 (詩集)",
+  "catalogue_revision": 14223773,
+  "catalogue_source_revision": "https://zh.wikisource.org/w/index.php?title=%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29&oldid=14223773",
+  "catalogue_html_sha256": "be802e44b6e4f18b6cbd26d3afc10a3e116f2b1c17880e9bbb80fcd5e20ff311",
+  "catalogue_wikitext_sha256": "e98d867f22791717cfa5b33e5c124ec437c05565126186d351e1e78afebe6d96",
+  "toc_scan_pages": [
+    12,
+    13
+  ],
+  "toc_transclusion_note": "总目录 oldid 固定 transclude Page/12–13；其内容与 oldid 亦见完整缓存及 fetch-manifest。",
+  "index_source": "https://zh.wikisource.org/wiki/Index%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf",
+  "toc": [
+    {
+      "order": 1,
+      "title_traditional": "雲遊",
+      "title": "云游",
+      "included_in_original_works": true
+    },
+    {
+      "order": 2,
+      "title_traditional": "火車禽住軌",
+      "title": "火车禽住轨",
+      "included_in_original_works": true
+    },
+    {
+      "order": 3,
+      "title_traditional": "你去",
+      "title": "你去",
+      "included_in_original_works": true
+    },
+    {
+      "order": 4,
+      "title_traditional": "在病中",
+      "title": "在病中",
+      "included_in_original_works": true
+    },
+    {
+      "order": 5,
+      "title_traditional": "雁兒們",
+      "title": "雁儿们",
+      "included_in_original_works": true
+    },
+    {
+      "order": 6,
+      "title_traditional": "鯉跳",
+      "title": "鲤跳",
+      "included_in_original_works": true
+    },
+    {
+      "order": 7,
+      "title_traditional": "別𱠶我，疼",
+      "title": "别𱠶我，疼",
+      "included_in_original_works": true
+    },
+    {
+      "order": 8,
+      "title_traditional": "領罪",
+      "title": "领罪",
+      "included_in_original_works": true
+    },
+    {
+      "order": 9,
+      "title_traditional": "難忘",
+      "title": "难忘",
+      "included_in_original_works": true
+    },
+    {
+      "order": 10,
+      "title_traditional": "一九三〇年春",
+      "title": "一九三〇年春",
+      "included_in_original_works": true
+    },
+    {
+      "order": 11,
+      "title_traditional": "愛的靈感",
+      "title": "爱的灵感",
+      "included_in_original_works": true
+    },
+    {
+      "order": 12,
+      "title_traditional": "羅米歐與朱麗葉",
+      "title": "罗米欧与朱丽叶",
+      "included_in_original_works": false
+    },
+    {
+      "order": 13,
+      "title_traditional": "奧文滿壘狄斯的詩",
+      "title": "奥文满垒狄斯的诗",
+      "included_in_original_works": false
+    }
+  ],
+  "toc_counts": {
+    "historical_poem_units": 13,
+    "included_original_works": 11,
+    "excluded_translations": 2,
+    "excluded_third_party_prefaces": 1
+  },
+  "verification": {
+    "toc_units": 13,
+    "original_works": 11,
+    "poem_lines": 597,
+    "poem_stanzas": 95,
+    "original_scan_pages": 69,
+    "excluded_translation_scan_pages": 33,
+    "original_quality_counts": {
+      "1": 0,
+      "3": 61,
+      "4": 8
+    },
+    "cached_content_pages": 102,
+    "cached_catalogue_pages": 1,
+    "modern_annotation_markers_excluded_from_text": 35,
+    "fixed_revision_hash_checks_passed": true,
+    "first_last_line_and_ppoem_close_checks_passed": true
+  },
+  "works": [
+    {
+      "number": 1,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "雲遊",
+      "title": "云游",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "那天你翩翩的在空際雲遊，",
+                "自在，輕盈，你本不想停留",
+                "在天的那方或地的那角，",
+                "你的愉快是無攔阻的逍遑。",
+                "你更不經意在卑微的地面",
+                "有一流澗水，雖則你的明艷",
+                "在過路時點染了他的空靈，"
+              ],
+              "lines": [
+                "那天你翩翩的在空际云游，",
+                "自在，轻盈，你本不想停留",
+                "在天的那方或地的那角，",
+                "你的愉快是无拦阻的逍遑。",
+                "你更不经意在卑微的地面",
+                "有一流涧水，虽则你的明艳",
+                "在过路时点染了他的空灵，"
+              ],
+              "text_traditional": "那天你翩翩的在空際雲遊，\n自在，輕盈，你本不想停留\n在天的那方或地的那角，\n你的愉快是無攔阻的逍遑。\n你更不經意在卑微的地面\n有一流澗水，雖則你的明艷\n在過路時點染了他的空靈，",
+              "text": "那天你翩翩的在空际云游，\n自在，轻盈，你本不想停留\n在天的那方或地的那角，\n你的愉快是无拦阻的逍遑。\n你更不经意在卑微的地面\n有一流涧水，虽则你的明艳\n在过路时点染了他的空灵，"
+            },
+            {
+              "lines_traditional": [
+                "使他驚醒，將你的倩影抱緊。"
+              ],
+              "lines": [
+                "使他惊醒，将你的倩影抱紧。"
+              ],
+              "text_traditional": "使他驚醒，將你的倩影抱緊。",
+              "text": "使他惊醒，将你的倩影抱紧。"
+            },
+            {
+              "lines_traditional": [
+                "他抱緊的只是綿密的憂愁，",
+                "因爲美不能在風光中靜止；",
+                "他要，你已飛度萬重的山頭，",
+                "去更闊大的湖海投射影子！",
+                "他在爲你消瘦，那一流澗水，",
+                "在無能的盼望，盼望你飛囘！"
+              ],
+              "lines": [
+                "他抱紧的只是绵密的忧愁，",
+                "因为美不能在风光中静止；",
+                "他要，你已飞度万重的山头，",
+                "去更阔大的湖海投射影子！",
+                "他在为你消瘦，那一流涧水，",
+                "在无能的盼望，盼望你飞囘！"
+              ],
+              "text_traditional": "他抱緊的只是綿密的憂愁，\n因爲美不能在風光中靜止；\n他要，你已飛度萬重的山頭，\n去更闊大的湖海投射影子！\n他在爲你消瘦，那一流澗水，\n在無能的盼望，盼望你飛囘！",
+              "text": "他抱紧的只是绵密的忧愁，\n因为美不能在风光中静止；\n他要，你已飞度万重的山头，\n去更阔大的湖海投射影子！\n他在为你消瘦，那一流涧水，\n在无能的盼望，盼望你飞囘！"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/雲遊",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E9%9B%B2%E9%81%8A",
+      "revision": 14249024,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/14&oldid=14249024",
+      "wikitext_sha256": "363f71fcb7b93cfe8a5861cd03dfb5d2e38d102659a50920feb832dc77e97285",
+      "html_sha256": "8b1a9f92edef237d9cc2f8a966223eeff86aa00e5f5cf65e243887578f23e892",
+      "page_range": [
+        14,
+        15
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/14",
+          "printed_page": 1,
+          "revision": 14249024,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/14&oldid=14249024",
+          "quality": 4,
+          "html_sha256": "ff5cf59c65f7208aa5d5ba93703976c1ed9776f873337c4288e0682409d4ec20",
+          "wikitext_sha256": "3ec7e1b333e9d5d772d0f6942ec6cb209f8539d4263782f85957723f9e6fe2ae"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/15",
+          "printed_page": 2,
+          "revision": 14249025,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/15&oldid=14249025",
+          "quality": 4,
+          "html_sha256": "5600f3008bbe96f3badbce6a26edf18ab6be147f963803f1bff0ba9feceb66a8",
+          "wikitext_sha256": "fb982a5fd924695d34207e07e2704096dd51c7af63833de03fa05f718e78fe4c"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 14–15；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 2,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "火車禽住軌",
+      "title": "火车禽住轨",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "火車禽住軌，在黑夜裹奔：",
+                "過山，過水，過陳死人的墳；"
+              ],
+              "lines": [
+                "火车禽住轨，在黑夜裹奔：",
+                "过山，过水，过陈死人的坟；"
+              ],
+              "text_traditional": "火車禽住軌，在黑夜裹奔：\n過山，過水，過陳死人的墳；",
+              "text": "火车禽住轨，在黑夜裹奔：\n过山，过水，过陈死人的坟；"
+            },
+            {
+              "lines_traditional": [
+                "過橋，聽鋼骨牛喘似的叫，",
+                "過荒野，過門戶破爛的廟，"
+              ],
+              "lines": [
+                "过桥，听钢骨牛喘似的叫，",
+                "过荒野，过门户破烂的庙，"
+              ],
+              "text_traditional": "過橋，聽鋼骨牛喘似的叫，\n過荒野，過門戶破爛的廟，",
+              "text": "过桥，听钢骨牛喘似的叫，\n过荒野，过门户破烂的庙，"
+            },
+            {
+              "lines_traditional": [
+                "過池塘，羣蛙在黑水裏打鼓，"
+              ],
+              "lines": [
+                "过池塘，群蛙在黑水里打鼓，"
+              ],
+              "text_traditional": "過池塘，羣蛙在黑水裏打鼓，",
+              "text": "过池塘，群蛙在黑水里打鼓，"
+            },
+            {
+              "lines_traditional": [
+                "過噤口的村莊，不見一粒火；"
+              ],
+              "lines": [
+                "过噤口的村庄，不见一粒火；"
+              ],
+              "text_traditional": "過噤口的村莊，不見一粒火；",
+              "text": "过噤口的村庄，不见一粒火；"
+            },
+            {
+              "lines_traditional": [
+                "過冰淸的小站，上下沒有客，",
+                "月台袒露着肚子，像是罪惡。"
+              ],
+              "lines": [
+                "过冰淸的小站，上下没有客，",
+                "月台袒露着肚子，像是罪恶。"
+              ],
+              "text_traditional": "過冰淸的小站，上下沒有客，\n月台袒露着肚子，像是罪惡。",
+              "text": "过冰淸的小站，上下没有客，\n月台袒露着肚子，像是罪恶。"
+            },
+            {
+              "lines_traditional": [
+                "這時車的呻吟驚醒了天上",
+                "三兩箇星，躱在雲縫裏張望："
+              ],
+              "lines": [
+                "这时车的呻吟惊醒了天上",
+                "三两个星，躱在云缝里张望："
+              ],
+              "text_traditional": "這時車的呻吟驚醒了天上\n三兩箇星，躱在雲縫裏張望：",
+              "text": "这时车的呻吟惊醒了天上\n三两个星，躱在云缝里张望："
+            },
+            {
+              "lines_traditional": [
+                "那是幹什麼的，他們在疑問，",
+                "大涼夜不歇着，直鬧又是哼，"
+              ],
+              "lines": [
+                "那是干什么的，他们在疑问，",
+                "大凉夜不歇着，直闹又是哼，"
+              ],
+              "text_traditional": "那是幹什麼的，他們在疑問，\n大涼夜不歇着，直鬧又是哼，",
+              "text": "那是干什么的，他们在疑问，\n大凉夜不歇着，直闹又是哼，"
+            },
+            {
+              "lines_traditional": [
+                "長蟲疑似的一條，呼吸是火燄，",
+                "一死兒往暗裏闖，不顧危險，"
+              ],
+              "lines": [
+                "长虫疑似的一条，呼吸是火燄，",
+                "一死儿往暗里闯，不顾危险，"
+              ],
+              "text_traditional": "長蟲疑似的一條，呼吸是火燄，\n一死兒往暗裏闖，不顧危險，",
+              "text": "长虫疑似的一条，呼吸是火燄，\n一死儿往暗里闯，不顾危险，"
+            },
+            {
+              "lines_traditional": [
+                "就憑那精窄的兩道，算是軌，",
+                "䭾著這份重，夢一般的累墜。"
+              ],
+              "lines": [
+                "就凭那精窄的两道，算是轨，",
+                "䭾著这份重，梦一般的累坠。"
+              ],
+              "text_traditional": "就憑那精窄的兩道，算是軌，\n䭾著這份重，夢一般的累墜。",
+              "text": "就凭那精窄的两道，算是轨，\n䭾著这份重，梦一般的累坠。"
+            },
+            {
+              "lines_traditional": [
+                "累墜！那些奇異的善良的人，",
+                "放平了心安睡，把他們不論；"
+              ],
+              "lines": [
+                "累坠！那些奇异的善良的人，",
+                "放平了心安睡，把他们不论；"
+              ],
+              "text_traditional": "累墜！那些奇異的善良的人，\n放平了心安睡，把他們不論；",
+              "text": "累坠！那些奇异的善良的人，\n放平了心安睡，把他们不论；"
+            },
+            {
+              "lines_traditional": [
+                "俊的村的命全盤交給了它，",
+                "不問爬的是高山還是低窪，"
+              ],
+              "lines": [
+                "俊的村的命全盘交给了它，",
+                "不问爬的是高山还是低洼，"
+              ],
+              "text_traditional": "俊的村的命全盤交給了它，\n不問爬的是高山還是低窪，",
+              "text": "俊的村的命全盘交给了它，\n不问爬的是高山还是低洼，"
+            },
+            {
+              "lines_traditional": [
+                "不問深林裏有怪鳥在詛咒，",
+                "天象的輝煌全對着毀滅走；"
+              ],
+              "lines": [
+                "不问深林里有怪鸟在诅咒，",
+                "天象的辉煌全对着毁灭走；"
+              ],
+              "text_traditional": "不問深林裏有怪鳥在詛咒，\n天象的輝煌全對着毀滅走；",
+              "text": "不问深林里有怪鸟在诅咒，\n天象的辉煌全对着毁灭走；"
+            },
+            {
+              "lines_traditional": [
+                "只圖眼前過得，裂大嘴打呼，",
+                "明兒車一到，搶了皮包走路！"
+              ],
+              "lines": [
+                "只图眼前过得，裂大嘴打呼，",
+                "明儿车一到，抢了皮包走路！"
+              ],
+              "text_traditional": "只圖眼前過得，裂大嘴打呼，\n明兒車一到，搶了皮包走路！",
+              "text": "只图眼前过得，裂大嘴打呼，\n明儿车一到，抢了皮包走路！"
+            },
+            {
+              "lines_traditional": [
+                "這態度也不錯！愁沒有箇底；"
+              ],
+              "lines": [
+                "这态度也不错！愁没有个底；"
+              ],
+              "text_traditional": "這態度也不錯！愁沒有箇底；",
+              "text": "这态度也不错！愁没有个底；"
+            },
+            {
+              "lines_traditional": [
+                "你我在天空，那天也不休息，"
+              ],
+              "lines": [
+                "你我在天空，那天也不休息，"
+              ],
+              "text_traditional": "你我在天空，那天也不休息，",
+              "text": "你我在天空，那天也不休息，"
+            },
+            {
+              "lines_traditional": [
+                "睜大了眼，什麼事都看分明，",
+                "但自己又何嘗能支使運命？"
+              ],
+              "lines": [
+                "睁大了眼，什么事都看分明，",
+                "但自己又何尝能支使运命？"
+              ],
+              "text_traditional": "睜大了眼，什麼事都看分明，\n但自己又何嘗能支使運命？",
+              "text": "睁大了眼，什么事都看分明，\n但自己又何尝能支使运命？"
+            },
+            {
+              "lines_traditional": [
+                "說什麼光明，智慧永恆的美，",
+                "彼此同是在一條線上受罪；"
+              ],
+              "lines": [
+                "说什么光明，智慧永恒的美，",
+                "彼此同是在一条线上受罪；"
+              ],
+              "text_traditional": "說什麼光明，智慧永恆的美，\n彼此同是在一條線上受罪；",
+              "text": "说什么光明，智慧永恒的美，\n彼此同是在一条线上受罪；"
+            },
+            {
+              "lines_traditional": [
+                "就差你我的壽數比他們强，",
+                "這玩藝反正是一片糊塗賬，"
+              ],
+              "lines": [
+                "就差你我的寿数比他们强，",
+                "这玩艺反正是一片糊涂账，"
+              ],
+              "text_traditional": "就差你我的壽數比他們强，\n這玩藝反正是一片糊塗賬，",
+              "text": "就差你我的寿数比他们强，\n这玩艺反正是一片糊涂账，"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/火車禽住軌",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E7%81%AB%E8%BB%8A%E7%A6%BD%E4%BD%8F%E8%BB%8C",
+      "revision": 14249026,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/16&oldid=14249026",
+      "wikitext_sha256": "835d27100205ac11dcccf7a5abbc9338c86e31c4d90f992ff0cc21e037eb6ece",
+      "html_sha256": "48f9f7cd6c3b7b878a23e1533107bc1654b9d26d1068e2c14eb72347f109644d",
+      "page_range": [
+        16,
+        20
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/16",
+          "printed_page": 3,
+          "revision": 14249026,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/16&oldid=14249026",
+          "quality": 4,
+          "html_sha256": "64900abd864c0232b622745dcb67d9540e3c2ae300c049387603cb57bf2fe757",
+          "wikitext_sha256": "e362dbf3205fb7b99081ea4d3ca2dac88773b6bf715cad300f2d52553ba1cb66"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/17",
+          "printed_page": 4,
+          "revision": 14249027,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/17&oldid=14249027",
+          "quality": 3,
+          "html_sha256": "0161c24d25a47f26e65e0d71236653c5eb22110cdc58b6be46e9789785d56e08",
+          "wikitext_sha256": "00d7e192655da6fa943c6e032407481bbfb1ed53e2d5145573aa1ecfbc604c56"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/18",
+          "printed_page": 5,
+          "revision": 14249028,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/18&oldid=14249028",
+          "quality": 3,
+          "html_sha256": "28172405798f29385edda750a78e8960020d4cd8546a8971157301f0883bf78e",
+          "wikitext_sha256": "3ba0e6e7069d7c00c69cdfca4a56dc7604d1ddc5e633b85b4fe3b0f27ac67de1"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/19",
+          "printed_page": 6,
+          "revision": 14249031,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/19&oldid=14249031",
+          "quality": 3,
+          "html_sha256": "7c52328a6fcfae19ae10bb39e92aaa9587a26b5047c369ba9962ccb34b0040d4",
+          "wikitext_sha256": "6ecc9f868ae5fc746b399159a645d86dd301443a46152c67858eb9c0d14496b5"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/20",
+          "printed_page": 7,
+          "revision": 14249032,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/20&oldid=14249032",
+          "quality": 3,
+          "html_sha256": "1c6b5b19d2dbe7e1764fe0372bf532e2fece20120898b41c83b1b546cab39dd7",
+          "wikitext_sha256": "d6367f4e9a180eb1231c01d99b0968f475d2e695c2e8a974e36f05ee1e178e23"
+        }
+      ],
+      "modern_annotation_count": 3,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 16–20；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 3,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "你去",
+      "title": "你去",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "你去，我也走，我們在此分手；",
+                "你上那一條大路，你放心走，",
+                "你看那街燈一直亮到天邊，",
+                "你只消跟從這光明的直線！",
+                "你先走，我站在此地望着你，",
+                "放輕些脚步，別敎灰土揚起，",
+                "我要認淸你的遠去的身影，"
+              ],
+              "lines": [
+                "你去，我也走，我们在此分手；",
+                "你上那一条大路，你放心走，",
+                "你看那街灯一直亮到天边，",
+                "你只消跟从这光明的直线！",
+                "你先走，我站在此地望着你，",
+                "放轻些脚步，别教灰土扬起，",
+                "我要认淸你的远去的身影，"
+              ],
+              "text_traditional": "你去，我也走，我們在此分手；\n你上那一條大路，你放心走，\n你看那街燈一直亮到天邊，\n你只消跟從這光明的直線！\n你先走，我站在此地望着你，\n放輕些脚步，別敎灰土揚起，\n我要認淸你的遠去的身影，",
+              "text": "你去，我也走，我们在此分手；\n你上那一条大路，你放心走，\n你看那街灯一直亮到天边，\n你只消跟从这光明的直线！\n你先走，我站在此地望着你，\n放轻些脚步，别教灰土扬起，\n我要认淸你的远去的身影，"
+            },
+            {
+              "lines_traditional": [
+                "直到距離使我認你不分明。",
+                "再不然我就叫響你的名字，",
+                "不斷的提醒你有我在這里",
+                "爲消解荒街與深晚的荒涼，",
+                "目送你歸去………",
+                "不，我自有主張，",
+                "你不必爲我憂慮；你走大路，",
+                "我進這條小巷，你看那顆樹，",
+                "高抵着天，我走到那邊轉灣，",
+                "再過去是一片荒野的凌亂："
+              ],
+              "lines": [
+                "直到距离使我认你不分明。",
+                "再不然我就叫响你的名字，",
+                "不断的提醒你有我在这里",
+                "为消解荒街与深晚的荒凉，",
+                "目送你归去………",
+                "不，我自有主张，",
+                "你不必为我忧虑；你走大路，",
+                "我进这条小巷，你看那颗树，",
+                "高抵着天，我走到那边转湾，",
+                "再过去是一片荒野的凌乱："
+              ],
+              "text_traditional": "直到距離使我認你不分明。\n再不然我就叫響你的名字，\n不斷的提醒你有我在這里\n爲消解荒街與深晚的荒涼，\n目送你歸去………\n不，我自有主張，\n你不必爲我憂慮；你走大路，\n我進這條小巷，你看那顆樹，\n高抵着天，我走到那邊轉灣，\n再過去是一片荒野的凌亂：",
+              "text": "直到距离使我认你不分明。\n再不然我就叫响你的名字，\n不断的提醒你有我在这里\n为消解荒街与深晚的荒凉，\n目送你归去………\n不，我自有主张，\n你不必为我忧虑；你走大路，\n我进这条小巷，你看那颗树，\n高抵着天，我走到那边转湾，\n再过去是一片荒野的凌乱："
+            },
+            {
+              "lines_traditional": [
+                "有深潭，有淺窪，半亮著止水，",
+                "在夜芒中像是紛披的眼淚；",
+                "有石塊，有鉤剌脛踝的蔓草，",
+                "在期待過路人疎神時絆到！",
+                "但你不必焦心，我有的是胆，",
+                "凶險的塗程不能使我心寒。",
+                "等你走遠了，我就大步向前，",
+                "這荒野有的是夜露的淸鮮；",
+                "也不愁愁雲深裏，但須風動，",
+                "雲海裏便波湧星斗的流汞；"
+              ],
+              "lines": [
+                "有深潭，有浅洼，半亮著止水，",
+                "在夜芒中像是纷披的眼泪；",
+                "有石块，有钩剌胫踝的蔓草，",
+                "在期待过路人疎神时绊到！",
+                "但你不必焦心，我有的是胆，",
+                "凶险的涂程不能使我心寒。",
+                "等你走远了，我就大步向前，",
+                "这荒野有的是夜露的淸鲜；",
+                "也不愁愁云深里，但须风动，",
+                "云海里便波涌星斗的流汞；"
+              ],
+              "text_traditional": "有深潭，有淺窪，半亮著止水，\n在夜芒中像是紛披的眼淚；\n有石塊，有鉤剌脛踝的蔓草，\n在期待過路人疎神時絆到！\n但你不必焦心，我有的是胆，\n凶險的塗程不能使我心寒。\n等你走遠了，我就大步向前，\n這荒野有的是夜露的淸鮮；\n也不愁愁雲深裏，但須風動，\n雲海裏便波湧星斗的流汞；",
+              "text": "有深潭，有浅洼，半亮著止水，\n在夜芒中像是纷披的眼泪；\n有石块，有钩剌胫踝的蔓草，\n在期待过路人疎神时绊到！\n但你不必焦心，我有的是胆，\n凶险的涂程不能使我心寒。\n等你走远了，我就大步向前，\n这荒野有的是夜露的淸鲜；\n也不愁愁云深里，但须风动，\n云海里便波涌星斗的流汞；"
+            },
+            {
+              "lines_traditional": [
+                "更何况永遠照徹我的心底；",
+                "有那顆不夜的明珠，我愛你！"
+              ],
+              "lines": [
+                "更何况永远照彻我的心底；",
+                "有那颗不夜的明珠，我爱你！"
+              ],
+              "text_traditional": "更何况永遠照徹我的心底；\n有那顆不夜的明珠，我愛你！",
+              "text": "更何况永远照彻我的心底；\n有那颗不夜的明珠，我爱你！"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/你去",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E4%BD%A0%E5%8E%BB",
+      "revision": 14249033,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/21&oldid=14249033",
+      "wikitext_sha256": "a4eca6504a868554f08e3c54c1d0ba0b48b362b2c705b20c955f5005b63ce8ed",
+      "html_sha256": "efba07a9728fe50e9bea6f2c9b9727c33a324539a01f2ccb45157ecc89242f27",
+      "page_range": [
+        21,
+        24
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/21",
+          "printed_page": 8,
+          "revision": 14249033,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/21&oldid=14249033",
+          "quality": 3,
+          "html_sha256": "50186f2e10b7a4fdf76706273cc32d101d159c2a15663622a33ba1676993e3bf",
+          "wikitext_sha256": "9323246b9131449b358b5e96eda97dec3f9f7635ca48dc3435df1cabfc237ffd"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/22",
+          "printed_page": 9,
+          "revision": 14249034,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/22&oldid=14249034",
+          "quality": 3,
+          "html_sha256": "cb23472e014161fd0167377ef649bdcfc29ae053494859a90b029b4a2f6211ef",
+          "wikitext_sha256": "93ea37b8b1b5a7abc98e71bdf89cde006d63007e382be9c1a195d1aee63bd311"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/23",
+          "printed_page": 10,
+          "revision": 14197597,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/23&oldid=14197597",
+          "quality": 3,
+          "html_sha256": "68af0f47ca302a99ea94e6990014851a90b049dd5a3b5ccbeec77876daf6a547",
+          "wikitext_sha256": "f4f747e53c0985ee5fcd6a0233051858767d3b8eec6d61b04a315ce850c735ed"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/24",
+          "printed_page": 11,
+          "revision": 14197598,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/24&oldid=14197598",
+          "quality": 3,
+          "html_sha256": "7aeb12dd7690b07793ddb2fea531168913ef62883dc3f6655cc39480c2c43800",
+          "wikitext_sha256": "29bd1457b9cd00ea32030f26c14eab295fffdfafe8d4391ab720d538c3752880"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 21–24；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 4,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "在病中",
+      "title": "在病中",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "我是在病中，這懨懨的倦臥，",
+                "看窗外雲天，聽木葉在風中…",
+                "是鳥語嗎？院中有陽光暖和，",
+                "一地的衰草，牆上爬著藤蘿，",
+                "有三五斑猩的，蒼的，在顫動。",
+                "一半天也成泥…",
+                "城外，啊西出！"
+              ],
+              "lines": [
+                "我是在病中，这恹恹的倦卧，",
+                "看窗外云天，听木叶在风中…",
+                "是鸟语吗？院中有阳光暖和，",
+                "一地的衰草，墙上爬著藤萝，",
+                "有三五斑猩的，苍的，在颤动。",
+                "一半天也成泥…",
+                "城外，啊西出！"
+              ],
+              "text_traditional": "我是在病中，這懨懨的倦臥，\n看窗外雲天，聽木葉在風中…\n是鳥語嗎？院中有陽光暖和，\n一地的衰草，牆上爬著藤蘿，\n有三五斑猩的，蒼的，在顫動。\n一半天也成泥…\n城外，啊西出！",
+              "text": "我是在病中，这恹恹的倦卧，\n看窗外云天，听木叶在风中…\n是鸟语吗？院中有阳光暖和，\n一地的衰草，墙上爬著藤萝，\n有三五斑猩的，苍的，在颤动。\n一半天也成泥…\n城外，啊西出！"
+            },
+            {
+              "lines_traditional": [
+                "太辜負了，今年，翠微的秋容！",
+                "那山中的明月，有彎，也有環：",
+                "黃昏時誰在聽白楊的哀怨？",
+                "誰在寒風裏賞歸烏的羣喧？",
+                "有誰上山去漫步，靜悄悄的，",
+                "去落葉林中檢三兩瓣菩提？",
+                "有誰去佛殿上披拂着塵封，",
+                "在夜色裹辨認金碧的神容？"
+              ],
+              "lines": [
+                "太辜负了，今年，翠微的秋容！",
+                "那山中的明月，有弯，也有环：",
+                "黄昏时谁在听白杨的哀怨？",
+                "谁在寒风里赏归乌的群喧？",
+                "有谁上山去漫步，静悄悄的，",
+                "去落叶林中检三两瓣菩提？",
+                "有谁去佛殿上披拂着尘封，",
+                "在夜色裹辨认金碧的神容？"
+              ],
+              "text_traditional": "太辜負了，今年，翠微的秋容！\n那山中的明月，有彎，也有環：\n黃昏時誰在聽白楊的哀怨？\n誰在寒風裏賞歸烏的羣喧？\n有誰上山去漫步，靜悄悄的，\n去落葉林中檢三兩瓣菩提？\n有誰去佛殿上披拂着塵封，\n在夜色裹辨認金碧的神容？",
+              "text": "太辜负了，今年，翠微的秋容！\n那山中的明月，有弯，也有环：\n黄昏时谁在听白杨的哀怨？\n谁在寒风里赏归乌的群喧？\n有谁上山去漫步，静悄悄的，\n去落叶林中检三两瓣菩提？\n有谁去佛殿上披拂着尘封，\n在夜色裹辨认金碧的神容？"
+            },
+            {
+              "lines_traditional": [
+                "這病中心情：一瞬瞬的囘憶，"
+              ],
+              "lines": [
+                "这病中心情：一瞬瞬的囘忆，"
+              ],
+              "text_traditional": "這病中心情：一瞬瞬的囘憶，",
+              "text": "这病中心情：一瞬瞬的囘忆，"
+            },
+            {
+              "lines_traditional": [
+                "如同天空，在碧水潭中過路，",
+                "透映在水紋間斑駁的雲翳；",
+                "又如陰影閃過虛白的牆隅，",
+                "瞥見時似有，轉眼又復消散；",
+                "又如縷縷炊煙，才嫋裊，又斷…",
+                "又如暮天裏不成字的寒雁，",
+                "飛遠，更遠，化入遠山，化作煙！",
+                "又如在暑夜看飛星，一道光",
+                "碧銀銀的抹過，更不許端詳。",
+                "又如蘭蕊的淸芬偶爾飄過，"
+              ],
+              "lines": [
+                "如同天空，在碧水潭中过路，",
+                "透映在水纹间斑驳的云翳；",
+                "又如阴影闪过虚白的墙隅，",
+                "瞥见时似有，转眼又复消散；",
+                "又如缕缕炊烟，才袅袅，又断…",
+                "又如暮天里不成字的寒雁，",
+                "飞远，更远，化入远山，化作烟！",
+                "又如在暑夜看飞星，一道光",
+                "碧银银的抹过，更不许端详。",
+                "又如兰蕊的淸芬偶尔飘过，"
+              ],
+              "text_traditional": "如同天空，在碧水潭中過路，\n透映在水紋間斑駁的雲翳；\n又如陰影閃過虛白的牆隅，\n瞥見時似有，轉眼又復消散；\n又如縷縷炊煙，才嫋裊，又斷…\n又如暮天裏不成字的寒雁，\n飛遠，更遠，化入遠山，化作煙！\n又如在暑夜看飛星，一道光\n碧銀銀的抹過，更不許端詳。\n又如蘭蕊的淸芬偶爾飄過，",
+              "text": "如同天空，在碧水潭中过路，\n透映在水纹间斑驳的云翳；\n又如阴影闪过虚白的墙隅，\n瞥见时似有，转眼又复消散；\n又如缕缕炊烟，才袅袅，又断…\n又如暮天里不成字的寒雁，\n飞远，更远，化入远山，化作烟！\n又如在暑夜看飞星，一道光\n碧银银的抹过，更不许端详。\n又如兰蕊的淸芬偶尔飘过，"
+            },
+            {
+              "lines_traditional": [
+                "誰能留住這沒影踪的婀娜？",
+                "又如遠寺的鐘聲，隨風吹送，",
+                "在春宵，輕搖你半殘的春夢！"
+              ],
+              "lines": [
+                "谁能留住这没影踪的婀娜？",
+                "又如远寺的钟声，随风吹送，",
+                "在春宵，轻摇你半残的春梦！"
+              ],
+              "text_traditional": "誰能留住這沒影踪的婀娜？\n又如遠寺的鐘聲，隨風吹送，\n在春宵，輕搖你半殘的春夢！",
+              "text": "谁能留住这没影踪的婀娜？\n又如远寺的钟声，随风吹送，\n在春宵，轻摇你半残的春梦！"
+            }
+          ]
+        }
+      ],
+      "signatures": [
+        {
+          "text_traditional": "二十年五月續成七年前殘稿",
+          "text": "二十年五月续成七年前残稿"
+        }
+      ],
+      "source_page": "雲遊 (詩集)/在病中",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E5%9C%A8%E7%97%85%E4%B8%AD",
+      "revision": 14199999,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/25&oldid=14199999",
+      "wikitext_sha256": "995c5e595104adf0dcd7492a631df7298cc357340a98edf766d4e39e26baf20a",
+      "html_sha256": "491cb014c8178bee2aa2b557fc766dc4353a92022b0a94cdbd9bcb077a203ca6",
+      "page_range": [
+        25,
+        28
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/25",
+          "printed_page": 12,
+          "revision": 14199999,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/25&oldid=14199999",
+          "quality": 3,
+          "html_sha256": "7a5a3ec49899fc94ad1712ca7aa1918a3175e378a787a20c28ea441b3db438bd",
+          "wikitext_sha256": "da36543ef23923c34671285d245a9ea225e8699d67de22981a6aa97bb8a8ffdf"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/26",
+          "printed_page": 13,
+          "revision": 14200006,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/26&oldid=14200006",
+          "quality": 3,
+          "html_sha256": "ec14093a422dfe7925ed212f33b0fa56c5750e601af196d00f75aadaae8b2d0c",
+          "wikitext_sha256": "856c9816ca6eec8353ec1c3eb43e6daf654a88b0b05469641e8f6a70c2c90b35"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/27",
+          "printed_page": 14,
+          "revision": 14200008,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/27&oldid=14200008",
+          "quality": 3,
+          "html_sha256": "4507d3bde2f7dc15f278dd689c006bd6cf8e918adba8c8c1d3e1530f1c831327",
+          "wikitext_sha256": "989b33d4eafdb7bc8b3161b11f6555b01acf8f8bd3132b7031fdbda899f1a735"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/28",
+          "printed_page": 15,
+          "revision": 14252716,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/28&oldid=14252716",
+          "quality": 3,
+          "html_sha256": "3a4e79b60e568a3618d696babee817eac9a61b9639b08040e48ff9190eeb3292",
+          "wikitext_sha256": "b1bf5a234c94f9f139e64e09827b841cb3bee6fe3f12dab5a7ccc0c21d8d1d54"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 25–28；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 5,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "雁兒們",
+      "title": "雁儿们",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "雁兒們在雲空裏飛，",
+                "看她們的翅膀，",
+                "看她們的翅膀，",
+                "有時候迂𮞉，",
+                "有時候匆忙。"
+              ],
+              "lines": [
+                "雁儿们在云空里飞，",
+                "看她们的翅膀，",
+                "看她们的翅膀，",
+                "有时候迂𮞉，",
+                "有时候匆忙。"
+              ],
+              "text_traditional": "雁兒們在雲空裏飛，\n看她們的翅膀，\n看她們的翅膀，\n有時候迂𮞉，\n有時候匆忙。",
+              "text": "雁儿们在云空里飞，\n看她们的翅膀，\n看她们的翅膀，\n有时候迂𮞉，\n有时候匆忙。"
+            },
+            {
+              "lines_traditional": [
+                "雁兒們在雲空裹飛，"
+              ],
+              "lines": [
+                "雁儿们在云空裹飞，"
+              ],
+              "text_traditional": "雁兒們在雲空裹飛，",
+              "text": "雁儿们在云空裹飞，"
+            },
+            {
+              "lines_traditional": [
+                "晚霞在她們身上，",
+                "晚霞在她們身上，",
+                "有時候銀輝，",
+                "有時候金芒。"
+              ],
+              "lines": [
+                "晚霞在她们身上，",
+                "晚霞在她们身上，",
+                "有时候银辉，",
+                "有时候金芒。"
+              ],
+              "text_traditional": "晚霞在她們身上，\n晚霞在她們身上，\n有時候銀輝，\n有時候金芒。",
+              "text": "晚霞在她们身上，\n晚霞在她们身上，\n有时候银辉，\n有时候金芒。"
+            },
+            {
+              "lines_traditional": [
+                "雁兒們在雲空裏飛，",
+                "聽她們的歌唱！",
+                "聽她們的歌唱！",
+                "有時候傷悲，",
+                "有時候歡暢。"
+              ],
+              "lines": [
+                "雁儿们在云空里飞，",
+                "听她们的歌唱！",
+                "听她们的歌唱！",
+                "有时候伤悲，",
+                "有时候欢畅。"
+              ],
+              "text_traditional": "雁兒們在雲空裏飛，\n聽她們的歌唱！\n聽她們的歌唱！\n有時候傷悲，\n有時候歡暢。",
+              "text": "雁儿们在云空里飞，\n听她们的歌唱！\n听她们的歌唱！\n有时候伤悲，\n有时候欢畅。"
+            },
+            {
+              "lines_traditional": [
+                "雁兒們在雲空裏飛，",
+                "爲什麼翺翔？",
+                "爲什麼翺翔？",
+                "她們少不少旅伴？",
+                "她們有沒有家鄕？"
+              ],
+              "lines": [
+                "雁儿们在云空里飞，",
+                "为什么翺翔？",
+                "为什么翺翔？",
+                "她们少不少旅伴？",
+                "她们有没有家鄕？"
+              ],
+              "text_traditional": "雁兒們在雲空裏飛，\n爲什麼翺翔？\n爲什麼翺翔？\n她們少不少旅伴？\n她們有沒有家鄕？",
+              "text": "雁儿们在云空里飞，\n为什么翺翔？\n为什么翺翔？\n她们少不少旅伴？\n她们有没有家鄕？"
+            },
+            {
+              "lines_traditional": [
+                "雁兒們在雲空裏徬徨，",
+                "天地就快昏黑！",
+                "天地就快昏黑！"
+              ],
+              "lines": [
+                "雁儿们在云空里徬徨，",
+                "天地就快昏黑！",
+                "天地就快昏黑！"
+              ],
+              "text_traditional": "雁兒們在雲空裏徬徨，\n天地就快昏黑！\n天地就快昏黑！",
+              "text": "雁儿们在云空里徬徨，\n天地就快昏黑！\n天地就快昏黑！"
+            },
+            {
+              "lines_traditional": [
+                "前途再沒有天光，",
+                "孩子們往那兒飛？"
+              ],
+              "lines": [
+                "前途再没有天光，",
+                "孩子们往那儿飞？"
+              ],
+              "text_traditional": "前途再沒有天光，\n孩子們往那兒飛？",
+              "text": "前途再没有天光，\n孩子们往那儿飞？"
+            },
+            {
+              "lines_traditional": [
+                "天地在昏黑裏安睡，",
+                "昏黑迷住了山林，",
+                "昏黑催眠了海水；",
+                "這時候有誰在傾聽",
+                "昏黑裏泛起的傷悲。"
+              ],
+              "lines": [
+                "天地在昏黑里安睡，",
+                "昏黑迷住了山林，",
+                "昏黑催眠了海水；",
+                "这时候有谁在倾听",
+                "昏黑里泛起的伤悲。"
+              ],
+              "text_traditional": "天地在昏黑裏安睡，\n昏黑迷住了山林，\n昏黑催眠了海水；\n這時候有誰在傾聽\n昏黑裏泛起的傷悲。",
+              "text": "天地在昏黑里安睡，\n昏黑迷住了山林，\n昏黑催眠了海水；\n这时候有谁在倾听\n昏黑里泛起的伤悲。"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/雁兒們",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E9%9B%81%E5%85%92%E5%80%91",
+      "revision": 14209945,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/29&oldid=14209945",
+      "wikitext_sha256": "b117e5c5deb2d8b46c3e057edf232872a21640d946dd85a9b2ab57363d348c60",
+      "html_sha256": "cbb0275299c141919ce5e40b88166b9e178e0201164b9beaad5b2b5c4ad9269b",
+      "page_range": [
+        29,
+        32
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/29",
+          "printed_page": 16,
+          "revision": 14209945,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/29&oldid=14209945",
+          "quality": 3,
+          "html_sha256": "459a27ad89a3a62d19aafc553b439f0bda0d625f35cd083f6a4964cfba885c29",
+          "wikitext_sha256": "fd917dc71188537db398204465a6186380c97af5fb106d1ea679208eaec6d24f"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/30",
+          "printed_page": 17,
+          "revision": 14209981,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/30&oldid=14209981",
+          "quality": 3,
+          "html_sha256": "f37e44c7d4bee04a669b70ad350271feb92d879e87ffa83f530a994e2aca1213",
+          "wikitext_sha256": "1037ac84df16656a3a78fa41a4cc815f022dbce98ead950ea103b302c95ca11b"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/31",
+          "printed_page": 18,
+          "revision": 14210033,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/31&oldid=14210033",
+          "quality": 3,
+          "html_sha256": "a78815c87312a60e39832b144f05157ca6d5b187298649486998a6fa93b1fcdc",
+          "wikitext_sha256": "65105e04c7a08086ef42b060310a4777bca71957c6a5d400bda3c3c237bdf364"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/32",
+          "printed_page": 19,
+          "revision": 14210125,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/32&oldid=14210125",
+          "quality": 3,
+          "html_sha256": "b2b25e19c3448e481d7140d5c71e79e957467a185da6db0c8090b78d2e76af32",
+          "wikitext_sha256": "ac5ac30998b9689fb2c7d6fe0cdf84bb1837b6a6dae4e5a3e6f794c9e11c50ed"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 29–32；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 6,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "鯉跳",
+      "title": "鲤跳",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "那天你走近一道小溪，",
+                "我說「我抱你過去，」你說「不；」",
+                "「那我總得攙你，」你又說「不。」",
+                "「你先過去，」你說，「這水多麗！」"
+              ],
+              "lines": [
+                "那天你走近一道小溪，",
+                "我说「我抱你过去，」你说「不；」",
+                "「那我总得搀你，」你又说「不。」",
+                "「你先过去，」你说，「这水多丽！」"
+              ],
+              "text_traditional": "那天你走近一道小溪，\n我說「我抱你過去，」你說「不；」\n「那我總得攙你，」你又說「不。」\n「你先過去，」你說，「這水多麗！」",
+              "text": "那天你走近一道小溪，\n我说「我抱你过去，」你说「不；」\n「那我总得搀你，」你又说「不。」\n「你先过去，」你说，「这水多丽！」"
+            },
+            {
+              "lines_traditional": [
+                "「我願意做一尾魚，一支草，",
+                "在風光裏長，在風光裏睡，"
+              ],
+              "lines": [
+                "「我愿意做一尾鱼，一支草，",
+                "在风光里长，在风光里睡，"
+              ],
+              "text_traditional": "「我願意做一尾魚，一支草，\n在風光裏長，在風光裏睡，",
+              "text": "「我愿意做一尾鱼，一支草，\n在风光里长，在风光里睡，"
+            },
+            {
+              "lines_traditional": [
+                "收拾起煩惱，再不用流淚；",
+                "現在看！我這錦鯉似的跳！」"
+              ],
+              "lines": [
+                "收拾起烦恼，再不用流泪；",
+                "现在看！我这锦鲤似的跳！」"
+              ],
+              "text_traditional": "收拾起煩惱，再不用流淚；\n現在看！我這錦鯉似的跳！」",
+              "text": "收拾起烦恼，再不用流泪；\n现在看！我这锦鲤似的跳！」"
+            },
+            {
+              "lines_traditional": [
+                "一閃光豔，你已縱過了水；",
+                "腳點地時那輕，一身的笑，",
+                "像柳絲，腰那在俏麗的搖；",
+                "水波裏滿是鯉鱗的霞綺！"
+              ],
+              "lines": [
+                "一闪光艳，你已纵过了水；",
+                "脚点地时那轻，一身的笑，",
+                "像柳丝，腰那在俏丽的摇；",
+                "水波里满是鲤鳞的霞绮！"
+              ],
+              "text_traditional": "一閃光豔，你已縱過了水；\n腳點地時那輕，一身的笑，\n像柳絲，腰那在俏麗的搖；\n水波裏滿是鯉鱗的霞綺！",
+              "text": "一闪光艳，你已纵过了水；\n脚点地时那轻，一身的笑，\n像柳丝，腰那在俏丽的摇；\n水波里满是鲤鳞的霞绮！"
+            }
+          ]
+        }
+      ],
+      "signatures": [
+        {
+          "text_traditional": "七月九日",
+          "text": "七月九日"
+        }
+      ],
+      "source_page": "雲遊 (詩集)/鯉跳",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E9%AF%89%E8%B7%B3",
+      "revision": 14219924,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/33&oldid=14219924",
+      "wikitext_sha256": "8d8e979fe9bb03798fc0f86878fe14a1148f627fe9c03b4526a7962b3e462788",
+      "html_sha256": "a517d1f9a94770632a9034a20ef94014da914d7adfb5c888bd5b616c19792faa",
+      "page_range": [
+        33,
+        34
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/33",
+          "printed_page": 20,
+          "revision": 14219924,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/33&oldid=14219924",
+          "quality": 3,
+          "html_sha256": "15d279155de18008a76d360ceb0ce833cbb183961334f87c45adfaa0e3fd9ffa",
+          "wikitext_sha256": "7133199af39878a9f34426e7cabccc2505eaa6b3a5252cc0dc0d8148b31bd74c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/34",
+          "printed_page": 21,
+          "revision": 14252720,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/34&oldid=14252720",
+          "quality": 3,
+          "html_sha256": "47e69715b9fb854e4b8d57a6a7b73940f78926fa720020cc8f1414fd65c72f9b",
+          "wikitext_sha256": "9de6dec1b8a955f21520d2335b776f7d6e35749f3dc45b0e444552377495c47d"
+        }
+      ],
+      "modern_annotation_count": 4,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 33–34；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 7,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "別𱠶我，疼",
+      "title": "别𱠶我，疼",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "「別𱠶我，疼，」…",
+                "你說，微鎖着眉心。"
+              ],
+              "lines": [
+                "「别𱠶我，疼，」…",
+                "你说，微锁着眉心。"
+              ],
+              "text_traditional": "「別𱠶我，疼，」…\n你說，微鎖着眉心。",
+              "text": "「别𱠶我，疼，」…\n你说，微锁着眉心。"
+            },
+            {
+              "lines_traditional": [
+                "那「疼，」一個精圓的半吐，",
+                "在舌尖上溜——轉。"
+              ],
+              "lines": [
+                "那「疼，」一个精圆的半吐，",
+                "在舌尖上溜——转。"
+              ],
+              "text_traditional": "那「疼，」一個精圓的半吐，\n在舌尖上溜——轉。",
+              "text": "那「疼，」一个精圆的半吐，\n在舌尖上溜——转。"
+            },
+            {
+              "lines_traditional": [
+                "一雙眼也在說話，"
+              ],
+              "lines": [
+                "一双眼也在说话，"
+              ],
+              "text_traditional": "一雙眼也在說話，",
+              "text": "一双眼也在说话，"
+            },
+            {
+              "lines_traditional": [
+                "晴光裏漾起",
+                "心泉的祕密。"
+              ],
+              "lines": [
+                "晴光里漾起",
+                "心泉的秘密。"
+              ],
+              "text_traditional": "晴光裏漾起\n心泉的祕密。",
+              "text": "晴光里漾起\n心泉的秘密。"
+            },
+            {
+              "lines_traditional": [
+                "夢",
+                "洒開了",
+                "輕紗的網。"
+              ],
+              "lines": [
+                "梦",
+                "洒开了",
+                "轻纱的网。"
+              ],
+              "text_traditional": "夢\n洒開了\n輕紗的網。",
+              "text": "梦\n洒开了\n轻纱的网。"
+            },
+            {
+              "lines_traditional": [
+                "『你在那裏？』",
+                "『讓我們死，』你說。"
+              ],
+              "lines": [
+                "『你在那里？』",
+                "『让我们死，』你说。"
+              ],
+              "text_traditional": "『你在那裏？』\n『讓我們死，』你說。",
+              "text": "『你在那里？』\n『让我们死，』你说。"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/別𱠶我，疼",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E5%88%A5%F0%B1%A0%B6%E6%88%91%EF%BC%8C%E7%96%BC",
+      "revision": 14219941,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/35&oldid=14219941",
+      "wikitext_sha256": "2a068cf6eca84324d779f297ce3f107ec2c559a6290a4d271546d1a3ab1e5c0b",
+      "html_sha256": "d7ca98bbdd741d7f80d25460fa1fed6cfec863d3a6f629cc700f7cbb700cc6db",
+      "page_range": [
+        35,
+        36
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/35",
+          "printed_page": 22,
+          "revision": 14219941,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/35&oldid=14219941",
+          "quality": 4,
+          "html_sha256": "9c05cd0512fb0c988014baeda9a8b79bd02368e5e9a9ff155e983002f62ccd5b",
+          "wikitext_sha256": "fba70357616079de2770221d38ac5d156a9582ffd19c7f0d68ffacb35138805d"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/36",
+          "printed_page": 23,
+          "revision": 14248761,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/36&oldid=14248761",
+          "quality": 4,
+          "html_sha256": "5453455169afda081a66e7098ab6a578a17e6e9e2349de06fadfa0cb63a1516d",
+          "wikitext_sha256": "7cd690670b180c2d9bf5dd97c9b055e40d04a71c96fda91203f6fefa819cda61"
+        }
+      ],
+      "modern_annotation_count": 1,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 35–36；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 8,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "領罪",
+      "title": "领罪",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "這也許是個最好的時刻。",
+                "不是靜聽。對面園裏的鳥，",
+                "從杜鵑到麻雀，已在叫曉。",
+                "我也再不能抵抗我的困，",
+                "它壓着我像霜壓着樹根；",
+                "斷片的夢已在我的眼前",
+                "飄拂，像在曉風中的樹尖。"
+              ],
+              "lines": [
+                "这也许是个最好的时刻。",
+                "不是静听。对面园里的鸟，",
+                "从杜鹃到麻雀，已在叫晓。",
+                "我也再不能抵抗我的困，",
+                "它压着我像霜压着树根；",
+                "断片的梦已在我的眼前",
+                "飘拂，像在晓风中的树尖。"
+              ],
+              "text_traditional": "這也許是個最好的時刻。\n不是靜聽。對面園裏的鳥，\n從杜鵑到麻雀，已在叫曉。\n我也再不能抵抗我的困，\n它壓着我像霜壓着樹根；\n斷片的夢已在我的眼前\n飄拂，像在曉風中的樹尖。",
+              "text": "这也许是个最好的时刻。\n不是静听。对面园里的鸟，\n从杜鹃到麻雀，已在叫晓。\n我也再不能抵抗我的困，\n它压着我像霜压着树根；\n断片的梦已在我的眼前\n飘拂，像在晓风中的树尖。"
+            },
+            {
+              "lines_traditional": [
+                "也不是有什麼非常的事，",
+                "逼着我决定一個否與是。",
+                "但我非得留着我的淸醒，",
+                "用手推着黑甜鄕的誘引：",
+                "因爲這是我唯一的機會，",
+                "自己到自己跟前來領罪。",
+                "領罪，我說不是罪是什麼？",
+                "這日子過得有什麼話說！"
+              ],
+              "lines": [
+                "也不是有什么非常的事，",
+                "逼着我决定一个否与是。",
+                "但我非得留着我的淸醒，",
+                "用手推着黑甜鄕的诱引：",
+                "因为这是我唯一的机会，",
+                "自己到自己跟前来领罪。",
+                "领罪，我说不是罪是什么？",
+                "这日子过得有什么话说！"
+              ],
+              "text_traditional": "也不是有什麼非常的事，\n逼着我决定一個否與是。\n但我非得留着我的淸醒，\n用手推着黑甜鄕的誘引：\n因爲這是我唯一的機會，\n自己到自己跟前來領罪。\n領罪，我說不是罪是什麼？\n這日子過得有什麼話說！",
+              "text": "也不是有什么非常的事，\n逼着我决定一个否与是。\n但我非得留着我的淸醒，\n用手推着黑甜鄕的诱引：\n因为这是我唯一的机会，\n自己到自己跟前来领罪。\n领罪，我说不是罪是什么？\n这日子过得有什么话说！"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/領罪",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E9%A0%98%E7%BD%AA",
+      "revision": 14225301,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/37&oldid=14225301",
+      "wikitext_sha256": "0e23c49c46ea9df8e78ef26aec54bdd6b846304b770fddcd97f7f683eea410ce",
+      "html_sha256": "a0f67888232442097078592817603dbf77436960b9c22527bb27d8f308b18105",
+      "page_range": [
+        37,
+        38
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/37",
+          "printed_page": 24,
+          "revision": 14225301,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/37&oldid=14225301",
+          "quality": 4,
+          "html_sha256": "c26a5f9ea301fa6efe696bde950476efa02b716f738586e534464502dca8b821",
+          "wikitext_sha256": "bb46a34b0672d5d6d7af05195b76b0795a99fdd8547998c0c06570ec0fe5217c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/38",
+          "printed_page": 25,
+          "revision": 14225315,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/38&oldid=14225315",
+          "quality": 4,
+          "html_sha256": "3d79ef34f778fdb079854db99b60f125e2f01f0fe696dd37adbfdb64c1a9afbc",
+          "wikitext_sha256": "ea7ba704a95bb9dd509a88c4d005129e9b1c2d955ec50869a0cc171a0235c32e"
+        }
+      ],
+      "modern_annotation_count": 2,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 37–38；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 9,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "難忘",
+      "title": "难忘",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "這日子——從天亮到昏黃，",
+                "雖則有時花般的陽光，",
+                "從郊外的麥田，",
+                "半空中的飛燕，",
+                "照亮到我勞倦的眼前，",
+                "給我刹那間的舒爽，",
+                "我還是不能忘——"
+              ],
+              "lines": [
+                "这日子——从天亮到昏黄，",
+                "虽则有时花般的阳光，",
+                "从郊外的麦田，",
+                "半空中的飞燕，",
+                "照亮到我劳倦的眼前，",
+                "给我刹那间的舒爽，",
+                "我还是不能忘——"
+              ],
+              "text_traditional": "這日子——從天亮到昏黃，\n雖則有時花般的陽光，\n從郊外的麥田，\n半空中的飛燕，\n照亮到我勞倦的眼前，\n給我刹那間的舒爽，\n我還是不能忘——",
+              "text": "这日子——从天亮到昏黄，\n虽则有时花般的阳光，\n从郊外的麦田，\n半空中的飞燕，\n照亮到我劳倦的眼前，\n给我刹那间的舒爽，\n我还是不能忘——"
+            },
+            {
+              "lines_traditional": [
+                "不忘舊時的積累，",
+                "也不分是惱是愁是悔，",
+                "在心頭，在思潮的起伏間，",
+                "像是迷霧，像是詛咒的兇險：",
+                "它們包圍，它們纏繞，",
+                "它們𤢆露着牙，它們咬，",
+                "它們烈火般的煎熬，",
+                "它們伸拓着巨靈的掌，",
+                "把所有的忻快攔擋………"
+              ],
+              "lines": [
+                "不忘旧时的积累，",
+                "也不分是恼是愁是悔，",
+                "在心头，在思潮的起伏间，",
+                "像是迷雾，像是诅咒的凶险：",
+                "它们包围，它们缠绕，",
+                "它们𤢆露着牙，它们咬，",
+                "它们烈火般的煎熬，",
+                "它们伸拓着巨灵的掌，",
+                "把所有的忻快拦挡………"
+              ],
+              "text_traditional": "不忘舊時的積累，\n也不分是惱是愁是悔，\n在心頭，在思潮的起伏間，\n像是迷霧，像是詛咒的兇險：\n它們包圍，它們纏繞，\n它們𤢆露着牙，它們咬，\n它們烈火般的煎熬，\n它們伸拓着巨靈的掌，\n把所有的忻快攔擋………",
+              "text": "不忘旧时的积累，\n也不分是恼是愁是悔，\n在心头，在思潮的起伏间，\n像是迷雾，像是诅咒的凶险：\n它们包围，它们缠绕，\n它们𤢆露着牙，它们咬，\n它们烈火般的煎熬，\n它们伸拓着巨灵的掌，\n把所有的忻快拦挡………"
+            }
+          ]
+        }
+      ],
+      "signatures": [],
+      "source_page": "雲遊 (詩集)/難忘",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E9%9B%A3%E5%BF%98",
+      "revision": 14225320,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/39&oldid=14225320",
+      "wikitext_sha256": "f4eafcb36fd6dfb20f87773f26ddceae2ec6c87325fee5e124dce6e18f54f571",
+      "html_sha256": "87068565f3c49b42c49753c0d4dd5fb0bfa0a21d17981d6cab8de509714cd517",
+      "page_range": [
+        39,
+        40
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/39",
+          "printed_page": 26,
+          "revision": 14225320,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/39&oldid=14225320",
+          "quality": 4,
+          "html_sha256": "74b949e1334f8a84e29a5c7a24418381763223eae0939739a05506aeef49c7d9",
+          "wikitext_sha256": "a0d6126712d6ec5181b2ca391ee979fb352071d23708a0416980aaa330aeddce"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/40",
+          "printed_page": 27,
+          "revision": 14225327,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/40&oldid=14225327",
+          "quality": 3,
+          "html_sha256": "e1cfa7b7616cf84185bbe97166040327b25490b3e3a07ddc450cb7d5b695e915",
+          "wikitext_sha256": "ff71d4af756f6f1e64af9dd0568abac552272c9784de5ba3ead25b6c33417c66"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 39–40；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 10,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "一九三〇年春",
+      "title": "一九三〇年春",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "霹靂的一聲笑，",
+                "從雲空直透到地，",
+                "刮它的臉扎它的心，",
+                "說：『醒罷，老睡着幹麼？』",
+                "…………………………………………",
+                "…………………………………………"
+              ],
+              "lines": [
+                "霹雳的一声笑，",
+                "从云空直透到地，",
+                "刮它的脸扎它的心，",
+                "说：『醒罢，老睡着干么？』",
+                "…………………………………………",
+                "…………………………………………"
+              ],
+              "text_traditional": "霹靂的一聲笑，\n從雲空直透到地，\n刮它的臉扎它的心，\n說：『醒罷，老睡着幹麼？』\n…………………………………………\n…………………………………………",
+              "text": "霹雳的一声笑，\n从云空直透到地，\n刮它的脸扎它的心，\n说：『醒罢，老睡着干么？』\n…………………………………………\n…………………………………………"
+            }
+          ]
+        }
+      ],
+      "signatures": [
+        {
+          "text_traditional": "三日，滬寧車上。",
+          "text": "三日，沪宁车上。"
+        }
+      ],
+      "source_page": "雲遊 (詩集)/一九三〇年春",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E4%B8%80%E4%B9%9D%E4%B8%89%E3%80%87%E5%B9%B4%E6%98%A5",
+      "revision": 14252721,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/41&oldid=14252721",
+      "wikitext_sha256": "079d0fc2cdad3e677665aed157c14732819ba07a901fdb84b2e0696802475913",
+      "html_sha256": "0f192a3aae247c7dad34703f543ed7d5d5b094913d8530fd65b49f54ee5e696d",
+      "page_range": [
+        41,
+        41
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/41",
+          "printed_page": 28,
+          "revision": 14252721,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/41&oldid=14252721",
+          "quality": 3,
+          "html_sha256": "0f192a3aae247c7dad34703f543ed7d5d5b094913d8530fd65b49f54ee5e696d",
+          "wikitext_sha256": "079d0fc2cdad3e677665aed157c14732819ba07a901fdb84b2e0696802475913"
+        }
+      ],
+      "modern_annotation_count": 0,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 41–41；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    },
+    {
+      "number": 11,
+      "collection": "雲遊",
+      "collection_display": "云游",
+      "title_traditional": "愛的靈感",
+      "title": "爱的灵感",
+      "author_traditional": "徐志摩",
+      "author": "徐志摩",
+      "authorship": "original",
+      "sections": [
+        {
+          "type": "poem",
+          "stanzas": [
+            {
+              "lines_traditional": [
+                "不妨事了，你先坐着罷，",
+                "這陣子可不輕，我當是",
+                "已經完了，已經整個的",
+                "脫離了這世界，飄渺的，"
+              ],
+              "lines": [
+                "不妨事了，你先坐着罢，",
+                "这阵子可不轻，我当是",
+                "已经完了，已经整个的",
+                "脱离了这世界，飘渺的，"
+              ],
+              "text_traditional": "不妨事了，你先坐着罷，\n這陣子可不輕，我當是\n已經完了，已經整個的\n脫離了這世界，飄渺的，",
+              "text": "不妨事了，你先坐着罢，\n这阵子可不轻，我当是\n已经完了，已经整个的\n脱离了这世界，飘渺的，"
+            },
+            {
+              "lines_traditional": [
+                "不知到了那兒。彷彿有",
+                "一朶蓮花似的雲擁着我，",
+                "（她臉上浮着蓮花似的笑）",
+                "擁着到遠極了的地方去…",
+                "唉，我眞不希罕再囘來，",
+                "人說解脫，那許就是罷！",
+                "我就像是一朶雲，一朶",
+                "純白的，純白的雲，一點",
+                "不見分量，陽光抱着我，",
+                "我就是光，輕靈的一球，"
+              ],
+              "lines": [
+                "不知到了那儿。仿佛有",
+                "一朶莲花似的云拥着我，",
+                "（她脸上浮着莲花似的笑）",
+                "拥着到远极了的地方去…",
+                "唉，我真不希罕再囘来，",
+                "人说解脱，那许就是罢！",
+                "我就像是一朶云，一朶",
+                "纯白的，纯白的云，一点",
+                "不见分量，阳光抱着我，",
+                "我就是光，轻灵的一球，"
+              ],
+              "text_traditional": "不知到了那兒。彷彿有\n一朶蓮花似的雲擁着我，\n（她臉上浮着蓮花似的笑）\n擁着到遠極了的地方去…\n唉，我眞不希罕再囘來，\n人說解脫，那許就是罷！\n我就像是一朶雲，一朶\n純白的，純白的雲，一點\n不見分量，陽光抱着我，\n我就是光，輕靈的一球，",
+              "text": "不知到了那儿。仿佛有\n一朶莲花似的云拥着我，\n（她脸上浮着莲花似的笑）\n拥着到远极了的地方去…\n唉，我真不希罕再囘来，\n人说解脱，那许就是罢！\n我就像是一朶云，一朶\n纯白的，纯白的云，一点\n不见分量，阳光抱着我，\n我就是光，轻灵的一球，"
+            },
+            {
+              "lines_traditional": [
+                "往遠處飛，往，更遠的飛；",
+                "什麼累贅，一切的煩愁，",
+                "恩情，痛苦，怨，全都遠了，",
+                "就是你—請你給我口水，",
+                "是橙子吧，上口甜着哪—",
+                "就是你，你是我的誰呀！",
+                "就你也不知那裏去了：",
+                "就有也不過是曉光裏",
+                "一髮的靑山，一縷遊絲，",
+                "一翳微妙的暈；說至多"
+              ],
+              "lines": [
+                "往远处飞，往，更远的飞；",
+                "什么累赘，一切的烦愁，",
+                "恩情，痛苦，怨，全都远了，",
+                "就是你—请你给我口水，",
+                "是橙子吧，上口甜着哪—",
+                "就是你，你是我的谁呀！",
+                "就你也不知那里去了：",
+                "就有也不过是晓光里",
+                "一发的靑山，一缕游丝，",
+                "一翳微妙的晕；说至多"
+              ],
+              "text_traditional": "往遠處飛，往，更遠的飛；\n什麼累贅，一切的煩愁，\n恩情，痛苦，怨，全都遠了，\n就是你—請你給我口水，\n是橙子吧，上口甜着哪—\n就是你，你是我的誰呀！\n就你也不知那裏去了：\n就有也不過是曉光裏\n一髮的靑山，一縷遊絲，\n一翳微妙的暈；說至多",
+              "text": "往远处飞，往，更远的飞；\n什么累赘，一切的烦愁，\n恩情，痛苦，怨，全都远了，\n就是你—请你给我口水，\n是橙子吧，上口甜着哪—\n就是你，你是我的谁呀！\n就你也不知那里去了：\n就有也不过是晓光里\n一发的靑山，一缕游丝，\n一翳微妙的晕；说至多"
+            },
+            {
+              "lines_traditional": [
+                "也不過如此，你再要多",
+                "我那朶雲也不能承載，",
+                "你，你得原諒，我的寃家！…",
+                "不礙，我不累，你讓我說，",
+                "我只要你睜着眼，就這樣，",
+                "叫哀憐與同情，不說愛，",
+                "在你的淚水裏開着花，",
+                "我陶醉着它們的幽香；",
+                "在你我這最後，怕是吧，",
+                "一次的會面，許我放嬌，"
+              ],
+              "lines": [
+                "也不过如此，你再要多",
+                "我那朶云也不能承载，",
+                "你，你得原谅，我的寃家！…",
+                "不碍，我不累，你让我说，",
+                "我只要你睁着眼，就这样，",
+                "叫哀怜与同情，不说爱，",
+                "在你的泪水里开着花，",
+                "我陶醉着它们的幽香；",
+                "在你我这最后，怕是吧，",
+                "一次的会面，许我放娇，"
+              ],
+              "text_traditional": "也不過如此，你再要多\n我那朶雲也不能承載，\n你，你得原諒，我的寃家！…\n不礙，我不累，你讓我說，\n我只要你睜着眼，就這樣，\n叫哀憐與同情，不說愛，\n在你的淚水裏開着花，\n我陶醉着它們的幽香；\n在你我這最後，怕是吧，\n一次的會面，許我放嬌，",
+              "text": "也不过如此，你再要多\n我那朶云也不能承载，\n你，你得原谅，我的寃家！…\n不碍，我不累，你让我说，\n我只要你睁着眼，就这样，\n叫哀怜与同情，不说爱，\n在你的泪水里开着花，\n我陶醉着它们的幽香；\n在你我这最后，怕是吧，\n一次的会面，许我放娇，"
+            },
+            {
+              "lines_traditional": [
+                "容許我完全佔定了你，",
+                "就這一晌，讓你的熱情，",
+                "像陽光照着一流幽潤，",
+                "透澈我的淒冷的意識，",
+                "你手把住我的，正這樣，",
+                "你看你的壯健，我的衰，",
+                "容許我感受你的溫暖，",
+                "感受你在我血液裏流，",
+                "鼓動我將次停歇的心，",
+                "留下一個不死的印痕："
+              ],
+              "lines": [
+                "容许我完全占定了你，",
+                "就这一晌，让你的热情，",
+                "像阳光照着一流幽润，",
+                "透澈我的凄冷的意识，",
+                "你手把住我的，正这样，",
+                "你看你的壮健，我的衰，",
+                "容许我感受你的温暖，",
+                "感受你在我血液里流，",
+                "鼓动我将次停歇的心，",
+                "留下一个不死的印痕："
+              ],
+              "text_traditional": "容許我完全佔定了你，\n就這一晌，讓你的熱情，\n像陽光照着一流幽潤，\n透澈我的淒冷的意識，\n你手把住我的，正這樣，\n你看你的壯健，我的衰，\n容許我感受你的溫暖，\n感受你在我血液裏流，\n鼓動我將次停歇的心，\n留下一個不死的印痕：",
+              "text": "容许我完全占定了你，\n就这一晌，让你的热情，\n像阳光照着一流幽润，\n透澈我的凄冷的意识，\n你手把住我的，正这样，\n你看你的壮健，我的衰，\n容许我感受你的温暖，\n感受你在我血液里流，\n鼓动我将次停歇的心，\n留下一个不死的印痕："
+            },
+            {
+              "lines_traditional": [
+                "這是我唯一，唯一的祈求…",
+                "好，我再喝一口，美極了，",
+                "多謝你。現在你聽我說。",
+                "但我說什麼呢，到今天，",
+                "一切事都已到了盡頭，",
+                "我祇等待死，等待黑暗，",
+                "我還能見到你，偎着你，",
+                "眞像情人似的說着話，",
+                "因爲我夠不上說那箇，",
+                "你的溫柔春風似的圍繞，"
+              ],
+              "lines": [
+                "这是我唯一，唯一的祈求…",
+                "好，我再喝一口，美极了，",
+                "多谢你。现在你听我说。",
+                "但我说什么呢，到今天，",
+                "一切事都已到了尽头，",
+                "我祇等待死，等待黑暗，",
+                "我还能见到你，偎着你，",
+                "真像情人似的说着话，",
+                "因为我够不上说那个，",
+                "你的温柔春风似的围绕，"
+              ],
+              "text_traditional": "這是我唯一，唯一的祈求…\n好，我再喝一口，美極了，\n多謝你。現在你聽我說。\n但我說什麼呢，到今天，\n一切事都已到了盡頭，\n我祇等待死，等待黑暗，\n我還能見到你，偎着你，\n眞像情人似的說着話，\n因爲我夠不上說那箇，\n你的溫柔春風似的圍繞，",
+              "text": "这是我唯一，唯一的祈求…\n好，我再喝一口，美极了，\n多谢你。现在你听我说。\n但我说什么呢，到今天，\n一切事都已到了尽头，\n我祇等待死，等待黑暗，\n我还能见到你，偎着你，\n真像情人似的说着话，\n因为我够不上说那个，\n你的温柔春风似的围绕，"
+            },
+            {
+              "lines_traditional": [
+                "這於我是意外的幸福，",
+                "我只有感謝，（她合上眼。）",
+                "什麼話都是多餘，因爲",
+                "話只能說明能說明的，",
+                "更深的意義，更大的眞，",
+                "朋友，你只能在我的眼裏，",
+                "在枯乾的淚傷的眼裏",
+                "認取。",
+                "我是個平常的人，",
+                "我不能盼望在人海裏"
+              ],
+              "lines": [
+                "这于我是意外的幸福，",
+                "我只有感谢，（她合上眼。）",
+                "什么话都是多余，因为",
+                "话只能说明能说明的，",
+                "更深的意义，更大的真，",
+                "朋友，你只能在我的眼里，",
+                "在枯干的泪伤的眼里",
+                "认取。",
+                "我是个平常的人，",
+                "我不能盼望在人海里"
+              ],
+              "text_traditional": "這於我是意外的幸福，\n我只有感謝，（她合上眼。）\n什麼話都是多餘，因爲\n話只能說明能說明的，\n更深的意義，更大的眞，\n朋友，你只能在我的眼裏，\n在枯乾的淚傷的眼裏\n認取。\n我是個平常的人，\n我不能盼望在人海裏",
+              "text": "这于我是意外的幸福，\n我只有感谢，（她合上眼。）\n什么话都是多余，因为\n话只能说明能说明的，\n更深的意义，更大的真，\n朋友，你只能在我的眼里，\n在枯干的泪伤的眼里\n认取。\n我是个平常的人，\n我不能盼望在人海里"
+            },
+            {
+              "lines_traditional": [
+                "値得你一轉眼的注意。",
+                "你是天風：每一個浪花",
+                "一定得感到你的力量，",
+                "從它的心裏激出變化，",
+                "每一根小草也一定得",
+                "在你的踪跡下低頭，在",
+                "綠的顫動中表示驚異；",
+                "但誰能止限風的前程，",
+                "他橫掠過海，作一聲吼，",
+                "獅虎似的掃蕩着田野，"
+              ],
+              "lines": [
+                "値得你一转眼的注意。",
+                "你是天风：每一个浪花",
+                "一定得感到你的力量，",
+                "从它的心里激出变化，",
+                "每一根小草也一定得",
+                "在你的踪迹下低头，在",
+                "绿的颤动中表示惊异；",
+                "但谁能止限风的前程，",
+                "他横掠过海，作一声吼，",
+                "狮虎似的扫荡着田野，"
+              ],
+              "text_traditional": "値得你一轉眼的注意。\n你是天風：每一個浪花\n一定得感到你的力量，\n從它的心裏激出變化，\n每一根小草也一定得\n在你的踪跡下低頭，在\n綠的顫動中表示驚異；\n但誰能止限風的前程，\n他橫掠過海，作一聲吼，\n獅虎似的掃蕩着田野，",
+              "text": "値得你一转眼的注意。\n你是天风：每一个浪花\n一定得感到你的力量，\n从它的心里激出变化，\n每一根小草也一定得\n在你的踪迹下低头，在\n绿的颤动中表示惊异；\n但谁能止限风的前程，\n他横掠过海，作一声吼，\n狮虎似的扫荡着田野，"
+            },
+            {
+              "lines_traditional": [
+                "當前是冥茫的無窮，他",
+                "如何能想起曾經呼吸",
+                "到浪的一花，草的一瓣？",
+                "遙遠是你我間的距離；",
+                "遠，太遠！假如一支夜蝶",
+                "有一天得能飛出天外，",
+                "在星的烈燄裏去變灰",
+                "（我常自己想）那我也許",
+                "有希望接近你的時間。",
+                "唉，癡心，女子是有癡心的，"
+              ],
+              "lines": [
+                "当前是冥茫的无穷，他",
+                "如何能想起曾经呼吸",
+                "到浪的一花，草的一瓣？",
+                "遥远是你我间的距离；",
+                "远，太远！假如一支夜蝶",
+                "有一天得能飞出天外，",
+                "在星的烈燄里去变灰",
+                "（我常自己想）那我也许",
+                "有希望接近你的时间。",
+                "唉，痴心，女子是有痴心的，"
+              ],
+              "text_traditional": "當前是冥茫的無窮，他\n如何能想起曾經呼吸\n到浪的一花，草的一瓣？\n遙遠是你我間的距離；\n遠，太遠！假如一支夜蝶\n有一天得能飛出天外，\n在星的烈燄裏去變灰\n（我常自己想）那我也許\n有希望接近你的時間。\n唉，癡心，女子是有癡心的，",
+              "text": "当前是冥茫的无穷，他\n如何能想起曾经呼吸\n到浪的一花，草的一瓣？\n遥远是你我间的距离；\n远，太远！假如一支夜蝶\n有一天得能飞出天外，\n在星的烈燄里去变灰\n（我常自己想）那我也许\n有希望接近你的时间。\n唉，痴心，女子是有痴心的，"
+            },
+            {
+              "lines_traditional": [
+                "你不能不信罷？有時候",
+                "我自己也覺得眞奇怪，",
+                "心窩裏的牢結是誰給",
+                "打上的？爲什麼打不開？",
+                "那一天我初次望到你，",
+                "你閃亮得如同一顆星，",
+                "我只是人叢中的一點，",
+                "一撮沙土，但一望到你，",
+                "我就感到異樣的震動，",
+                "猛襲到我生命的全部，"
+              ],
+              "lines": [
+                "你不能不信罢？有时候",
+                "我自己也觉得真奇怪，",
+                "心窝里的牢结是谁给",
+                "打上的？为什么打不开？",
+                "那一天我初次望到你，",
+                "你闪亮得如同一颗星，",
+                "我只是人丛中的一点，",
+                "一撮沙土，但一望到你，",
+                "我就感到异样的震动，",
+                "猛袭到我生命的全部，"
+              ],
+              "text_traditional": "你不能不信罷？有時候\n我自己也覺得眞奇怪，\n心窩裏的牢結是誰給\n打上的？爲什麼打不開？\n那一天我初次望到你，\n你閃亮得如同一顆星，\n我只是人叢中的一點，\n一撮沙土，但一望到你，\n我就感到異樣的震動，\n猛襲到我生命的全部，",
+              "text": "你不能不信罢？有时候\n我自己也觉得真奇怪，\n心窝里的牢结是谁给\n打上的？为什么打不开？\n那一天我初次望到你，\n你闪亮得如同一颗星，\n我只是人丛中的一点，\n一撮沙土，但一望到你，\n我就感到异样的震动，\n猛袭到我生命的全部，"
+            },
+            {
+              "lines_traditional": [
+                "眞像是風中的一朶花，",
+                "我內心搖晃得像昏暈，",
+                "臉上感到一陣的火燒，",
+                "我覺得幸福，一道神異的",
+                "光亮在我的眼前掃過，",
+                "我又覺得悲哀，我想哭，",
+                "紛亂佔據了我的靈府。",
+                "但我當時一點不明白，",
+                "不知這就是陷入了愛！",
+                "『陷入了愛，』眞是的！前緣，"
+              ],
+              "lines": [
+                "真像是风中的一朶花，",
+                "我内心摇晃得像昏晕，",
+                "脸上感到一阵的火烧，",
+                "我觉得幸福，一道神异的",
+                "光亮在我的眼前扫过，",
+                "我又觉得悲哀，我想哭，",
+                "纷乱占据了我的灵府。",
+                "但我当时一点不明白，",
+                "不知这就是陷入了爱！",
+                "『陷入了爱，』真是的！前缘，"
+              ],
+              "text_traditional": "眞像是風中的一朶花，\n我內心搖晃得像昏暈，\n臉上感到一陣的火燒，\n我覺得幸福，一道神異的\n光亮在我的眼前掃過，\n我又覺得悲哀，我想哭，\n紛亂佔據了我的靈府。\n但我當時一點不明白，\n不知這就是陷入了愛！\n『陷入了愛，』眞是的！前緣，",
+              "text": "真像是风中的一朶花，\n我内心摇晃得像昏晕，\n脸上感到一阵的火烧，\n我觉得幸福，一道神异的\n光亮在我的眼前扫过，\n我又觉得悲哀，我想哭，\n纷乱占据了我的灵府。\n但我当时一点不明白，\n不知这就是陷入了爱！\n『陷入了爱，』真是的！前缘，"
+            },
+            {
+              "lines_traditional": [
+                "孽債，不知倒底是什麼？",
+                "但從此我再沒有平安，",
+                "是中了毒，是受了催眠，",
+                "敎運命的鐵練給鎖住，",
+                "我再不能躊躇：我愛你！",
+                "從此起，我的一瓣瓣的",
+                "思想都染着你，在醒時，",
+                "在夢裏，想躱也躱不去，",
+                "我抬頭望，藍天裏有你，",
+                "我開口唱，悠揚裏有你，"
+              ],
+              "lines": [
+                "孽债，不知倒底是什么？",
+                "但从此我再没有平安，",
+                "是中了毒，是受了催眠，",
+                "教运命的铁练给锁住，",
+                "我再不能踌躇：我爱你！",
+                "从此起，我的一瓣瓣的",
+                "思想都染着你，在醒时，",
+                "在梦里，想躱也躱不去，",
+                "我抬头望，蓝天里有你，",
+                "我开口唱，悠扬里有你，"
+              ],
+              "text_traditional": "孽債，不知倒底是什麼？\n但從此我再沒有平安，\n是中了毒，是受了催眠，\n敎運命的鐵練給鎖住，\n我再不能躊躇：我愛你！\n從此起，我的一瓣瓣的\n思想都染着你，在醒時，\n在夢裏，想躱也躱不去，\n我抬頭望，藍天裏有你，\n我開口唱，悠揚裏有你，",
+              "text": "孽债，不知倒底是什么？\n但从此我再没有平安，\n是中了毒，是受了催眠，\n教运命的铁练给锁住，\n我再不能踌躇：我爱你！\n从此起，我的一瓣瓣的\n思想都染着你，在醒时，\n在梦里，想躱也躱不去，\n我抬头望，蓝天里有你，\n我开口唱，悠扬里有你，"
+            },
+            {
+              "lines_traditional": [
+                "我要遺忘，我向遠處跑，",
+                "另走一道，又碰到了你！",
+                "枉然是理智的殷勤，因爲",
+                "我不是盲目，我只是癡。",
+                "但我愛你，我不是自私。",
+                "愛你，但永不能接近你。",
+                "愛你，但從不要享受你。",
+                "卽使你來到我的身邊，",
+                "我許向你望，但你不能",
+                "絲毫覺察到我的祕密。"
+              ],
+              "lines": [
+                "我要遗忘，我向远处跑，",
+                "另走一道，又碰到了你！",
+                "枉然是理智的殷勤，因为",
+                "我不是盲目，我只是痴。",
+                "但我爱你，我不是自私。",
+                "爱你，但永不能接近你。",
+                "爱你，但从不要享受你。",
+                "即使你来到我的身边，",
+                "我许向你望，但你不能",
+                "丝毫觉察到我的秘密。"
+              ],
+              "text_traditional": "我要遺忘，我向遠處跑，\n另走一道，又碰到了你！\n枉然是理智的殷勤，因爲\n我不是盲目，我只是癡。\n但我愛你，我不是自私。\n愛你，但永不能接近你。\n愛你，但從不要享受你。\n卽使你來到我的身邊，\n我許向你望，但你不能\n絲毫覺察到我的祕密。",
+              "text": "我要遗忘，我向远处跑，\n另走一道，又碰到了你！\n枉然是理智的殷勤，因为\n我不是盲目，我只是痴。\n但我爱你，我不是自私。\n爱你，但永不能接近你。\n爱你，但从不要享受你。\n即使你来到我的身边，\n我许向你望，但你不能\n丝毫觉察到我的秘密。"
+            },
+            {
+              "lines_traditional": [
+                "我不妬忘，不艷羨，因爲",
+                "我知道你永遠是我的，",
+                "它不能脫離我正如我",
+                "不能躱避你，別人的愛",
+                "我不知道，也無須知曉，",
+                "我的是我自己的造作，",
+                "正如那林葉在無形中",
+                "收取早晚的霞光，我也",
+                "在無形中收取了你的。",
+                "我可以，我是準備，到死"
+              ],
+              "lines": [
+                "我不妬忘，不艳羡，因为",
+                "我知道你永远是我的，",
+                "它不能脱离我正如我",
+                "不能躱避你，别人的爱",
+                "我不知道，也无须知晓，",
+                "我的是我自己的造作，",
+                "正如那林叶在无形中",
+                "收取早晚的霞光，我也",
+                "在无形中收取了你的。",
+                "我可以，我是准备，到死"
+              ],
+              "text_traditional": "我不妬忘，不艷羨，因爲\n我知道你永遠是我的，\n它不能脫離我正如我\n不能躱避你，別人的愛\n我不知道，也無須知曉，\n我的是我自己的造作，\n正如那林葉在無形中\n收取早晚的霞光，我也\n在無形中收取了你的。\n我可以，我是準備，到死",
+              "text": "我不妬忘，不艳羡，因为\n我知道你永远是我的，\n它不能脱离我正如我\n不能躱避你，别人的爱\n我不知道，也无须知晓，\n我的是我自己的造作，\n正如那林叶在无形中\n收取早晚的霞光，我也\n在无形中收取了你的。\n我可以，我是准备，到死"
+            },
+            {
+              "lines_traditional": [
+                "不露一句，因爲我不必。",
+                "死，我是早已望見了的。",
+                "那天愛的結打上我的",
+                "心頭，我就望見死，那個",
+                "美麗的永恆的世界；死，",
+                "我甘願的投向，因爲它",
+                "是光明與自由的誕生。",
+                "從此我輕視我的軀體，",
+                "更不計較今世的浮榮，",
+                "我祇企望着更緜延的"
+              ],
+              "lines": [
+                "不露一句，因为我不必。",
+                "死，我是早已望见了的。",
+                "那天爱的结打上我的",
+                "心头，我就望见死，那个",
+                "美丽的永恒的世界；死，",
+                "我甘愿的投向，因为它",
+                "是光明与自由的诞生。",
+                "从此我轻视我的躯体，",
+                "更不计较今世的浮荣，",
+                "我祇企望着更緜延的"
+              ],
+              "text_traditional": "不露一句，因爲我不必。\n死，我是早已望見了的。\n那天愛的結打上我的\n心頭，我就望見死，那個\n美麗的永恆的世界；死，\n我甘願的投向，因爲它\n是光明與自由的誕生。\n從此我輕視我的軀體，\n更不計較今世的浮榮，\n我祇企望着更緜延的",
+              "text": "不露一句，因为我不必。\n死，我是早已望见了的。\n那天爱的结打上我的\n心头，我就望见死，那个\n美丽的永恒的世界；死，\n我甘愿的投向，因为它\n是光明与自由的诞生。\n从此我轻视我的躯体，\n更不计较今世的浮荣，\n我祇企望着更緜延的"
+            },
+            {
+              "lines_traditional": [
+                "時間來收容我的呼吸，",
+                "燦爛的星做我的眼睛，",
+                "我的髮絲，那般的晶瑩，",
+                "是紛披在天外的雲霞，",
+                "博大的風在我的腋下",
+                "胸前眉宇間盤旋，波濤",
+                "冲洗我的脛踝，每一個",
+                "激盪湧出光艷的神明！",
+                "再有電火做我的思想，",
+                "天邊掣起蛇龍的交舞，"
+              ],
+              "lines": [
+                "时间来收容我的呼吸，",
+                "灿烂的星做我的眼睛，",
+                "我的发丝，那般的晶莹，",
+                "是纷披在天外的云霞，",
+                "博大的风在我的腋下",
+                "胸前眉宇间盘旋，波涛",
+                "冲洗我的胫踝，每一个",
+                "激荡涌出光艳的神明！",
+                "再有电火做我的思想，",
+                "天边掣起蛇龙的交舞，"
+              ],
+              "text_traditional": "時間來收容我的呼吸，\n燦爛的星做我的眼睛，\n我的髮絲，那般的晶瑩，\n是紛披在天外的雲霞，\n博大的風在我的腋下\n胸前眉宇間盤旋，波濤\n冲洗我的脛踝，每一個\n激盪湧出光艷的神明！\n再有電火做我的思想，\n天邊掣起蛇龍的交舞，",
+              "text": "时间来收容我的呼吸，\n灿烂的星做我的眼睛，\n我的发丝，那般的晶莹，\n是纷披在天外的云霞，\n博大的风在我的腋下\n胸前眉宇间盘旋，波涛\n冲洗我的胫踝，每一个\n激荡涌出光艳的神明！\n再有电火做我的思想，\n天边掣起蛇龙的交舞，"
+            },
+            {
+              "lines_traditional": [
+                "雷震我的聲音，驀地裏",
+                "叫醒了春，叫醒了生命。",
+                "無可思量，呵，無可比况，",
+                "這愛的靈感，愛的力量！",
+                "正如旭日的威稜掃蕩",
+                "田野的迷霧，愛的來臨",
+                "也不容平凡，卑瑣以及",
+                "一切的庸俗侵佔心靈，",
+                "它那原來靑爽的平陽。"
+              ],
+              "lines": [
+                "雷震我的声音，蓦地里",
+                "叫醒了春，叫醒了生命。",
+                "无可思量，呵，无可比况，",
+                "这爱的灵感，爱的力量！",
+                "正如旭日的威棱扫荡",
+                "田野的迷雾，爱的来临",
+                "也不容平凡，卑琐以及",
+                "一切的庸俗侵占心灵，",
+                "它那原来靑爽的平阳。"
+              ],
+              "text_traditional": "雷震我的聲音，驀地裏\n叫醒了春，叫醒了生命。\n無可思量，呵，無可比况，\n這愛的靈感，愛的力量！\n正如旭日的威稜掃蕩\n田野的迷霧，愛的來臨\n也不容平凡，卑瑣以及\n一切的庸俗侵佔心靈，\n它那原來靑爽的平陽。",
+              "text": "雷震我的声音，蓦地里\n叫醒了春，叫醒了生命。\n无可思量，呵，无可比况，\n这爱的灵感，爱的力量！\n正如旭日的威棱扫荡\n田野的迷雾，爱的来临\n也不容平凡，卑琐以及\n一切的庸俗侵占心灵，\n它那原来靑爽的平阳。"
+            },
+            {
+              "lines_traditional": [
+                "我不說死嗎？再不畏懼，",
+                "再沒有疑慮，再不吝惜",
+                "這軀體如同一個財務虜，",
+                "我勇猛的用我的時光。",
+                "用我的時光，我說？天哪，",
+                "這多少年是虧我過的！",
+                "沒有朋友，離背了家鄕，",
+                "我投到那寂寞的荒城，",
+                "在老農中間學做老農，",
+                "穿着大布，脚登着草鞋，"
+              ],
+              "lines": [
+                "我不说死吗？再不畏惧，",
+                "再没有疑虑，再不吝惜",
+                "这躯体如同一个财务虏，",
+                "我勇猛的用我的时光。",
+                "用我的时光，我说？天哪，",
+                "这多少年是亏我过的！",
+                "没有朋友，离背了家鄕，",
+                "我投到那寂寞的荒城，",
+                "在老农中间学做老农，",
+                "穿着大布，脚登着草鞋，"
+              ],
+              "text_traditional": "我不說死嗎？再不畏懼，\n再沒有疑慮，再不吝惜\n這軀體如同一個財務虜，\n我勇猛的用我的時光。\n用我的時光，我說？天哪，\n這多少年是虧我過的！\n沒有朋友，離背了家鄕，\n我投到那寂寞的荒城，\n在老農中間學做老農，\n穿着大布，脚登着草鞋，",
+              "text": "我不说死吗？再不畏惧，\n再没有疑虑，再不吝惜\n这躯体如同一个财务虏，\n我勇猛的用我的时光。\n用我的时光，我说？天哪，\n这多少年是亏我过的！\n没有朋友，离背了家鄕，\n我投到那寂寞的荒城，\n在老农中间学做老农，\n穿着大布，脚登着草鞋，"
+            },
+            {
+              "lines_traditional": [
+                "栽靑的桑，栽白的木棉，",
+                "在天不曾放亮時起身，",
+                "手攪着泥，頭戴着炎陽，",
+                "我做工，滿身侵透了汗，",
+                "一顆熱心抵擋着勞倦；",
+                "但漸次的我感到趣味，",
+                "收拾一把草如同珍寶，",
+                "在泥水裏照見我的臉，",
+                "塗着泥，在坦白的雲影",
+                "前不露一些羞愧！自然"
+              ],
+              "lines": [
+                "栽靑的桑，栽白的木棉，",
+                "在天不曾放亮时起身，",
+                "手搅着泥，头戴着炎阳，",
+                "我做工，满身侵透了汗，",
+                "一颗热心抵挡着劳倦；",
+                "但渐次的我感到趣味，",
+                "收拾一把草如同珍宝，",
+                "在泥水里照见我的脸，",
+                "涂着泥，在坦白的云影",
+                "前不露一些羞愧！自然"
+              ],
+              "text_traditional": "栽靑的桑，栽白的木棉，\n在天不曾放亮時起身，\n手攪着泥，頭戴着炎陽，\n我做工，滿身侵透了汗，\n一顆熱心抵擋着勞倦；\n但漸次的我感到趣味，\n收拾一把草如同珍寶，\n在泥水裏照見我的臉，\n塗着泥，在坦白的雲影\n前不露一些羞愧！自然",
+              "text": "栽靑的桑，栽白的木棉，\n在天不曾放亮时起身，\n手搅着泥，头戴着炎阳，\n我做工，满身侵透了汗，\n一颗热心抵挡着劳倦；\n但渐次的我感到趣味，\n收拾一把草如同珍宝，\n在泥水里照见我的脸，\n涂着泥，在坦白的云影\n前不露一些羞愧！自然"
+            },
+            {
+              "lines_traditional": [
+                "是我的享受；我愛秋林，",
+                "我愛晚風的吹動，我愛",
+                "枯葦在晚涼中的顫動，",
+                "半殘的紅葉飄搖到地，",
+                "鴉影侵入斜日的光圈；",
+                "更可愛是遠寺的鐘聲",
+                "交挽村舍的炊烟共做",
+                "靜穆的黃昏！我做完工，",
+                "我慢步的歸去，冥茫中",
+                "有飛蟲在交鿁，在天上"
+              ],
+              "lines": [
+                "是我的享受；我爱秋林，",
+                "我爱晚风的吹动，我爱",
+                "枯苇在晚凉中的颤动，",
+                "半残的红叶飘摇到地，",
+                "鸦影侵入斜日的光圈；",
+                "更可爱是远寺的钟声",
+                "交挽村舍的炊烟共做",
+                "静穆的黄昏！我做完工，",
+                "我慢步的归去，冥茫中",
+                "有飞虫在交䜤，在天上"
+              ],
+              "text_traditional": "是我的享受；我愛秋林，\n我愛晚風的吹動，我愛\n枯葦在晚涼中的顫動，\n半殘的紅葉飄搖到地，\n鴉影侵入斜日的光圈；\n更可愛是遠寺的鐘聲\n交挽村舍的炊烟共做\n靜穆的黃昏！我做完工，\n我慢步的歸去，冥茫中\n有飛蟲在交鿁，在天上",
+              "text": "是我的享受；我爱秋林，\n我爱晚风的吹动，我爱\n枯苇在晚凉中的颤动，\n半残的红叶飘摇到地，\n鸦影侵入斜日的光圈；\n更可爱是远寺的钟声\n交挽村舍的炊烟共做\n静穆的黄昏！我做完工，\n我慢步的归去，冥茫中\n有飞虫在交䜤，在天上"
+            },
+            {
+              "lines_traditional": [
+                "有星，我心中亦有光明！",
+                "到晚上我點上一支臘，",
+                "在紅燄的搖曳中照出",
+                "板壁上唯一的畫像，",
+                "獨立在曠野裏的耶穌，",
+                "（因爲我沒有你的除了",
+                "懸在我心裏的那一幅，）",
+                "到夜深靜定時我下跪，",
+                "望著畫像做我的祈禱，",
+                "有時我也唱，低聲的唱，"
+              ],
+              "lines": [
+                "有星，我心中亦有光明！",
+                "到晚上我点上一支腊，",
+                "在红燄的摇曳中照出",
+                "板壁上唯一的画像，",
+                "独立在旷野里的耶稣，",
+                "（因为我没有你的除了",
+                "悬在我心里的那一幅，）",
+                "到夜深静定时我下跪，",
+                "望著画像做我的祈祷，",
+                "有时我也唱，低声的唱，"
+              ],
+              "text_traditional": "有星，我心中亦有光明！\n到晚上我點上一支臘，\n在紅燄的搖曳中照出\n板壁上唯一的畫像，\n獨立在曠野裏的耶穌，\n（因爲我沒有你的除了\n懸在我心裏的那一幅，）\n到夜深靜定時我下跪，\n望著畫像做我的祈禱，\n有時我也唱，低聲的唱，",
+              "text": "有星，我心中亦有光明！\n到晚上我点上一支腊，\n在红燄的摇曳中照出\n板壁上唯一的画像，\n独立在旷野里的耶稣，\n（因为我没有你的除了\n悬在我心里的那一幅，）\n到夜深静定时我下跪，\n望著画像做我的祈祷，\n有时我也唱，低声的唱，"
+            },
+            {
+              "lines_traditional": [
+                "發放我的熱烈的情愫",
+                "縷縷靑烟似的上通到天。",
+                "但有誰聽到，有誰哀憐？",
+                "你踞坐在榮名的頂顚，",
+                "有千萬人迎著你鼓掌，",
+                "我，陪伴我有冷，有黑夜，",
+                "我流著淚，獨跪在床前！",
+                "一年，又一年，再過一年，",
+                "新月望到圓，圓望到殘，",
+                "寒雁排成了字，又分散，"
+              ],
+              "lines": [
+                "发放我的热烈的情愫",
+                "缕缕靑烟似的上通到天。",
+                "但有谁听到，有谁哀怜？",
+                "你踞坐在荣名的顶顚，",
+                "有千万人迎著你鼓掌，",
+                "我，陪伴我有冷，有黑夜，",
+                "我流著泪，独跪在床前！",
+                "一年，又一年，再过一年，",
+                "新月望到圆，圆望到残，",
+                "寒雁排成了字，又分散，"
+              ],
+              "text_traditional": "發放我的熱烈的情愫\n縷縷靑烟似的上通到天。\n但有誰聽到，有誰哀憐？\n你踞坐在榮名的頂顚，\n有千萬人迎著你鼓掌，\n我，陪伴我有冷，有黑夜，\n我流著淚，獨跪在床前！\n一年，又一年，再過一年，\n新月望到圓，圓望到殘，\n寒雁排成了字，又分散，",
+              "text": "发放我的热烈的情愫\n缕缕靑烟似的上通到天。\n但有谁听到，有谁哀怜？\n你踞坐在荣名的顶顚，\n有千万人迎著你鼓掌，\n我，陪伴我有冷，有黑夜，\n我流著泪，独跪在床前！\n一年，又一年，再过一年，\n新月望到圆，圆望到残，\n寒雁排成了字，又分散，"
+            },
+            {
+              "lines_traditional": [
+                "鮮艷長上我手栽的樹，",
+                "又叫一陣風給刮做灰。",
+                "我認識了季候，星月與",
+                "黑夜的神祕，太陽的威，",
+                "我認識了地土，它能把",
+                "一顆子培成美的神奇，",
+                "我也認識一切的生存，",
+                "爬虫，飛鳥，河邊的小草，",
+                "再有鄕人們的生趣，我",
+                "也認識，他們的單純與"
+              ],
+              "lines": [
+                "鲜艳长上我手栽的树，",
+                "又叫一阵风给刮做灰。",
+                "我认识了季候，星月与",
+                "黑夜的神秘，太阳的威，",
+                "我认识了地土，它能把",
+                "一颗子培成美的神奇，",
+                "我也认识一切的生存，",
+                "爬虫，飞鸟，河边的小草，",
+                "再有鄕人们的生趣，我",
+                "也认识，他们的单纯与"
+              ],
+              "text_traditional": "鮮艷長上我手栽的樹，\n又叫一陣風給刮做灰。\n我認識了季候，星月與\n黑夜的神祕，太陽的威，\n我認識了地土，它能把\n一顆子培成美的神奇，\n我也認識一切的生存，\n爬虫，飛鳥，河邊的小草，\n再有鄕人們的生趣，我\n也認識，他們的單純與",
+              "text": "鲜艳长上我手栽的树，\n又叫一阵风给刮做灰。\n我认识了季候，星月与\n黑夜的神秘，太阳的威，\n我认识了地土，它能把\n一颗子培成美的神奇，\n我也认识一切的生存，\n爬虫，飞鸟，河边的小草，\n再有鄕人们的生趣，我\n也认识，他们的单纯与"
+            },
+            {
+              "lines_traditional": [
+                "眞，我都認識。",
+                "跟着認識",
+                "是愉快，是愛，再不畏慮",
+                "孤寂的侵凌。那三年間",
+                "雖則我的肌膚變成粗，",
+                "焦黑薰上臉，剝坼刻上",
+                "手脚，我心頭祇有感謝：",
+                "因爲照亮我的途徑有",
+                "愛，那盞神靈的燈，再有",
+                "勞苦給我精力，推著我"
+              ],
+              "lines": [
+                "真，我都认识。",
+                "跟着认识",
+                "是愉快，是爱，再不畏虑",
+                "孤寂的侵凌。那三年间",
+                "虽则我的肌肤变成粗，",
+                "焦黑薰上脸，剥坼刻上",
+                "手脚，我心头祇有感谢：",
+                "因为照亮我的途径有",
+                "爱，那盏神灵的灯，再有",
+                "劳苦给我精力，推著我"
+              ],
+              "text_traditional": "眞，我都認識。\n跟着認識\n是愉快，是愛，再不畏慮\n孤寂的侵凌。那三年間\n雖則我的肌膚變成粗，\n焦黑薰上臉，剝坼刻上\n手脚，我心頭祇有感謝：\n因爲照亮我的途徑有\n愛，那盞神靈的燈，再有\n勞苦給我精力，推著我",
+              "text": "真，我都认识。\n跟着认识\n是愉快，是爱，再不畏虑\n孤寂的侵凌。那三年间\n虽则我的肌肤变成粗，\n焦黑薰上脸，剥坼刻上\n手脚，我心头祇有感谢：\n因为照亮我的途径有\n爱，那盏神灵的灯，再有\n劳苦给我精力，推著我"
+            },
+            {
+              "lines_traditional": [
+                "向前，使我怡然的承當",
+                "更大的勞苦，更多的險。",
+                "你奇怪吧，我有那能耐？",
+                "不可思量是愛的靈感！",
+                "我聽說古時間有一箇",
+                "孝女，她爲救她的父親",
+                "胆敢上犯君王的天威，",
+                "那是純愛的驅使我信。",
+                "我又聽說法國中古時",
+                "有一個鄕女子叫貞德，"
+              ],
+              "lines": [
+                "向前，使我怡然的承当",
+                "更大的劳苦，更多的险。",
+                "你奇怪吧，我有那能耐？",
+                "不可思量是爱的灵感！",
+                "我听说古时间有一个",
+                "孝女，她为救她的父亲",
+                "胆敢上犯君王的天威，",
+                "那是纯爱的驱使我信。",
+                "我又听说法国中古时",
+                "有一个鄕女子叫贞德，"
+              ],
+              "text_traditional": "向前，使我怡然的承當\n更大的勞苦，更多的險。\n你奇怪吧，我有那能耐？\n不可思量是愛的靈感！\n我聽說古時間有一箇\n孝女，她爲救她的父親\n胆敢上犯君王的天威，\n那是純愛的驅使我信。\n我又聽說法國中古時\n有一個鄕女子叫貞德，",
+              "text": "向前，使我怡然的承当\n更大的劳苦，更多的险。\n你奇怪吧，我有那能耐？\n不可思量是爱的灵感！\n我听说古时间有一个\n孝女，她为救她的父亲\n胆敢上犯君王的天威，\n那是纯爱的驱使我信。\n我又听说法国中古时\n有一个鄕女子叫贞德，"
+            },
+            {
+              "lines_traditional": [
+                "她有一天忽然脫去了",
+                "她的村服，丟了她的羊，",
+                "穿上戎裝拿著刀，帶領",
+                "十萬兵，高叫一聲「殺賊，」",
+                "就衝破了敵人的重圍，",
+                "救全了國，那也一定是",
+                "愛！因是祇有愛能給人",
+                "不可理解的英勇和胆，",
+                "祇有愛能使人睜開眼，",
+                "認識眞，認識價値，祇有"
+              ],
+              "lines": [
+                "她有一天忽然脱去了",
+                "她的村服，丢了她的羊，",
+                "穿上戎装拿著刀，带领",
+                "十万兵，高叫一声「杀贼，」",
+                "就冲破了敌人的重围，",
+                "救全了国，那也一定是",
+                "爱！因是祇有爱能给人",
+                "不可理解的英勇和胆，",
+                "祇有爱能使人睁开眼，",
+                "认识真，认识价値，祇有"
+              ],
+              "text_traditional": "她有一天忽然脫去了\n她的村服，丟了她的羊，\n穿上戎裝拿著刀，帶領\n十萬兵，高叫一聲「殺賊，」\n就衝破了敵人的重圍，\n救全了國，那也一定是\n愛！因是祇有愛能給人\n不可理解的英勇和胆，\n祇有愛能使人睜開眼，\n認識眞，認識價値，祇有",
+              "text": "她有一天忽然脱去了\n她的村服，丢了她的羊，\n穿上戎装拿著刀，带领\n十万兵，高叫一声「杀贼，」\n就冲破了敌人的重围，\n救全了国，那也一定是\n爱！因是祇有爱能给人\n不可理解的英勇和胆，\n祇有爱能使人睁开眼，\n认识真，认识价値，祇有"
+            },
+            {
+              "lines_traditional": [
+                "愛能使人全神的奮發，",
+                "向前闖，爲了一箇目標，",
+                "忘了火是能燒，水能淹。",
+                "正如沒有光熱這地上",
+                "就沒有生命，要不是愛，",
+                "那精神的光熱的根源，",
+                "一切光明的驚人的事",
+                "也就不能有。",
+                "啊我懂得！",
+                "我說「我懂得」我不慚愧："
+              ],
+              "lines": [
+                "爱能使人全神的奋发，",
+                "向前闯，为了一个目标，",
+                "忘了火是能烧，水能淹。",
+                "正如没有光热这地上",
+                "就没有生命，要不是爱，",
+                "那精神的光热的根源，",
+                "一切光明的惊人的事",
+                "也就不能有。",
+                "啊我懂得！",
+                "我说「我懂得」我不惭愧："
+              ],
+              "text_traditional": "愛能使人全神的奮發，\n向前闖，爲了一箇目標，\n忘了火是能燒，水能淹。\n正如沒有光熱這地上\n就沒有生命，要不是愛，\n那精神的光熱的根源，\n一切光明的驚人的事\n也就不能有。\n啊我懂得！\n我說「我懂得」我不慚愧：",
+              "text": "爱能使人全神的奋发，\n向前闯，为了一个目标，\n忘了火是能烧，水能淹。\n正如没有光热这地上\n就没有生命，要不是爱，\n那精神的光热的根源，\n一切光明的惊人的事\n也就不能有。\n啊我懂得！\n我说「我懂得」我不惭愧："
+            },
+            {
+              "lines_traditional": [
+                "因爲天知道我這幾年，",
+                "獨自一個柔弱的女子，",
+                "投身到災荒的地域去，",
+                "走千百里巉岈的路程，",
+                "自身挨着餓凍的慘酷",
+                "以及一切不可名狀的",
+                "苦處說來夠寫幾部書，",
+                "是爲了什麼？爲了什麼",
+                "我把每一個老年災民",
+                "不問他是老人是老婦，"
+              ],
+              "lines": [
+                "因为天知道我这几年，",
+                "独自一个柔弱的女子，",
+                "投身到灾荒的地域去，",
+                "走千百里巉岈的路程，",
+                "自身挨着饿冻的惨酷",
+                "以及一切不可名状的",
+                "苦处说来够写几部书，",
+                "是为了什么？为了什么",
+                "我把每一个老年灾民",
+                "不问他是老人是老妇，"
+              ],
+              "text_traditional": "因爲天知道我這幾年，\n獨自一個柔弱的女子，\n投身到災荒的地域去，\n走千百里巉岈的路程，\n自身挨着餓凍的慘酷\n以及一切不可名狀的\n苦處說來夠寫幾部書，\n是爲了什麼？爲了什麼\n我把每一個老年災民\n不問他是老人是老婦，",
+              "text": "因为天知道我这几年，\n独自一个柔弱的女子，\n投身到灾荒的地域去，\n走千百里巉岈的路程，\n自身挨着饿冻的惨酷\n以及一切不可名状的\n苦处说来够写几部书，\n是为了什么？为了什么\n我把每一个老年灾民\n不问他是老人是老妇，"
+            },
+            {
+              "lines_traditional": [
+                "當作生身父母一樣看，",
+                "每一個兒女當作自身",
+                "骨血，卽使不能給他們",
+                "救度，至少也要吹幾口",
+                "同情的熱氣到他們的",
+                "臉上，叫他們從我的手",
+                "感到一個完全在愛的",
+                "純淨中生活着的同類？",
+                "爲了什麼我甘願餔啜",
+                "在平時乞丐都不屑的"
+              ],
+              "lines": [
+                "当作生身父母一样看，",
+                "每一个儿女当作自身",
+                "骨血，即使不能给他们",
+                "救度，至少也要吹几口",
+                "同情的热气到他们的",
+                "脸上，叫他们从我的手",
+                "感到一个完全在爱的",
+                "纯净中生活着的同类？",
+                "为了什么我甘愿𫗦啜",
+                "在平时乞丐都不屑的"
+              ],
+              "text_traditional": "當作生身父母一樣看，\n每一個兒女當作自身\n骨血，卽使不能給他們\n救度，至少也要吹幾口\n同情的熱氣到他們的\n臉上，叫他們從我的手\n感到一個完全在愛的\n純淨中生活着的同類？\n爲了什麼我甘願餔啜\n在平時乞丐都不屑的",
+              "text": "当作生身父母一样看，\n每一个儿女当作自身\n骨血，即使不能给他们\n救度，至少也要吹几口\n同情的热气到他们的\n脸上，叫他们从我的手\n感到一个完全在爱的\n纯净中生活着的同类？\n为了什么我甘愿𫗦啜\n在平时乞丐都不屑的"
+            },
+            {
+              "lines_traditional": [
+                "飮食，呑咽腐朽與骯髒",
+                "如同可口的膏粱；甘願",
+                "在屍體的惡臭能醉倒",
+                "人的村落裏工作如同",
+                "發見了什麼珍異？爲了",
+                "什麼？就爲「我懂得，」朋友，",
+                "你信不？我不說，也不能",
+                "說，因爲我心裏有一箇",
+                "不可能的愛所以發放",
+                "滿懷的熱到另一方向，"
+              ],
+              "lines": [
+                "飮食，呑咽腐朽与肮脏",
+                "如同可口的膏粱；甘愿",
+                "在尸体的恶臭能醉倒",
+                "人的村落里工作如同",
+                "发见了什么珍异？为了",
+                "什么？就为「我懂得，」朋友，",
+                "你信不？我不说，也不能",
+                "说，因为我心里有一个",
+                "不可能的爱所以发放",
+                "满怀的热到另一方向，"
+              ],
+              "text_traditional": "飮食，呑咽腐朽與骯髒\n如同可口的膏粱；甘願\n在屍體的惡臭能醉倒\n人的村落裏工作如同\n發見了什麼珍異？爲了\n什麼？就爲「我懂得，」朋友，\n你信不？我不說，也不能\n說，因爲我心裏有一箇\n不可能的愛所以發放\n滿懷的熱到另一方向，",
+              "text": "飮食，呑咽腐朽与肮脏\n如同可口的膏粱；甘愿\n在尸体的恶臭能醉倒\n人的村落里工作如同\n发见了什么珍异？为了\n什么？就为「我懂得，」朋友，\n你信不？我不说，也不能\n说，因为我心里有一个\n不可能的爱所以发放\n满怀的热到另一方向，"
+            },
+            {
+              "lines_traditional": [
+                "也許我卽使不知愛也",
+                "能同樣做誰知道，但我",
+                "總得感謝你，因爲從你",
+                "我獲得生命的意識和",
+                "在我內心光亮的點上，",
+                "又從意識的沈潛引渡",
+                "到一種靈界的瑩澈，又",
+                "從此產生智慧的微芒",
+                "致無窮盡的精神的勇。",
+                "啊，假如你能想像我在"
+              ],
+              "lines": [
+                "也许我即使不知爱也",
+                "能同样做谁知道，但我",
+                "总得感谢你，因为从你",
+                "我获得生命的意识和",
+                "在我内心光亮的点上，",
+                "又从意识的沈潜引渡",
+                "到一种灵界的莹澈，又",
+                "从此产生智慧的微芒",
+                "致无穷尽的精神的勇。",
+                "啊，假如你能想像我在"
+              ],
+              "text_traditional": "也許我卽使不知愛也\n能同樣做誰知道，但我\n總得感謝你，因爲從你\n我獲得生命的意識和\n在我內心光亮的點上，\n又從意識的沈潛引渡\n到一種靈界的瑩澈，又\n從此產生智慧的微芒\n致無窮盡的精神的勇。\n啊，假如你能想像我在",
+              "text": "也许我即使不知爱也\n能同样做谁知道，但我\n总得感谢你，因为从你\n我获得生命的意识和\n在我内心光亮的点上，\n又从意识的沈潜引渡\n到一种灵界的莹澈，又\n从此产生智慧的微芒\n致无穷尽的精神的勇。\n啊，假如你能想像我在"
+            },
+            {
+              "lines_traditional": [
+                "災地時一個夜的看守！",
+                "一樣的天，一樣的星空，",
+                "我獨自在曠野裏或在",
+                "橋梁邊或在賸有幾簇",
+                "殘花的藤蔓的村籬邊",
+                "仰望，那時天際每一個",
+                "光亮都爲我生着意義，",
+                "我飮咽它們的美如同",
+                "音樂，奇妙的韻味通流",
+                "到內藏與百骸，坦然的"
+              ],
+              "lines": [
+                "灾地时一个夜的看守！",
+                "一样的天，一样的星空，",
+                "我独自在旷野里或在",
+                "桥梁边或在賸有几簇",
+                "残花的藤蔓的村篱边",
+                "仰望，那时天际每一个",
+                "光亮都为我生着意义，",
+                "我飮咽它们的美如同",
+                "音乐，奇妙的韵味通流",
+                "到内藏与百骸，坦然的"
+              ],
+              "text_traditional": "災地時一個夜的看守！\n一樣的天，一樣的星空，\n我獨自在曠野裏或在\n橋梁邊或在賸有幾簇\n殘花的藤蔓的村籬邊\n仰望，那時天際每一個\n光亮都爲我生着意義，\n我飮咽它們的美如同\n音樂，奇妙的韻味通流\n到內藏與百骸，坦然的",
+              "text": "灾地时一个夜的看守！\n一样的天，一样的星空，\n我独自在旷野里或在\n桥梁边或在賸有几簇\n残花的藤蔓的村篱边\n仰望，那时天际每一个\n光亮都为我生着意义，\n我飮咽它们的美如同\n音乐，奇妙的韵味通流\n到内藏与百骸，坦然的"
+            },
+            {
+              "lines_traditional": [
+                "我承受這天賜不覺得",
+                "虛怯與羞慚，因我知道",
+                "不爲己的勞作雖不免",
+                "疲乏體膚，但它能拂拭",
+                "我們的靈竅如同琉璃，",
+                "利便天光無礙的通行。"
+              ],
+              "lines": [
+                "我承受这天赐不觉得",
+                "虚怯与羞惭，因我知道",
+                "不为己的劳作虽不免",
+                "疲乏体肤，但它能拂拭",
+                "我们的灵窍如同琉璃，",
+                "利便天光无碍的通行。"
+              ],
+              "text_traditional": "我承受這天賜不覺得\n虛怯與羞慚，因我知道\n不爲己的勞作雖不免\n疲乏體膚，但它能拂拭\n我們的靈竅如同琉璃，\n利便天光無礙的通行。",
+              "text": "我承受这天赐不觉得\n虚怯与羞惭，因我知道\n不为己的劳作虽不免\n疲乏体肤，但它能拂拭\n我们的灵窍如同琉璃，\n利便天光无碍的通行。"
+            },
+            {
+              "lines_traditional": [
+                "我話說遠了不是？但我",
+                "已然訴說到我最後的",
+                "囘目，你縱使疲倦也得"
+              ],
+              "lines": [
+                "我话说远了不是？但我",
+                "已然诉说到我最后的",
+                "囘目，你纵使疲倦也得"
+              ],
+              "text_traditional": "我話說遠了不是？但我\n已然訴說到我最後的\n囘目，你縱使疲倦也得",
+              "text": "我话说远了不是？但我\n已然诉说到我最后的\n囘目，你纵使疲倦也得"
+            },
+            {
+              "lines_traditional": [
+                "聽到底，因爲別的機會",
+                "再不會來。你看我的臉",
+                "燒紅得如同石榴的花；",
+                "這是生命最後的光焰，",
+                "多謝你不時的把甜水",
+                "浸潤我的咽喉，要不然",
+                "我一定早叫喘息窒死。",
+                "你的「懂得」是我的快樂。",
+                "我的時刻是可數的了，",
+                "我不能不趕快！"
+              ],
+              "lines": [
+                "听到底，因为别的机会",
+                "再不会来。你看我的脸",
+                "烧红得如同石榴的花；",
+                "这是生命最后的光焰，",
+                "多谢你不时的把甜水",
+                "浸润我的咽喉，要不然",
+                "我一定早叫喘息窒死。",
+                "你的「懂得」是我的快乐。",
+                "我的时刻是可数的了，",
+                "我不能不赶快！"
+              ],
+              "text_traditional": "聽到底，因爲別的機會\n再不會來。你看我的臉\n燒紅得如同石榴的花；\n這是生命最後的光焰，\n多謝你不時的把甜水\n浸潤我的咽喉，要不然\n我一定早叫喘息窒死。\n你的「懂得」是我的快樂。\n我的時刻是可數的了，\n我不能不趕快！",
+              "text": "听到底，因为别的机会\n再不会来。你看我的脸\n烧红得如同石榴的花；\n这是生命最后的光焰，\n多谢你不时的把甜水\n浸润我的咽喉，要不然\n我一定早叫喘息窒死。\n你的「懂得」是我的快乐。\n我的时刻是可数的了，\n我不能不赶快！"
+            },
+            {
+              "lines_traditional": [
+                "我方才",
+                "說過我怎樣學農，怎樣",
+                "到災荒的魔窟中去伸",
+                "一支柔弱的奮鬥的手，",
+                "我也說過我靈的安樂",
+                "對滿天星斗不生內疚。",
+                "但我終究是人是軟弱，",
+                "不久我的身體得了病，",
+                "風雨的毒浸入了纖微，",
+                "釀成了猖狂的熱。我哥"
+              ],
+              "lines": [
+                "我方才",
+                "说过我怎样学农，怎样",
+                "到灾荒的魔窟中去伸",
+                "一支柔弱的奋斗的手，",
+                "我也说过我灵的安乐",
+                "对满天星斗不生内疚。",
+                "但我终究是人是软弱，",
+                "不久我的身体得了病，",
+                "风雨的毒浸入了纤微，",
+                "酿成了猖狂的热。我哥"
+              ],
+              "text_traditional": "我方才\n說過我怎樣學農，怎樣\n到災荒的魔窟中去伸\n一支柔弱的奮鬥的手，\n我也說過我靈的安樂\n對滿天星斗不生內疚。\n但我終究是人是軟弱，\n不久我的身體得了病，\n風雨的毒浸入了纖微，\n釀成了猖狂的熱。我哥",
+              "text": "我方才\n说过我怎样学农，怎样\n到灾荒的魔窟中去伸\n一支柔弱的奋斗的手，\n我也说过我灵的安乐\n对满天星斗不生内疚。\n但我终究是人是软弱，\n不久我的身体得了病，\n风雨的毒浸入了纤微，\n酿成了猖狂的热。我哥"
+            },
+            {
+              "lines_traditional": [
+                "將我從昏肓中帶囘家，",
+                "我奇怪那一次還不死，",
+                "也許因爲還有一種罪",
+                "我必得在人間受。他們",
+                "叫我嫁人，我不能推托。",
+                "我或許要反抗假如我",
+                "對你的愛是次一等的，",
+                "但因我的旣不是時空",
+                "所能衡量，我卽不計較",
+                "分秒間的短長，我做了"
+              ],
+              "lines": [
+                "将我从昏肓中带囘家，",
+                "我奇怪那一次还不死，",
+                "也许因为还有一种罪",
+                "我必得在人间受。他们",
+                "叫我嫁人，我不能推托。",
+                "我或许要反抗假如我",
+                "对你的爱是次一等的，",
+                "但因我的既不是时空",
+                "所能衡量，我即不计较",
+                "分秒间的短长，我做了"
+              ],
+              "text_traditional": "將我從昏肓中帶囘家，\n我奇怪那一次還不死，\n也許因爲還有一種罪\n我必得在人間受。他們\n叫我嫁人，我不能推托。\n我或許要反抗假如我\n對你的愛是次一等的，\n但因我的旣不是時空\n所能衡量，我卽不計較\n分秒間的短長，我做了",
+              "text": "将我从昏肓中带囘家，\n我奇怪那一次还不死，\n也许因为还有一种罪\n我必得在人间受。他们\n叫我嫁人，我不能推托。\n我或许要反抗假如我\n对你的爱是次一等的，\n但因我的既不是时空\n所能衡量，我即不计较\n分秒间的短长，我做了"
+            },
+            {
+              "lines_traditional": [
+                "新娘，我還做了娘，雖則",
+                "天不許我的骨血存留。",
+                "這幾年來我是個木偶，",
+                "一堆任憑擺佈的泥土；",
+                "雖則有時也想到你，但",
+                "這想到是正如我想到",
+                "西天的明霞或一朶花，",
+                "不更少也不更多。同時",
+                "病，一再的囘復，銷蝕了",
+                "我的軀壳，我早準備死，"
+              ],
+              "lines": [
+                "新娘，我还做了娘，虽则",
+                "天不许我的骨血存留。",
+                "这几年来我是个木偶，",
+                "一堆任凭摆布的泥土；",
+                "虽则有时也想到你，但",
+                "这想到是正如我想到",
+                "西天的明霞或一朶花，",
+                "不更少也不更多。同时",
+                "病，一再的囘复，销蚀了",
+                "我的躯壳，我早准备死，"
+              ],
+              "text_traditional": "新娘，我還做了娘，雖則\n天不許我的骨血存留。\n這幾年來我是個木偶，\n一堆任憑擺佈的泥土；\n雖則有時也想到你，但\n這想到是正如我想到\n西天的明霞或一朶花，\n不更少也不更多。同時\n病，一再的囘復，銷蝕了\n我的軀壳，我早準備死，",
+              "text": "新娘，我还做了娘，虽则\n天不许我的骨血存留。\n这几年来我是个木偶，\n一堆任凭摆布的泥土；\n虽则有时也想到你，但\n这想到是正如我想到\n西天的明霞或一朶花，\n不更少也不更多。同时\n病，一再的囘复，销蚀了\n我的躯壳，我早准备死，"
+            },
+            {
+              "lines_traditional": [
+                "懷抱一個美麗的秘密，",
+                "將永恆的光明交付給",
+                "無涯的幽冥。我如果有",
+                "一個母親我也許不忍",
+                "不讓她知道，但她早已",
+                "死去，我更沒有沾戀；我",
+                "每次想到這一點便忍",
+                "不住微笑漾上了口角。",
+                "我想我死去再將我的",
+                "秘密化成仁慈的風雨，"
+              ],
+              "lines": [
+                "怀抱一个美丽的秘密，",
+                "将永恒的光明交付给",
+                "无涯的幽冥。我如果有",
+                "一个母亲我也许不忍",
+                "不让她知道，但她早已",
+                "死去，我更没有沾恋；我",
+                "每次想到这一点便忍",
+                "不住微笑漾上了口角。",
+                "我想我死去再将我的",
+                "秘密化成仁慈的风雨，"
+              ],
+              "text_traditional": "懷抱一個美麗的秘密，\n將永恆的光明交付給\n無涯的幽冥。我如果有\n一個母親我也許不忍\n不讓她知道，但她早已\n死去，我更沒有沾戀；我\n每次想到這一點便忍\n不住微笑漾上了口角。\n我想我死去再將我的\n秘密化成仁慈的風雨，",
+              "text": "怀抱一个美丽的秘密，\n将永恒的光明交付给\n无涯的幽冥。我如果有\n一个母亲我也许不忍\n不让她知道，但她早已\n死去，我更没有沾恋；我\n每次想到这一点便忍\n不住微笑漾上了口角。\n我想我死去再将我的\n秘密化成仁慈的风雨，"
+            },
+            {
+              "lines_traditional": [
+                "化成指點希望的長虹，",
+                "化成石上的苔蘚，葱翠",
+                "淹沒它們的冥頑；化成",
+                "黑暗中翅膀的舞，化成",
+                "農時的鳥歌；化成水面",
+                "錦繡的文章；化成波濤，",
+                "永遠宣揚宇宙的靈通；",
+                "化成月的慘緣在每個",
+                "睡孩的夢上添深顏色；",
+                "化成系星間的妙樂…"
+              ],
+              "lines": [
+                "化成指点希望的长虹，",
+                "化成石上的苔藓，葱翠",
+                "淹没它们的冥顽；化成",
+                "黑暗中翅膀的舞，化成",
+                "农时的鸟歌；化成水面",
+                "锦绣的文章；化成波涛，",
+                "永远宣扬宇宙的灵通；",
+                "化成月的惨缘在每个",
+                "睡孩的梦上添深颜色；",
+                "化成系星间的妙乐…"
+              ],
+              "text_traditional": "化成指點希望的長虹，\n化成石上的苔蘚，葱翠\n淹沒它們的冥頑；化成\n黑暗中翅膀的舞，化成\n農時的鳥歌；化成水面\n錦繡的文章；化成波濤，\n永遠宣揚宇宙的靈通；\n化成月的慘緣在每個\n睡孩的夢上添深顏色；\n化成系星間的妙樂…",
+              "text": "化成指点希望的长虹，\n化成石上的苔藓，葱翠\n淹没它们的冥顽；化成\n黑暗中翅膀的舞，化成\n农时的鸟歌；化成水面\n锦绣的文章；化成波涛，\n永远宣扬宇宙的灵通；\n化成月的惨缘在每个\n睡孩的梦上添深颜色；\n化成系星间的妙乐…"
+            },
+            {
+              "lines_traditional": [
+                "最後的轉變是未料的；",
+                "天我不遂我理想的心願，",
+                "又叫在熱譫中漏泄了",
+                "我的懷內的珠光！但我",
+                "再也不夢想你竟能來，",
+                "血肉的你與血肉的我",
+                "竟能在我臨去的俄頃",
+                "陶然的相偎倚，我說，你",
+                "聽，你聽，我說。眞是奇怪，",
+                "這人生的聚散！"
+              ],
+              "lines": [
+                "最后的转变是未料的；",
+                "天我不遂我理想的心愿，",
+                "又叫在热谵中漏泄了",
+                "我的怀内的珠光！但我",
+                "再也不梦想你竟能来，",
+                "血肉的你与血肉的我",
+                "竟能在我临去的俄顷",
+                "陶然的相偎倚，我说，你",
+                "听，你听，我说。真是奇怪，",
+                "这人生的聚散！"
+              ],
+              "text_traditional": "最後的轉變是未料的；\n天我不遂我理想的心願，\n又叫在熱譫中漏泄了\n我的懷內的珠光！但我\n再也不夢想你竟能來，\n血肉的你與血肉的我\n竟能在我臨去的俄頃\n陶然的相偎倚，我說，你\n聽，你聽，我說。眞是奇怪，\n這人生的聚散！",
+              "text": "最后的转变是未料的；\n天我不遂我理想的心愿，\n又叫在热谵中漏泄了\n我的怀内的珠光！但我\n再也不梦想你竟能来，\n血肉的你与血肉的我\n竟能在我临去的俄顷\n陶然的相偎倚，我说，你\n听，你听，我说。真是奇怪，\n这人生的聚散！"
+            },
+            {
+              "lines_traditional": [
+                "現在我",
+                "眞，眞可以死了，我要你",
+                "這樣抱着我直到我去，",
+                "直到我的眼再不睜開，",
+                "直到我飛，飛，飛去太空，",
+                "散成沙，散成光，散成風，",
+                "啊苦痛，但苦痛是短的，",
+                "是暫時的；快樂是長的，",
+                "愛是不死的：",
+                "我，我要睡…"
+              ],
+              "lines": [
+                "现在我",
+                "真，真可以死了，我要你",
+                "这样抱着我直到我去，",
+                "直到我的眼再不睁开，",
+                "直到我飞，飞，飞去太空，",
+                "散成沙，散成光，散成风，",
+                "啊苦痛，但苦痛是短的，",
+                "是暂时的；快乐是长的，",
+                "爱是不死的：",
+                "我，我要睡…"
+              ],
+              "text_traditional": "現在我\n眞，眞可以死了，我要你\n這樣抱着我直到我去，\n直到我的眼再不睜開，\n直到我飛，飛，飛去太空，\n散成沙，散成光，散成風，\n啊苦痛，但苦痛是短的，\n是暫時的；快樂是長的，\n愛是不死的：\n我，我要睡…",
+              "text": "现在我\n真，真可以死了，我要你\n这样抱着我直到我去，\n直到我的眼再不睁开，\n直到我飞，飞，飞去太空，\n散成沙，散成光，散成风，\n啊苦痛，但苦痛是短的，\n是暂时的；快乐是长的，\n爱是不死的：\n我，我要睡…"
+            }
+          ]
+        }
+      ],
+      "signatures": [
+        {
+          "text_traditional": "——奉適之——",
+          "text": "——奉适之——"
+        },
+        {
+          "text_traditional": "下面這些詩行好歹是他撩撥出來的，正如這十年來大多數的詩行好歹是他的撥出來的！",
+          "text": "下面这些诗行好歹是他撩拨出来的，正如这十年来大多数的诗行好歹是他的拨出来的！"
+        },
+        {
+          "text_traditional": "十二月二十五日晚六時完成",
+          "text": "十二月二十五日晚六时完成"
+        }
+      ],
+      "source_page": "雲遊 (詩集)/愛的靈感",
+      "source_page_status": "available scan-backed chapter or direct Page range",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E6%84%9B%E7%9A%84%E9%9D%88%E6%84%9F",
+      "revision": 14225440,
+      "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/42&oldid=14225440",
+      "wikitext_sha256": "66ae6e5aeca1633a6261b8d26bf93479749420f81fd1d4b658809a6c034e1e88",
+      "html_sha256": "9ab5a101c3b481ca066320907e97a6475e4eff10daca54f8c65d618d90d8491c",
+      "page_range": [
+        42,
+        82
+      ],
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/42",
+          "printed_page": 29,
+          "revision": 14225440,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/42&oldid=14225440",
+          "quality": 3,
+          "html_sha256": "9a333c255108823829a3151e6d1a1c8a99367b3716998e3a782efcbf3b93ae0e",
+          "wikitext_sha256": "e955096cf85a0237252c85ca40d7e4bdb2664d44aa9a45e2e369ac4cf84744a4"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/43",
+          "printed_page": 30,
+          "revision": 14225491,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/43&oldid=14225491",
+          "quality": 3,
+          "html_sha256": "4e558baf44aacaca1c555a6f8f38fa604b524d71260f8d6d77c608f3c8001042",
+          "wikitext_sha256": "642570af012a789abb98d258f6c28fcd0fdae74cb8d98081b2d72c0aff799e3c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/44",
+          "printed_page": 31,
+          "revision": 14228669,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/44&oldid=14228669",
+          "quality": 3,
+          "html_sha256": "f6becad4fafd9d2375454d4bec60c6f566cf5601c82fb5ddcb0f8f90dc1551d3",
+          "wikitext_sha256": "8030276f1ab23d4cca52a5b6b0edb09e49669294a80d09afa4bb9c211860ff7c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/45",
+          "printed_page": 32,
+          "revision": 14228670,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/45&oldid=14228670",
+          "quality": 3,
+          "html_sha256": "08be72afbc2cb0d63d13b94d941b4aa7e920484c05cf536bfc0604578706d82c",
+          "wikitext_sha256": "129d83943123cdf4541bede98dfac51e0adf541c944985b31c09f539d6f55d7a"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/46",
+          "printed_page": 33,
+          "revision": 14228671,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/46&oldid=14228671",
+          "quality": 3,
+          "html_sha256": "5b6d2ea44c94e99ee0a8dbb791119c7a9cc751c1f9a5613add2874420f80c71f",
+          "wikitext_sha256": "3a16af1e2744c2987e6d990aef690ece704dafcf6568eb36a2ef9a71f11df005"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/47",
+          "printed_page": 34,
+          "revision": 14228673,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/47&oldid=14228673",
+          "quality": 3,
+          "html_sha256": "b73bff2ef70e5fd53248a57f3d88fdd0034dec43992a6a9f251c67b8f9ea9c65",
+          "wikitext_sha256": "1f4a911b8e2c7f1112304dbcd4a85d00e8a6d3a932bfbb60e375cac3198b3c83"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/48",
+          "printed_page": 35,
+          "revision": 14228730,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/48&oldid=14228730",
+          "quality": 3,
+          "html_sha256": "3f4033264b19c0c4513030d582323731037299911b65802669bfdeb68fa49881",
+          "wikitext_sha256": "f6fe74d0174f13fb1f556f6bac62f32a37545ac586e1dab320d0543b6a69af24"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/49",
+          "printed_page": 36,
+          "revision": 14228732,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/49&oldid=14228732",
+          "quality": 3,
+          "html_sha256": "741e4ef3e23f5e80fbba5dc981a0dce7ac0f11f9088efc17ac8cf3e54a593e7e",
+          "wikitext_sha256": "49f0b3f409b328e20ab7ff7724621e7d06092a060a39dfbe23cf4d361b5f52ad"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/50",
+          "printed_page": 37,
+          "revision": 14248752,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/50&oldid=14248752",
+          "quality": 3,
+          "html_sha256": "4afb7b76e607ccbf69866710bce7788214ae93ba54b78fb4885f9de334b16247",
+          "wikitext_sha256": "24acb6fbf6129e46abb58e539c813f1893b4a6329bfc32e2fa365793548ac867"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/51",
+          "printed_page": 38,
+          "revision": 14248755,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/51&oldid=14248755",
+          "quality": 3,
+          "html_sha256": "66dc40bc31c8d1d8fdea7576045a43b2724947de159135730b150d27893be59d",
+          "wikitext_sha256": "d3ba09dd7c2fb6177aed448044334ec8a757519be0b9b4d6bd7bd4a2050aa87f"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/52",
+          "printed_page": 39,
+          "revision": 14248756,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/52&oldid=14248756",
+          "quality": 3,
+          "html_sha256": "bfac092766075dc6a99b026031fd13677c1206e6b675e1b7611be8160f34f174",
+          "wikitext_sha256": "6aaba4950c6246010dfc6f8adaa46f7daddefeea54c014aa3c48c47030110ef2"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/53",
+          "printed_page": 40,
+          "revision": 14248758,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/53&oldid=14248758",
+          "quality": 3,
+          "html_sha256": "87452ea3209169efb7abe27bb522c5889df40a510cb881ae54ad8a436c683dd9",
+          "wikitext_sha256": "731c4682424f37433c96c9e59000320ab39d259e7f27afb73348be0d448d0c6a"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/54",
+          "printed_page": 41,
+          "revision": 14248759,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/54&oldid=14248759",
+          "quality": 3,
+          "html_sha256": "0b2359aab95e31a701896367d26deb25d237941570c47be6a15e9261db738f05",
+          "wikitext_sha256": "00b4413ddb916a2733b688af291191c58ed54483d7260875b3cc727b7a78aa11"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/55",
+          "printed_page": 42,
+          "revision": 14248764,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/55&oldid=14248764",
+          "quality": 3,
+          "html_sha256": "f22a2e9300b5313e11e0ca3f2daba8ef2a56fb36a50ca8d3d8247564cbbb6dc4",
+          "wikitext_sha256": "3a56d4ed9068a2219ab27219113eda2e57d6a1d46c624420349bc3fc6bcb898e"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/56",
+          "printed_page": 43,
+          "revision": 14249017,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/56&oldid=14249017",
+          "quality": 3,
+          "html_sha256": "c8c43c23902da9606f30bdae889abd17afbf1d2201d878546ece2d8c5004948a",
+          "wikitext_sha256": "36d02fb98aebfe555a74bef324e93cfb70dd77ccd813d5e3098d4478c845890d"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/57",
+          "printed_page": 44,
+          "revision": 14249020,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/57&oldid=14249020",
+          "quality": 3,
+          "html_sha256": "32f33def81cf55f2ec66a7905e75964e680ab42c648b4413a1402760f032913d",
+          "wikitext_sha256": "438ba89448087f9206fa7ca9ffda9da738fe87e86b337eb2cfcdfcd5c8f71230"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/58",
+          "printed_page": 45,
+          "revision": 14249023,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/58&oldid=14249023",
+          "quality": 3,
+          "html_sha256": "e4bad7124db68d90474ea39838d9a9a4a3160bb5698b30e3476221d340edbe60",
+          "wikitext_sha256": "5773dc50a8eb5aa18f8a8f05815fa06fa6b9eb55caad19a8964f50c9a436ac16"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/59",
+          "printed_page": 46,
+          "revision": 14249040,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/59&oldid=14249040",
+          "quality": 3,
+          "html_sha256": "582884f325015cfffd8cf3f10673398a37a3d3b28bbf30afd242bf0f5649eacf",
+          "wikitext_sha256": "4f78a4d39f2ef89cd6477da1052d22704906764877f33aec730288ed2bce694a"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/60",
+          "printed_page": 47,
+          "revision": 14249049,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/60&oldid=14249049",
+          "quality": 3,
+          "html_sha256": "4d695d5d75798a42ef7530897a1260f6cf70b56d317d840a3435c7c82aca3da7",
+          "wikitext_sha256": "503bcb85770c4095997ff3fc953d53099010b2fca1792c6876e4b32636157082"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/61",
+          "printed_page": 48,
+          "revision": 14249053,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/61&oldid=14249053",
+          "quality": 3,
+          "html_sha256": "139de0989a741910f9752936312e291e062861bf2e2310af00875c0bb128ffa8",
+          "wikitext_sha256": "3f4690ebbdfb5fd10b5246f4527025a27b86eb57e0e865d90b31a2b6078d2805"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/62",
+          "printed_page": 49,
+          "revision": 14250118,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/62&oldid=14250118",
+          "quality": 3,
+          "html_sha256": "e5aa853b0c84ea8a7b2987f93b95f9ff3f3a6a0c7ee19e8404427222d0dbf941",
+          "wikitext_sha256": "4384f8cf63d007941c6038dd60aa47540b2a5c9756a51cf8012ba11a711038d0"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/63",
+          "printed_page": 50,
+          "revision": 14250132,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/63&oldid=14250132",
+          "quality": 3,
+          "html_sha256": "c6b28c095aa1d87ee5cc988afbe5f28187c699fd8e918ef55de842cd73669637",
+          "wikitext_sha256": "c85678923ded0387b41edee6ef17d0ef4158c68321064adfc224ecd533b14c3a"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/64",
+          "printed_page": 51,
+          "revision": 14250144,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/64&oldid=14250144",
+          "quality": 3,
+          "html_sha256": "e739fcc3b621c24c780ebab62cafc73031e24f8566bd715234234b56847fe5c3",
+          "wikitext_sha256": "b4bd7720a6deebf36e68a197aca4e13f278c46c33e7601d390b435b82b8e1101"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/65",
+          "printed_page": 52,
+          "revision": 14250155,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/65&oldid=14250155",
+          "quality": 3,
+          "html_sha256": "1051f44110b2aae70bf80fd5b85d507d0cf4b45a70bf23b19067c99bd9381087",
+          "wikitext_sha256": "011225f2100605e77cc90b17f71f4fec212ca7493218562fefc4ead81b51d5e5"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/66",
+          "printed_page": 53,
+          "revision": 14250166,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/66&oldid=14250166",
+          "quality": 3,
+          "html_sha256": "d2849e2ad5130d82a153c974c4830d94b659ae697c7c54a5df4032b66355b6de",
+          "wikitext_sha256": "cb4747cee3742da272e6a54f414968ca460355c197cc4807799922d0a0b8ba1e"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/67",
+          "printed_page": 54,
+          "revision": 14250189,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/67&oldid=14250189",
+          "quality": 3,
+          "html_sha256": "f95e84780aed6c4eaf113d714a094871d292dfdc493da86e60cca135a540d137",
+          "wikitext_sha256": "89b7207e57268e46537bf27da0bc7f554beb500741495b7ec988e492578a5903"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/68",
+          "printed_page": 55,
+          "revision": 14250198,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/68&oldid=14250198",
+          "quality": 3,
+          "html_sha256": "f9017f335e05022d9eaca0dbc0d19ebd47badc791c4f43e6ca4feecadfaa9ed8",
+          "wikitext_sha256": "4fd4b6d5b70b2c0bb37dc07803d5a72870b0c623bd2fb4eae4b5ec0cf3e27a90"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/69",
+          "printed_page": 56,
+          "revision": 14252215,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/69&oldid=14252215",
+          "quality": 3,
+          "html_sha256": "3199d2d442fe48487165916c389e5348679f0e8e33c545e874fb92fa60407dbf",
+          "wikitext_sha256": "d1ae672e3b6cd28c6a5550715be73860144ddd674362e3baa22fd2cc74e0ecd0"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/70",
+          "printed_page": 57,
+          "revision": 14252216,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/70&oldid=14252216",
+          "quality": 3,
+          "html_sha256": "d0fdc1b832cdbd7e5cd081c9b4f8b0b713c6ea560b39ceefa33403f0276aaac6",
+          "wikitext_sha256": "bc3da5269abfdf827cd1d7dbab381c4990ab96db79738f46b02fe0572fc4c7eb"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/71",
+          "printed_page": 58,
+          "revision": 14252217,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/71&oldid=14252217",
+          "quality": 3,
+          "html_sha256": "f6bfba1a169da751d3b334ea8eeb8a67d20f5f83929dbb4ccc7d8f6ca644c919",
+          "wikitext_sha256": "b1a94419a11298ae5eda843ab613f0304e1a1cce77ac64d9ff3109c8b29303b0"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/72",
+          "printed_page": 59,
+          "revision": 14252224,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/72&oldid=14252224",
+          "quality": 3,
+          "html_sha256": "10d2470c709c85fee2d3f17382e30bedc630076641070285c9c32e8cf6742f59",
+          "wikitext_sha256": "6b9a62d318913b11d97bfa4ff8de29574f87fc07016e9949a33b013ca95db653"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/73",
+          "printed_page": 60,
+          "revision": 14252231,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/73&oldid=14252231",
+          "quality": 3,
+          "html_sha256": "bc125c50b24f88f184b6e39f4764e91f2ed2cb2eac25fbb8950c4576864e69cd",
+          "wikitext_sha256": "dacca7bff3c8b98b8ed840f07197bb1f0763917ebbd92caa9d72ce3145341794"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/74",
+          "printed_page": 61,
+          "revision": 14252243,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/74&oldid=14252243",
+          "quality": 3,
+          "html_sha256": "ad8c5cc71e534f3fe5d24acd2b1c74e43e809173a563e4a923ca00cf7560b076",
+          "wikitext_sha256": "de9b8bd2aa255c67dbd88e780c6e83cfd32bebffcfcc7a0ffffb93d7aa11b59e"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/75",
+          "printed_page": 62,
+          "revision": 14252262,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/75&oldid=14252262",
+          "quality": 3,
+          "html_sha256": "1a7cd46426df367961bdd84ae8e8952b651a384622770405c977aa88e5b58ff9",
+          "wikitext_sha256": "5911f181e5afa3a4b385ffb20b0f197430bed05bc637a121137cbb2e809a2f4e"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/76",
+          "printed_page": 63,
+          "revision": 14252277,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/76&oldid=14252277",
+          "quality": 3,
+          "html_sha256": "cfe28e6f43700c735ded3a3f6bb20cabdccba33c9c712af8917ecc31fc3e7c38",
+          "wikitext_sha256": "3074b4b3af2042d9435de8ed6cbb244956a782ad16fbbfb10a681956b1b2c829"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/77",
+          "printed_page": 64,
+          "revision": 14252300,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/77&oldid=14252300",
+          "quality": 3,
+          "html_sha256": "11edd8c5ccba1e1bb041499355c6b959ef6d51697c7ebc3ea8f33f95b11aa23f",
+          "wikitext_sha256": "30f494744d43139f078414f89045da886ff6a75c6dc86a848a18c5030a728b81"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/78",
+          "printed_page": 65,
+          "revision": 14252308,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/78&oldid=14252308",
+          "quality": 3,
+          "html_sha256": "ca5f815e3c96956d114889bd653799e1a921583fcecfd307366dd177f695e236",
+          "wikitext_sha256": "02e8320980c00d7768a861826a2e2d18c3b7fc827d4b00cbb9700bfbeb44d35d"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/79",
+          "printed_page": 66,
+          "revision": 14252317,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/79&oldid=14252317",
+          "quality": 3,
+          "html_sha256": "a91dea7b68c51aa2238ebda4b094c821d481f586b1b78640627fcf33bcca95e0",
+          "wikitext_sha256": "32c4e61801138a65ba06f72d7eb4dc522e0de669d003a695d0142ba00c667cbb"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/80",
+          "printed_page": 67,
+          "revision": 14252327,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/80&oldid=14252327",
+          "quality": 3,
+          "html_sha256": "436323205a5250ea3d17b96b57f0973286495942a9fbf84b182288586e8b663e",
+          "wikitext_sha256": "6f40f2b1896283842dddd9c1b09ba509e5eacddab5e6079dc8fb1056375dc8b8"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/81",
+          "printed_page": 68,
+          "revision": 14252405,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/81&oldid=14252405",
+          "quality": 3,
+          "html_sha256": "4e5dabb9653a3e63a686b2fe3dd0ccf5f47ab826d6479e28bf0564512449f0d9",
+          "wikitext_sha256": "7d7f13f2262d8f46c8e0ece12bca816168574c6588724a442fa1d9c72d69ef1c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/82",
+          "printed_page": 69,
+          "revision": 14252715,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/82&oldid=14252715",
+          "quality": 3,
+          "html_sha256": "8fa625ca8f63ec70bf3d61ae6b22376587a483bc2e0423969f22e7aec72153f5",
+          "wikitext_sha256": "1c85af8303484ad1f07b633edb263a698b2e19b36d721c84c8745c2b22aad90e"
+        }
+      ],
+      "modern_annotation_count": 25,
+      "modern_annotations_reused": false,
+      "edition": "1932年7月新月書店《雲遊》初版扫描（Index:NLC511-027032013015165-16206 雲遊.pdf），固定 Page 修订 42–82；正文保留扫描转录所见原字及校改标记中的显示文本。",
+      "collation_status": "目录、篇界、诗行和诗节结构已程序核验；未宣称逐字扫描校勘。质量1页为未校对转录，质量3为已校对，质量4为已核对；页面内现代校补提示只计数，不复制。"
+    }
+  ],
+  "excluded_toc_entries": [
+    {
+      "title_traditional": "羅米歐與朱麗葉",
+      "title": "罗米欧与朱丽叶",
+      "page_range": [
+        83,
+        103
+      ],
+      "kind": "historical_translation_excluded",
+      "reason": "莎士比亞著、徐志摩節譯（第二幕第二景）；不是徐志摩原创诗，不混入原创集。",
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/83",
+          "revision": 14252728,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/83&oldid=14252728",
+          "html_sha256": "8129d2784bc0fca99fe5670559e99f0dc82c99d8eaff968abf58276d9ab3f708",
+          "wikitext_sha256": "d7c94b3ac1a78e3b699ef7ef69b053675c8d77ca69286ca619b47b4a2e979ef6"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/84",
+          "revision": 14219881,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/84&oldid=14219881",
+          "html_sha256": "b6015c1fadc1a646529ac1a5363b78989cf9e49feed5b02449204b36293cf06f",
+          "wikitext_sha256": "b8f6e70ed86182c33b5fb1c85f3a2659abc5385d4b9d6bd525240060cdbd1ee2"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/85",
+          "revision": 14219882,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/85&oldid=14219882",
+          "html_sha256": "ca561c5ccf1d381677541345e6e8949b0bd8fc26c65105df60d3fb881723bdf6",
+          "wikitext_sha256": "56019b40eba910061e6a4ea7e924fcdf5214eef3034dcf280ee73694da8a2394"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/86",
+          "revision": 14219883,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/86&oldid=14219883",
+          "html_sha256": "98b252357fbb924529692670de9d4e6f71c55ba3d71257ecb4c45aa62a236f03",
+          "wikitext_sha256": "3a43850c1450a13816ed4f30f4bd8137d3658b9c1b5ef76a7d28f4d9b586ba76"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/87",
+          "revision": 14219884,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/87&oldid=14219884",
+          "html_sha256": "52f21ee04a75bd3410bccfee2405a9089313095c8790eea17b21df2f83e61328",
+          "wikitext_sha256": "ddcee723cd458686b7be14c428a8fc674f0895d36f32fe77f608e99178ef3b93"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/88",
+          "revision": 14219885,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/88&oldid=14219885",
+          "html_sha256": "f1e63744edb2a0f03aa604f4c502c16fd66133bccad8a55b851215fd8194f181",
+          "wikitext_sha256": "71f2fae50c7dacec9a7711ae43d5d6c73755ee9e8b9a54c9dc49101cd96118d5"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/89",
+          "revision": 14219886,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/89&oldid=14219886",
+          "html_sha256": "91cfe53558b44a109cffe7f6725f276e2fc1a005f2e693bb75e5b0b58c78f185",
+          "wikitext_sha256": "eee4d4ae13d62a180076e59694c11141b507604239bcdfbe685aa72c86c8783f"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/90",
+          "revision": 14219887,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/90&oldid=14219887",
+          "html_sha256": "ff2b57bfd583c56aaabf41b1151bd4c498af7bf75537ef725080cb92a6d7f94e",
+          "wikitext_sha256": "a7f0f3ea22781242388f655aafbe041d34cf101a7480cf0d490dcbfd7c1c1d2c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/91",
+          "revision": 14219888,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/91&oldid=14219888",
+          "html_sha256": "8e1bf9c29edf70dd6c4372273a7e9ce7c132b7d438f315a177e64f42537dfc91",
+          "wikitext_sha256": "66b4d984992fd85dac513141400fe11733cde9f9d1741c7f6063c07bed1a0fc0"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/92",
+          "revision": 14219890,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/92&oldid=14219890",
+          "html_sha256": "3f9c59dc2f663b02fc88097818d3c442d39814f1421b721d78a43c4d8d4d722c",
+          "wikitext_sha256": "6363cf5966dd21ad29e557161c6f7afec37293b613b4f90e4650292f1099fee1"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/93",
+          "revision": 14219891,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/93&oldid=14219891",
+          "html_sha256": "1583ee85599d4c441abb2a8a80e9933d047506f77fbcfa2689677ac70b8a9720",
+          "wikitext_sha256": "4fe855efe39dcb7e93c7f866fd094c88af1b29985e03d4a9e5d447d410f586cb"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/94",
+          "revision": 14219892,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/94&oldid=14219892",
+          "html_sha256": "94e6511679b90924157cd95dbc398b7ead3f3a91d2cba9b6ff17df538869d8c2",
+          "wikitext_sha256": "e685a83ddf3d48012f435f9a30f475b381be9052bb5b6c88903b34280c57787f"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/95",
+          "revision": 14219893,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/95&oldid=14219893",
+          "html_sha256": "aebb43fd4c4c34c33b7ba602fc4c75f21e52670a51e69c81bf77af69005ca1d2",
+          "wikitext_sha256": "ae9c7019ece8a1321cd0b5a0bc7b08de4a397915be817438dca21c7c14a89806"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/96",
+          "revision": 14219894,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/96&oldid=14219894",
+          "html_sha256": "9693c9dbbcf5e596f5b7217bc420bd74b118eeecda897573de84aa9dafa3e778",
+          "wikitext_sha256": "5b0324da29e54b0195d543630186f60359bef1420bb870a1be06eb1b236b5674"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/97",
+          "revision": 14219895,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/97&oldid=14219895",
+          "html_sha256": "7b67786515a97e47b308cfd1e25ec0fd366e1eecc42395a2754b1d98565006bc",
+          "wikitext_sha256": "6a0766c8c11afe7bdd13facca6ec63803854b5a0d2a7d8b52340ecf02169975e"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/98",
+          "revision": 14219896,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/98&oldid=14219896",
+          "html_sha256": "69de358ca39db84e054bf824c1170483284e07646238b19a644f80b7fd700b3c",
+          "wikitext_sha256": "29ab6abd0dbf23ed07cb628d064f1998886e8c4a2ac426f9bab7b77b8391c59b"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/99",
+          "revision": 14219898,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/99&oldid=14219898",
+          "html_sha256": "e7e6a546cb06fd6cbeaa57311849eac02ca6b84437517a15505c506d0af0ba57",
+          "wikitext_sha256": "230d6cfb4fe6a6df231410c811cef11f5c258a5006ca239d8adbf308d68af1e5"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/100",
+          "revision": 14219899,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/100&oldid=14219899",
+          "html_sha256": "c3b4e084ac6232cd8ec64dc6eb96826881bab179e0d8731b5c46615244a8f049",
+          "wikitext_sha256": "9bfbec11c8abb9bad9ca6b7c84cbac951daade214b9da6734affd219ba067174"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/101",
+          "revision": 14219900,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/101&oldid=14219900",
+          "html_sha256": "fd87aa163637347e6d4c459643dc14ffb9bf098360e20a7887d283fca79d1ff5",
+          "wikitext_sha256": "c449c4fb629e3b3a99426b945b54ef8773490c4ac65fa8e938b5fd89a38e197c"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/102",
+          "revision": 14219901,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/102&oldid=14219901",
+          "html_sha256": "38ea28edf77f82cd682e954ce90c012d8bbdef99a5595963e218595ac1ac2e3e",
+          "wikitext_sha256": "a348dfccfc2d74984cd9c74b191fdb977c19542830873815b68f71c4141596ca"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/103",
+          "revision": 14219903,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/103&oldid=14219903",
+          "html_sha256": "7ba304e1bca79fe2e14df2559e4a62e7f5c705257344640b26a99c02018a6ef6",
+          "wikitext_sha256": "8fefabcb3baa8df8c2ef1567ce107e3ea86e1083135ff1dbd50a3f5213295683"
+        }
+      ]
+    },
+    {
+      "title_traditional": "奧文滿壘狄斯的詩",
+      "title": "奥文满垒狄斯的诗",
+      "page_range": [
+        104,
+        115
+      ],
+      "kind": "historical_translation_excluded",
+      "reason": "Owen Meredith 诗 The Portrait 的徐志摩译文及题解；不是徐志摩原创诗，不混入原创集。",
+      "scan_pages": [
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/104",
+          "revision": 14219944,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/104&oldid=14219944",
+          "html_sha256": "1d9826c1de4c88b40aa84f90d86696b3c5f7920597c90e06721e44afa4f34d2d",
+          "wikitext_sha256": "89d21d24b515c073f92285804b582ea9a9ffdeb60702b0b7b09ed51fdb341d3b"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/105",
+          "revision": 14219945,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/105&oldid=14219945",
+          "html_sha256": "3e4537e33d677b79b8b40ccf90b3df9ebf70a6778c0e7665989941924001f622",
+          "wikitext_sha256": "0fd06a96863c374f78b6c4eccd755ed3e3c7a8b7e7296da8dcad47fb0d88c6c3"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/106",
+          "revision": 14219906,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/106&oldid=14219906",
+          "html_sha256": "533630709d8fb8c44f66d8a8cacbc1e0a566be4b1c94e2ff210e66fb939b12cf",
+          "wikitext_sha256": "03bd3433f3bb166244df2d8c78b22e53ffee0ecab872b0b191cf0e3b6471abb7"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/107",
+          "revision": 14219907,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/107&oldid=14219907",
+          "html_sha256": "d8bb3c83af43bece77f3d00efb34c1cd6697b42a3870a0d353d36ebf09693c19",
+          "wikitext_sha256": "47febadb7af738ebe41bd12e737c6c857b94f6bf5f801237c0f15f454d78ad11"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/108",
+          "revision": 14219908,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/108&oldid=14219908",
+          "html_sha256": "71bdcc10bf681952141d0e070adbd1fa35be12673ca3d4aae99c6e6d83a85ed0",
+          "wikitext_sha256": "198b78190e7f272a16f9f1fa43ff666090f009c7330b4f06873a46e07c40de82"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/109",
+          "revision": 14219909,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/109&oldid=14219909",
+          "html_sha256": "833082753468280c2d7e648f41c4c0bde64afceb82369181ca4b8699a14143bd",
+          "wikitext_sha256": "f7fe7ac22e1434155b511c5dc877779b3143c4ce21abaf538b4c0cba98e45c81"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/110",
+          "revision": 14219910,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/110&oldid=14219910",
+          "html_sha256": "4279553fee961cc31d87751d078a4687b740986d65350fae7ce94355274d14b4",
+          "wikitext_sha256": "f80010cc2ebf04f534358c6adff4b30d0faa3ef245b0ff4494b9757bd43b456b"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/111",
+          "revision": 14219911,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/111&oldid=14219911",
+          "html_sha256": "8555077e9f15e75814e073175ab937320c468d57a59b133655a8cf1bcd62bd1f",
+          "wikitext_sha256": "aa9a7a0a11c2ed26a3b745fc8505fadd5ed5105a96f0232847633b8de9c3f3f4"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/112",
+          "revision": 14219912,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/112&oldid=14219912",
+          "html_sha256": "e565ec325615f162a3030e44e75bd11fc2cb002c085b120b23dae7c266ebf81b",
+          "wikitext_sha256": "7668e474e840d4872d287de6a78a449e91c6d77bfa55bc85ed4eb92504a3ac87"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/113",
+          "revision": 14219913,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/113&oldid=14219913",
+          "html_sha256": "dbe49affb0c0df47816f202c8cff37de4afa214f16ae9454c40c99dee8377659",
+          "wikitext_sha256": "1bbcf132676dd595ba9b710b9d4ee8a170590988217f285f00acdff5d06fdca8"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/114",
+          "revision": 14219946,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/114&oldid=14219946",
+          "html_sha256": "0ae024564c2879a70c39eaac0a64e3063bbd67d39739a057aafa2b1a44d2f920",
+          "wikitext_sha256": "ece3eed81367b7f9960023ae3412c450eb6a179f5ea2f09d9e3405b97a7270a9"
+        },
+        {
+          "page": "Page:NLC511-027032013015165-16206 雲遊.pdf/115",
+          "revision": 14221013,
+          "source_revision": "https://zh.wikisource.org/w/index.php?title=Page%3ANLC511-027032013015165-16206%20%E9%9B%B2%E9%81%8A.pdf/115&oldid=14221013",
+          "html_sha256": "82d420726c2d513441a49796f7b028986611a5b8c667cd547d6a4410650ca62b",
+          "wikitext_sha256": "4a62009bd6cbc778ff861e812960548b81ca25af8cc325712e91f5c778a2ea85"
+        }
+      ]
+    }
+  ],
+  "excluded_front_matter": [
+    {
+      "title_traditional": "序",
+      "author": "陸小曼",
+      "source": "https://zh.wikisource.org/wiki/%E9%9B%B2%E9%81%8A%20%28%E8%A9%A9%E9%9B%86%29/%E5%BA%8F",
+      "reason": "第三方序言，非徐志摩原创；不获取、不导入正文。"
+    }
+  ],
+  "structure": "works[*].sections[0].stanzas 保留诗节，lines_traditional/lines 保留逐行传统/简体文本；scan_pages 提供每页固定 oldid 和 HTML/wikitext SHA-256。简体层使用 OpenCC t2s，仅作字形转换，不代替底本校勘。",
+  "edition_limits": "《志摩的詩》主目录不存在；《雲遊》主目录标为未完成且两篇译作主空间为红链。本导入不据此冒充全书已整理完成，而以已核对的扫描目录及连续 Page 转录恢复13项篇界。仅将11篇原创列为作品。未逐字对照扫描图像；原创69页均为quality 3或4，但现代校补显示文本仍须后续纸本复核。两篇排除译作含quality 1页，不影响原创正文质量统计。",
+  "cache_directory": "F:\\Project\\Xiaoyi\\Cool\\ling-preview\\xuzhimo-cache",
+  "cache_manifest": "F:\\Project\\Xiaoyi\\Cool\\ling-preview\\xuzhimo-cache\\fetch-manifest.json"
+}

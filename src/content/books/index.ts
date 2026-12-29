@@ -33,6 +33,9 @@ import { soushenjiBook } from './soushenji';
 import { tangshi300Book } from './tangshi300';
 import { songci300Book } from './songci300';
 import { qianjiashiBook } from './qianjiashi';
+import { shangshijieBook } from './shangshijie';
+import { yudafufictionBook } from './yudafu-fiction';
+import { yunyouBook } from './yunyou';
 
 export const allBooks: Book[] = [
   dsaBook,
@@ -67,6 +70,9 @@ export const allBooks: Book[] = [
   tangshi300Book,
   songci300Book,
   qianjiashiBook,
+  shangshijieBook,
+  yudafufictionBook,
+  yunyouBook,
   chineseClassicalLiteratureBook,
   chineseModernLiteratureBook,
 ];

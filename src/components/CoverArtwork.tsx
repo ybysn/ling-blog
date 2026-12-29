@@ -312,6 +312,35 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <rect className="cover-seal" x="174" y="137" width="27" height="27" rx="2" /><path d="M181 144h13v13h-13zm6 0v13m-6-7h13" />
       </>;
       break;
+    case 'shangshijie':
+      art = <>
+        {/* 商市街：窗、楼梯与城市雪夜 */}
+        <path d="M42 174h196M62 174V64h151v110M78 64V42h119v22M94 174v-35h32v35m35 0v-35h32v35" />
+        <path d="M77 83h35v29H77zm58 0h35v29h-35zM77 126h35v22H77zm58 0h35v22h-35z" />
+        <path className="cover-accent-stroke" d="M45 183h42l-9-12h36l-9-12h36l-9-12h36l-9-12h36" />
+        <path d="m49 31 4 8m32-14-2 10m126-3 5 9m30 2-8 5" />
+        <circle className="cover-accent-fill" cx="95" cy="97" r="4" />
+      </>;
+      break;
+    case 'yudafu-fiction':
+      art = <>
+        {/* 沉沦：海平线、孤舟与三篇小说的书页 */}
+        <path d="M28 154c25-17 48-17 71 0 23 17 46 17 69 0 23-17 46-17 71 0M28 174c25-17 48-17 71 0 23 17 46 17 69 0 23-17 46-17 71 0" />
+        <path className="cover-accent-stroke" d="m85 129 58 28 58-28-58 13Zm58 0V50l40 63" />
+        <path d="M55 35h66v72H55zM67 50h42m-42 15h42m-42 15h29M173 32h51v72h-51zM183 48h31m-31 15h31m-31 15h22" />
+        <circle className="cover-accent-stroke" cx="143" cy="42" r="16" />
+      </>;
+      break;
+    case 'yunyou':
+      art = <>
+        {/* 云游：流云、车轨与放开的诗行 */}
+        <path d="M28 154c36-26 65-22 99 4 32 25 64 22 106-10M28 179h222M45 194h190" />
+        <path className="cover-accent-stroke" d="M39 82c5-19 21-30 39-23 10-28 48-32 66-7 28-9 54 7 57 31 20 0 33 11 35 28H44c-10-8-12-18-5-29Z" />
+        <path d="M80 120c-4 20-2 37 6 53m111-57c9 15 13 29 10 43M53 137h155M70 150h112" />
+        <path d="M37 32h81v47H37zM49 47h55m-55 16h37" />
+        <circle className="cover-accent-fill" cx="197" cy="173" r="5" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />
