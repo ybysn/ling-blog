@@ -281,6 +281,27 @@ export default function CoverArtwork({ slug }: CoverArtworkProps) {
         <path d="M117 187h127" />
       </>;
       break;
+    case 'tangshi300':
+      art = <>
+        {/* 七言诗行、明月与关山：选本的节律与远行意象 */}
+        <path d="M37 29h113v151H37zM55 51h77m-77 20h77m-77 20h77m-77 20h54m-54 20h77m-77 20h64" />
+        <circle className="cover-accent-stroke" cx="207" cy="66" r="28" />
+        <path d="M168 166c21-28 43-40 74-36m-74 36c20-17 43-20 70-9m-71 23h86" />
+        <path className="cover-accent-stroke" d="M185 147V99m-13 18c9-2 14-8 15-18 2 10 7 16 16 18-9 2-14 8-16 18-2-10-7-16-15-18Z" />
+        <rect className="cover-seal" x="211" y="137" width="29" height="29" rx="2" /><path d="M218 144h15v15h-15zm7 0v15m-7-8h15" />
+      </>;
+      break;
+    case 'songci300':
+      art = <>
+        {/* 长短句、水调与花影：用错落行距表现词的句法 */}
+        <path d="M36 29h108v150H36zM54 51h72m-72 18h43m-43 20h77m-77 18h57m-57 20h35m-35 20h69m-69 20h49" />
+        <path className="cover-accent-stroke" d="M166 154c24-18 47-18 69 0m-69 17c24-18 47-18 69 0" />
+        <path d="M204 138V51m-25 26c16-2 24-11 25-27 3 16 12 24 28 27-16 2-25 11-28 27-2-16-11-24-25-27Z" />
+        <circle className="cover-accent-fill" cx="204" cy="51" r="4" />
+        <path d="M161 101c17-7 28-18 34-33m-34 33c16 0 28 6 37 19" />
+        <rect className="cover-seal" x="44" y="143" width="28" height="28" rx="2" /><path d="M51 150h14v14H51zm7 0v14m-7-7h14" />
+      </>;
+      break;
     case 'chinese-classical-literature':
       art = <>
         <path d="M26 166c37-14 55-52 85-75 23 26 42 41 64 54 21-30 38-56 62-77 13 42 24 67 36 98M26 166h247M32 181h235" />

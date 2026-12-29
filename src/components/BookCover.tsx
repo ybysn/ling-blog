@@ -37,6 +37,8 @@ const COVER_TONES: Record<string, string> = {
   shanhaijing: 'classical',
   shishuo: 'classical',
   soushenji: 'classical',
+  tangshi300: 'classical',
+  songci300: 'classical',
   'chinese-classical-literature': 'classical',
   'chinese-modern-literature': 'modern',
 };
@@ -71,6 +73,8 @@ const COVER_ENGLISH: Record<string, string> = {
   shanhaijing: 'CLASSIC OF MOUNTAINS\nAND SEAS',
   shishuo: 'A NEW ACCOUNT OF\nTALES OF THE WORLD',
   soushenji: 'IN SEARCH\nOF THE SUPERNATURAL',
+  tangshi300: 'THREE HUNDRED\nTANG POEMS',
+  songci300: 'THREE HUNDRED\nSONG LYRICS',
   'chinese-classical-literature': 'CLASSICAL CHINESE\nLITERATURE',
   'chinese-modern-literature': 'MODERN CHINESE\nLITERATURE',
 };
